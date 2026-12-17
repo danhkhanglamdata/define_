@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Photo Culler – Lọc ảnh{% endblock %}
+{% block body %}
+<main>
+  <div class="panel" id="form">
+    <h2 style="margin-top:0">Lọc ảnh trùng và chọn ảnh đẹp nhất</h2>
+    <label for="folder">Thư mục ảnh (JPEG/PNG, quét cả thư mục con)</label>
+    <input type="text" id="folder" value="{{ default_folder }}" placeholder="Ví dụ: D:\Anh\ChuyenDiDaLat hoặc /content/drive/MyDrive/Anh">
+    <label for="out">Thư mục đầu ra (để trống = thư mục ảnh + “_da_loc”)</label>
+    <input type="text" id="out" value="{{ default_out }}" placeholder="Mặc định: &lt;thư mục ảnh&gt;_da_loc">
+    <label>Chế độ</label>
+    <div class="modes">
+      {% for key, label, help in modes %}
+      <label><input type="radio" name="mode" value="{{ key }}" {{ 'checked' if key == 'balanced' }}><b>{{ label }}</b>{{ ' (mặc định)' if key == 'balanced' }}<small>{{ help }}</small></label>
+      {% endfor %}
+    </div>
+    <p><button class="primary" id="start">Bắt đầu</button> <span class="err" id="ferr"></span></p>
+    <p class="stats">Ảnh gốc không bao giờ bị sửa, xoá hay di chuyển. Chạy lại trên cùng thư mục sẽ giữ các lựa chọn bạn đã duyệt.</p>
+  </div>
+
+  <div class="panel" id="prog" style="display:none">
+    <b id="phase">Đang chuẩn bị…</b>
+    <div class="progress"><div id="bar"></div></div>
+    <span class="stats" id="ptxt"></span>
+    <p class="err" id="perr"></p>
+  </div>
+
+  <div class="panel" id="summary" style="display:none">
+    <h2 style="margin-top:0">Kết quả phân tích</h2>
+    <div class="cards">
+      <div><div class="big" id="s-photos"></div>ảnh</div>
+      <div><div class="big" id="s-groups"></div>nhóm</div>
+      <div><div class="big" id="s-need" style="color:var(--warn)"></div>nhóm cần bạn chọn</div>
+      <div><div class="big" id="s-rev"></div>nhóm đã duyệt</div>
+    </div>
+    <table style="margin-top:14px" id="s-uc"></table>
+    <p class="stats" id="s-err"></p>
+    <p>
+      <a href="/review"><button class="primary" id="go-review">Duyệt ảnh</button></a>
+      <a href="/groups"><button class="ghost">Xem tất cả nhóm</button></a>
+      <button class="ghost" id="export">Xuất kết quả</button>
+    </p>
+    <p id="xres"></p>
+  </div>
+</main>
+{% endblock %}
+{% block script %}
+<script>
+let timer = null;
+function showSummary(s) {
+  if (!s) return;
+  $("#summary").style.display = "block";
+  $("#s-photos").textContent = s.photos; $("#s-groups").textContent = s.groups;
+  $("#s-need").textContent = s.pending; $("#s-rev").textContent = s.reviewed;
+  $("#s-uc").innerHTML = s.by_use_case.map(u => `<tr><td>${esc(u.label)}</td><td><b>${u.count}</b> nhóm</td></tr>`).join("");
+  $("#s-err").textContent = s.errors ? `${s.errors} ảnh không đọc được, đã bỏ qua.` : "";
+  $("#go-review").disabled = s.pending === 0;
+  $("#go-review").textContent = s.pending ? `Duyệt ${s.pending} nhóm` : "Không có nhóm cần duyệt";
+}
+async function poll() {
+  const r = await api("/api/status");
+  const j = r.job;
+  if (j.state === "running") {
+    $("#prog").style.display = "block"; $("#start").disabled = true;
+    $("#phase").textContent = j.phase;
+    const p = j.total ? j.done / j.total : 0;
+    $("#bar").style.width = (p * 100) + "%";
+    $("#ptxt").textContent = j.total ? `${j.done}/${j.total} ảnh (${Math.round(p * 100)}%)` : "";
+    timer = setTimeout(poll, 700);
+  } else {
+    $("#start").disabled = false;
+    if (j.state === "error") { $("#prog").style.display = "block"; $("#perr").textContent = "Lỗi: " + j.error; $("#bar").style.width = "0"; $("#phase").textContent = "Phân tích thất bại"; }
+    else if (j.state === "done") { $("#prog").style.display = "none"; }
+    showSummary(r.summary);
+  }
+}
+$("#start").onclick = async () => {
+  $("#ferr").textContent = ""; $("#perr").textContent = ""; $("#summary").style.display = "none";
+  try {
+    await api("/api/start", {folder: $("#folder").value, out: $("#out").value,
+      mode: document.querySelector("input[name=mode]:checked").value});
+  } catch (e) { $("#ferr").textContent = e.message; return; }
+  $("#prog").style.display = "block"; $("#bar").style.width = "0";
+  poll();
+};
+$("#export").onclick = async () => {
+  $("#xres").textContent = "Đang xuất…";
+  try {
+    const r = await api("/api/export", {out: $("#out").value});
+    $("#xres").innerHTML = `Đã chép <b>${r.copied}</b> ảnh${r.existed ? ` (đã có sẵn ${r.existed})` : ""}${r.failed ? `, <span class="err">${r.failed} lỗi</span>` : ""} vào <code>${esc(r.out)}</code>. Báo cáo: <code>${esc(r.report)}</code>`;
+  } catch (e) { $("#xres").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+};
+poll();
+</script>
+{% endblock %}

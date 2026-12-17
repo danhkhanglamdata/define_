@@ -1,0 +1,19 @@
+# Models are auto-downloaded on first run
+models/*
+!models/.gitkeep
+__pycache__/
+*.pyc
+.pytest_cache/
+.culler/
+*.part
+*.sqlite
+*.db
+.venv/
+# Never commit photos
+*.jpg
+*.jpeg
+*.JPG
+*.JPEG
+*.png
+*.PNG
+*.zip

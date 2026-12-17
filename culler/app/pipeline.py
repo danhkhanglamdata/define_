@@ -1,0 +1,319 @@
+"""Luồng chính: quét thư mục -> trích đặc trưng (cache) -> gom nhóm -> chấm điểm -> session.json."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import threading
+import time
+import multiprocessing
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from pathlib import Path
+from typing import Callable, Optional
+
+from ..config import IMAGE_EXTS, Settings
+
+WORK = ".culler"
+FLUSH_EVERY = 50
+SESSION_LOCK = threading.RLock()   # bảo vệ đọc-sửa-ghi session.json (trong 1 tiến trình)
+
+
+# ------------------------------------------------------------------ tiện ích file
+def work_dir(folder: Path) -> Path:
+    d = Path(folder) / WORK
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def atomic_write_text(path: Path, text: str, retries: int = 8):
+    """Ghi tạm rồi thay thế; thử lại khi Windows báo PermissionError (file đang bị quét/đọc)."""
+    path = Path(path)
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    tmp.write_text(text, encoding="utf-8")
+    for attempt in range(retries):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            if attempt == retries - 1:
+                try:
+                    tmp.unlink()
+                except OSError:
+                    pass
+                raise
+            time.sleep(0.05 * (attempt + 1))
+
+
+def session_id_for(folder: Path) -> str:
+    return hashlib.sha1(str(Path(folder).resolve()).encode("utf-8")).hexdigest()[:12]
+
+
+def group_key(paths: list[str]) -> str:
+    return hashlib.sha1("\n".join(sorted(paths)).encode("utf-8")).hexdigest()[:16]
+
+
+# ------------------------------------------------------------------ session
+def session_path(folder: Path) -> Path:
+    return Path(folder).resolve() / WORK / "session.json"
+
+
+def load_session(folder: Path) -> Optional[dict]:
+    p = session_path(folder)
+    with SESSION_LOCK:
+        if not p.exists():
+            return None
+        return json.loads(p.read_text(encoding="utf-8"))
+
+
+def save_session(folder: Path, session: dict):
+    with SESSION_LOCK:
+        work_dir(Path(folder).resolve())
+        atomic_write_text(session_path(folder), json.dumps(session, ensure_ascii=False))
+
+
+def update_session(folder: Path, fn: Callable[[dict], object]):
+    """Đọc-sửa-ghi trong một khoá. fn(session) sửa tại chỗ, giá trị trả về được trả ra."""
+    with SESSION_LOCK:
+        sess = load_session(folder)
+        if sess is None:
+            raise FileNotFoundError("Chưa có phiên làm việc cho thư mục này")
+        res = fn(sess)
+        save_session(folder, sess)
+        return res
+
+
+# ------------------------------------------------------------------ quét thư mục
+def scan(folder: Path, out_dir: Optional[Path] = None) -> list[Path]:
+    folder = Path(folder).resolve()
+    skip = Path(out_dir).resolve() if out_dir else None
+    found = []
+    for root, dirs, files in os.walk(folder):
+        keep = []
+        for d in dirs:
+            if d.startswith("."):
+                continue
+            if skip is not None and (Path(root) / d).resolve() == skip:
+                continue
+            keep.append(d)
+        dirs[:] = keep
+        for f in files:
+            if f.startswith("."):
+                continue
+            if Path(f).suffix.lower() in IMAGE_EXTS:
+                found.append(Path(root) / f)
+    return sorted(found)
+
+
+# ------------------------------------------------------------------ cache đặc trưng
+def _cache_key(p: Path, st: os.stat_result, settings: Settings) -> str:
+    # đổi phiên bản đặc trưng / kích thước phân tích -> phân tích lại
+    from ..engine import features
+    FEATURE_VERSION = getattr(features, "FEATURE_VERSION", 0)
+    return (f"{p}|{st.st_mtime_ns}|{st.st_size}|{settings.analysis_size}|{settings.face_size}"
+            f"|v{FEATURE_VERSION}")
+
+
+def _load_cache(f: Path) -> dict:
+    try:
+        data = json.loads(f.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _job(path: str, settings: Settings):
+    from ..engine import features
+    try:
+        return path, features.extract(path, settings), None
+    except Exception as e:  # ảnh hỏng không làm dừng cả lô
+        return path, None, f"{type(e).__name__}: {e}"
+
+
+def _worker_init(settings: Settings):
+    from ..engine import models
+    models.init_worker(settings)
+
+
+def extract_all(paths: list[Path], settings: Settings, cache_file: Path,
+                workers: Optional[int] = None,
+                progress: Optional[Callable[[int, int], None]] = None,
+                phase: Optional[Callable[[str], None]] = None):
+    """Trả (feats {path: dict}, errors {path: msg}). Lỗi không được cache."""
+    from ..engine import models
+    cache = _load_cache(cache_file)
+    total = len(paths)
+    feats, errors, todo, keys = {}, {}, [], {}
+    for p in paths:
+        try:
+            k = _cache_key(p, p.stat(), settings)
+        except OSError as e:
+            errors[str(p)] = str(e)
+            continue
+        keys[str(p)] = k
+        if k in cache:
+            f = dict(cache[k])
+            f["path"] = str(p)
+            feats[str(p)] = f
+        else:
+            todo.append(str(p))
+    done = total - len(todo)
+    if progress:
+        progress(done, total)
+
+    pending_flush = 0
+
+    def record(path, feat, err):
+        nonlocal done, pending_flush
+        done += 1
+        if err is not None:
+            errors[path] = err
+        else:
+            feat = dict(feat)
+            feat["path"] = path
+            feats[path] = feat
+            cache[keys[path]] = feat
+            pending_flush += 1
+            if pending_flush >= FLUSH_EVERY:
+                atomic_write_text(cache_file, json.dumps(cache))
+                pending_flush = 0
+        if progress:
+            progress(done, total)
+
+    if todo:
+        if phase:
+            phase("Đang tải model")
+        models.download_models()
+        if phase:
+            phase("Đang phân tích ảnh")
+        if workers is None:
+            workers = int(os.environ.get("CULLER_WORKERS", max(1, (os.cpu_count() or 2) - 1)))
+        if workers <= 0:   # chạy ngay trong tiến trình này (gỡ lỗi / test)
+            models.init_worker(settings)
+            for p in todo:
+                record(*_job(p, settings))
+        else:
+            with ProcessPoolExecutor(workers, mp_context=multiprocessing.get_context("spawn"),
+                                 initializer=_worker_init, initargs=(settings,)) as ex:
+                futs = [ex.submit(_job, p, settings) for p in todo]
+                for fu in as_completed(futs):
+                    record(*fu.result())
+
+    # lưu cache cuối, bỏ các mục không còn dùng
+    live = set(keys.values())
+    cache = {k: v for k, v in cache.items() if k in live}
+    if todo or len(cache) != len(live):
+        atomic_write_text(cache_file, json.dumps(cache))
+    return feats, errors
+
+
+# ------------------------------------------------------------------ phân tích toàn bộ
+def analyze(folder: Path, settings: Settings, out_dir: Optional[Path] = None,
+            workers: Optional[int] = None,
+            progress: Optional[Callable[[int, int], None]] = None,
+            phase: Optional[Callable[[str], None]] = None,
+            log: Callable[[str], None] = lambda s: None) -> dict:
+    from ..engine import learn, scoring, similarity
+    folder = Path(folder).resolve()
+    if not folder.is_dir():
+        raise NotADirectoryError(f"Không tìm thấy thư mục: {folder}")
+    out_dir = Path(out_dir).resolve() if out_dir else default_out_dir(folder)
+    wd = work_dir(folder)
+
+    if phase:
+        phase("Đang quét thư mục")
+    paths = scan(folder, out_dir)
+    log(f"Tìm thấy {len(paths)} ảnh")
+    t0 = time.time()
+    feat_map, errors = extract_all(paths, settings, wd / "features.json", workers, progress, phase)
+    feats = [feat_map[str(p)] for p in paths if str(p) in feat_map]
+    log(f"Phân tích xong trong {time.time() - t0:.1f}s, {len(errors)} ảnh lỗi")
+
+    if phase:
+        phase("Đang gom nhóm và chấm điểm")
+    weights = learn.load_weights()
+    raw_groups = similarity.build_groups(feats, settings) if feats else []
+    groups = []
+    for g in raw_groups:
+        idx = list(g["members"])
+        members = [feats[i] for i in idx]
+        paths_g = [m["path"] for m in members]
+        d = scoring.decide(members, settings, weights)
+        need = bool(d.get("need_review"))
+        groups.append({
+            "id": len(groups), "key": group_key(paths_g), "members": paths_g,
+            "kind": g.get("kind", "single"), "similarity": g.get("similarity"),
+            "use_case": d.get("use_case"), "category": d.get("category"),
+            "rank": d.get("rank", list(range(len(paths_g)))), "keep": d.get("keep"),
+            "scores": d.get("scores", []), "faults": d.get("faults", []),
+            "vectors": d.get("vectors", []), "info": d.get("info", []),
+            "need_review": need, "reasons": d.get("reasons", []),
+            "status": "pending" if need else "auto", "chosen": None,
+        })
+
+    with SESSION_LOCK:
+        old = load_session(folder)
+        merged = _merge(old, groups)
+        session = {
+            "id": session_id_for(folder), "folder": str(folder), "out_dir": str(out_dir),
+            "created": time.time(), "mode": settings.mode,
+            "analysis_size": settings.analysis_size,
+            "groups": groups, "errors": errors, "merged_reviews": merged,
+        }
+        save_session(folder, session)
+    log(f"{len(groups)} nhóm, cần duyệt: {sum(g['status'] == 'pending' for g in groups)}, "
+        f"giữ lại {merged} lựa chọn cũ")
+    return session
+
+
+def _merge(old: Optional[dict], groups: list[dict]) -> int:
+    """Nhóm có danh sách ảnh y hệt nhóm cũ đã duyệt thì giữ nguyên lựa chọn của user."""
+    if not old:
+        return 0
+    by_members = {tuple(sorted(g["members"])): g for g in old.get("groups", [])
+                  if g.get("status") == "reviewed" and g.get("chosen") is not None}
+    n = 0
+    for g in groups:
+        og = by_members.get(tuple(sorted(g["members"])))
+        if og is None:
+            continue
+        try:
+            chosen_paths = [og["members"][i] for i in og["chosen"]]
+            g["chosen"] = sorted(g["members"].index(p) for p in chosen_paths)
+        except (IndexError, ValueError):
+            continue
+        g["status"] = "reviewed"
+        n += 1
+    return n
+
+
+def default_out_dir(folder: Path) -> Path:
+    folder = Path(folder).resolve()
+    return folder.parent / (folder.name + "_da_loc")
+
+
+# ------------------------------------------------------------------ tóm tắt
+USE_CASE_LABELS = {
+    "UC1": "Trùng gần y hệt",
+    "UC2": "Tương tự, không có người",
+    "UC3": "Tương tự, có người",
+    "UC5": "Ảnh đơn có lỗi",
+    "single": "Ảnh đơn không lỗi",
+}
+
+
+def summarize(session: dict) -> dict:
+    gs = session["groups"]
+    by_uc = {}
+    for g in gs:
+        by_uc[g["use_case"]] = by_uc.get(g["use_case"], 0) + 1
+    return {
+        "photos": sum(len(g["members"]) for g in gs),
+        "groups": len(gs),
+        "errors": len(session.get("errors", {})),
+        "by_use_case": [{"uc": k, "label": USE_CASE_LABELS.get(k, str(k)), "count": v}
+                        for k, v in sorted(by_uc.items(), key=lambda kv: str(kv[0]))],
+        "need_review": sum(g["need_review"] for g in gs),
+        "pending": sum(g["status"] == "pending" for g in gs),
+        "reviewed": sum(g["status"] == "reviewed" for g in gs),
+        "mode": session.get("mode"), "out_dir": session.get("out_dir"),
+    }

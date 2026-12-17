@@ -1,0 +1,696 @@
+[
+ {
+  "files": [
+   "DSC04545.jpg",
+   "DSC04547.jpg",
+   "DSC04548.jpg",
+   "DSC04549.jpg",
+   "DSC04550.jpg",
+   "DSC04551.jpg"
+  ],
+  "best": "DSC04547.jpg",
+  "acceptable": [
+   "DSC04547.jpg",
+   "DSC04548.jpg",
+   "DSC04550.jpg"
+  ],
+  "mixed": true,
+  "scenes": [
+   [
+    "DSC04545.jpg"
+   ],
+   [
+    "DSC04547.jpg",
+    "DSC04548.jpg",
+    "DSC04549.jpg",
+    "DSC04550.jpg",
+    "DSC04551.jpg"
+   ]
+  ],
+  "confidence": "medium",
+  "reason": "Ảnh 0 là cảnh đứng, các ảnh còn lại quỳ cầu hôn; chọn 1 mặt chú rể rõ, nét."
+ },
+ {
+  "files": [
+   "DSC03944.jpg",
+   "DSC03945.jpg",
+   "DSC03946.jpg",
+   "DSC03947.jpg"
+  ],
+  "best": "DSC03944.jpg",
+  "acceptable": [
+   "DSC03944.jpg",
+   "DSC03946.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Cả ba người mắt mở, cười tự nhiên."
+ },
+ {
+  "files": [
+   "DSC03960.jpg",
+   "DSC03961.jpg"
+  ],
+  "best": "DSC03961.jpg",
+  "acceptable": [
+   "DSC03961.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "high",
+  "reason": "Ảnh 1 hai người đều thấy mặt và cười; ảnh 0 bị tay che."
+ },
+ {
+  "files": [
+   "DSC03918.jpg",
+   "DSC03919.jpg",
+   "DSC03920.jpg"
+  ],
+  "best": "DSC03919.jpg",
+  "acceptable": [
+   "DSC03919.jpg",
+   "DSC03920.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Ba người mắt mở, nhìn thẳng; ảnh 0 người bên phải nheo mắt."
+ },
+ {
+  "files": [
+   "DSC04237.jpg",
+   "DSC04238.jpg",
+   "DSC04239.jpg"
+  ],
+  "best": "DSC04238.jpg",
+  "acceptable": [
+   "DSC04238.jpg",
+   "DSC04239.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "low",
+  "reason": "Chắp tay vái, thấy mặt rõ hơn ở ảnh 1."
+ },
+ {
+  "files": [
+   "DSC04667.jpg",
+   "DSC04668.jpg",
+   "DSC04669.jpg",
+   "DSC04670.jpg"
+  ],
+  "best": "DSC04667.jpg",
+  "acceptable": [
+   "DSC04667.jpg",
+   "DSC04668.jpg",
+   "DSC04669.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Cô dâu và đa số người mắt mở, biểu cảm tốt, bố cục đủ."
+ },
+ {
+  "files": [
+   "DSC03948.jpg",
+   "DSC03950.jpg"
+  ],
+  "best": "DSC03948.jpg",
+  "acceptable": [
+   "DSC03948.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Ba người cười tươi, mắt mở."
+ },
+ {
+  "files": [
+   "DSC03700.jpg",
+   "DSC03701.jpg",
+   "DSC03702.jpg",
+   "DSC03703.jpg"
+  ],
+  "best": "DSC03701.jpg",
+  "acceptable": [
+   "DSC03700.jpg",
+   "DSC03701.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "low",
+  "reason": "Cô dâu che miệng cười, ảnh 1 mắt rõ hơn; ảnh 3 miệng há."
+ },
+ {
+  "files": [
+   "DSC03522.jpg",
+   "DSC03523.jpg",
+   "DSC03524.jpg"
+  ],
+  "best": "DSC03524.jpg",
+  "acceptable": [
+   "DSC03523.jpg",
+   "DSC03524.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Cô dâu chú rể cười rạng rỡ, bé nhìn thẳng."
+ },
+ {
+  "files": [
+   "DSC04020.jpg",
+   "DSC04022.jpg",
+   "DSC04023.jpg"
+  ],
+  "best": "DSC04020.jpg",
+  "acceptable": [
+   "DSC04020.jpg",
+   "DSC04022.jpg",
+   "DSC04023.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "high",
+  "reason": "Cả ba gần như giống nhau, nhân vật mắt mở rõ."
+ },
+ {
+  "files": [
+   "DSC04293.jpg",
+   "DSC04294.jpg"
+  ],
+  "best": "DSC04293.jpg",
+  "acceptable": [
+   "DSC04293.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "low",
+  "reason": "Cô dâu nhìn rõ, bà cụ trao lì xì; ảnh 1 mặt bị chồng lấp."
+ },
+ {
+  "files": [
+   "DSC03829.jpg",
+   "DSC03830.jpg",
+   "DSC03831.jpg",
+   "DSC03832.jpg",
+   "DSC03833.jpg"
+  ],
+  "best": "DSC03831.jpg",
+  "acceptable": [
+   "DSC03829.jpg",
+   "DSC03831.jpg",
+   "DSC03832.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Cô dâu cười tươi, mắt mở, nhìn camera."
+ },
+ {
+  "files": [
+   "DSC04604.jpg",
+   "DSC04605.jpg",
+   "DSC04606.jpg"
+  ],
+  "best": "DSC04605.jpg",
+  "acceptable": [
+   "DSC04605.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Ảnh 1 cả hai nhìn xuống rót cát tự nhiên; ảnh 0 mặt cô dâu bị tay che, ảnh 2 miệng chu."
+ },
+ {
+  "files": [
+   "DSC03885.jpg",
+   "DSC03886.jpg",
+   "DSC03887.jpg"
+  ],
+  "best": "DSC03885.jpg",
+  "acceptable": [
+   "DSC03885.jpg",
+   "DSC03886.jpg",
+   "DSC03887.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "high",
+  "reason": "Cô dâu cười rạng rỡ, mắt mở, các ảnh tương đương."
+ },
+ {
+  "files": [
+   "DSC03581.jpg",
+   "DSC03582.jpg",
+   "DSC03583.jpg"
+  ],
+  "best": "DSC03582.jpg",
+  "acceptable": [
+   "DSC03581.jpg",
+   "DSC03582.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Mọi người mắt mở, nhìn camera, ảnh 1 nét."
+ },
+ {
+  "files": [
+   "DSC03504.jpg",
+   "DSC03505.jpg",
+   "DSC03507.jpg"
+  ],
+  "best": "DSC03504.jpg",
+  "acceptable": [
+   "DSC03504.jpg",
+   "DSC03505.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Cả bốn người mắt mở, cười; ảnh 2 có người lạ chen vào."
+ },
+ {
+  "files": [
+   "DSC03734.jpg",
+   "DSC03735.jpg",
+   "DSC03737.jpg",
+   "DSC03738.jpg"
+  ],
+  "best": "DSC03734.jpg",
+  "acceptable": [
+   "DSC03734.jpg",
+   "DSC03738.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Mọi người cười, mắt mở, bé nhìn camera."
+ },
+ {
+  "files": [
+   "DSC04295.jpg",
+   "DSC04296.jpg",
+   "DSC04297.jpg",
+   "DSC04298.jpg"
+  ],
+  "best": "DSC04296.jpg",
+  "acceptable": [
+   "DSC04295.jpg",
+   "DSC04296.jpg",
+   "DSC04297.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Cô dâu nhìn xuống nghi lễ, chú rể mắt mở, bố cục gọn."
+ },
+ {
+  "files": [
+   "DSC03866.jpg",
+   "DSC03867.jpg",
+   "DSC03868.jpg",
+   "DSC03869.jpg"
+  ],
+  "best": "DSC03867.jpg",
+  "acceptable": [
+   "DSC03866.jpg",
+   "DSC03867.jpg",
+   "DSC03868.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "high",
+  "reason": "Cô dâu cười tươi mắt mở, bố cục đủ; ảnh 3 xa hơn."
+ },
+ {
+  "files": [
+   "DSC04645.jpg",
+   "DSC04646.jpg",
+   "DSC04648.jpg"
+  ],
+  "best": "DSC04646.jpg",
+  "acceptable": [
+   "DSC04645.jpg",
+   "DSC04646.jpg",
+   "DSC04648.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Cô dâu chú rể cười, mắt mở, mọi người nhìn thẳng."
+ },
+ {
+  "files": [
+   "DSC04290.jpg",
+   "DSC04291.jpg"
+  ],
+  "best": "DSC04290.jpg",
+  "acceptable": [
+   "DSC04290.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "high",
+  "reason": "Ảnh 0 nam bên trái miệng khép, không bị người che; ảnh 1 người bên phải chắn và nam há miệng."
+ },
+ {
+  "files": [
+   "DSC03988.jpg",
+   "DSC03989.jpg",
+   "DSC03990.jpg",
+   "DSC03991.jpg"
+  ],
+  "best": "DSC03988.jpg",
+  "acceptable": [
+   "DSC03988.jpg",
+   "DSC03991.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Cô gái cười tươi mắt mở, mặt rõ."
+ },
+ {
+  "files": [
+   "DSC03888.jpg",
+   "DSC03889.jpg",
+   "DSC03890.jpg"
+  ],
+  "best": "DSC03888.jpg",
+  "acceptable": [
+   "DSC03888.jpg",
+   "DSC03889.jpg",
+   "DSC03890.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Cả ba đều cười tự nhiên, mắt mở, gần như giống nhau."
+ },
+ {
+  "files": [
+   "DSC04638.jpg",
+   "DSC04639.jpg"
+  ],
+  "best": "DSC04638.jpg",
+  "acceptable": [
+   "DSC04638.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Cả hai mặt nhìn nghiêng rõ, ảnh 0 chú rể mặt rõ hơn."
+ },
+ {
+  "files": [
+   "DSC03951.jpg",
+   "DSC03952.jpg",
+   "DSC03953.jpg",
+   "DSC03954.jpg",
+   "DSC03955.jpg",
+   "DSC03956.jpg",
+   "DSC03957.jpg",
+   "DSC03958.jpg"
+  ],
+  "best": "DSC03951.jpg",
+  "acceptable": [
+   "DSC03951.jpg",
+   "DSC03954.jpg",
+   "DSC03957.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Cả bốn người đều cười, mắt mở; các ảnh khác có người nhắm/nheo mắt."
+ },
+ {
+  "files": [
+   "DSC03808.jpg",
+   "DSC03809.jpg",
+   "DSC03810.jpg",
+   "DSC03811.jpg"
+  ],
+  "best": "DSC03810.jpg",
+  "acceptable": [
+   "DSC03810.jpg",
+   "DSC03811.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "high",
+  "reason": "Cô dâu cười tươi mắt mở; ảnh 0,1 mắt nhắm/nheo."
+ },
+ {
+  "files": [
+   "DSC03676.jpg",
+   "DSC03677.jpg"
+  ],
+  "best": "DSC03677.jpg",
+  "acceptable": [
+   "DSC03677.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Cô dâu chú rể cười, bố cục gọn; ảnh 0 cô dâu miệng mở nói."
+ },
+ {
+  "files": [
+   "DSC03776.jpg",
+   "DSC03777.jpg",
+   "DSC03778.jpg"
+  ],
+  "best": "DSC03776.jpg",
+  "acceptable": [
+   "DSC03776.jpg",
+   "DSC03777.jpg",
+   "DSC03778.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Cô gái cười mắt mở ở cả ba ảnh."
+ },
+ {
+  "files": [
+   "DSC03424.jpg",
+   "DSC03425.jpg",
+   "DSC03426.jpg",
+   "DSC03427.jpg"
+  ],
+  "best": "DSC03425.jpg",
+  "acceptable": [
+   "DSC03425.jpg",
+   "DSC03426.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Mọi người nhìn thẳng, mắt mở, rõ nét; ảnh 0 vài mặt nền bị mờ."
+ },
+ {
+  "files": [
+   "DSC03428.jpg",
+   "DSC03429.jpg"
+  ],
+  "best": "DSC03429.jpg",
+  "acceptable": [
+   "DSC03429.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "low",
+  "reason": "Bố cục gọn hơn, người chính nhìn rõ."
+ },
+ {
+  "files": [
+   "DSC03569.jpg",
+   "DSC03570.jpg",
+   "DSC03571.jpg"
+  ],
+  "best": "DSC03569.jpg",
+  "acceptable": [
+   "DSC03569.jpg",
+   "DSC03571.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Cả hai cười, mắt mở; ảnh 1 cô dâu nheo mắt."
+ },
+ {
+  "files": [
+   "DSC03895.jpg",
+   "DSC03896.jpg",
+   "DSC03897.jpg",
+   "DSC03898.jpg",
+   "DSC03899.jpg"
+  ],
+  "best": "DSC03895.jpg",
+  "acceptable": [
+   "DSC03895.jpg",
+   "DSC03896.jpg",
+   "DSC03897.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Cảnh cổng sạch, không người vào khung; ảnh 3,4 có người ở mép trái."
+ },
+ {
+  "files": [
+   "DSC03382.jpg",
+   "DSC03383.jpg"
+  ],
+  "best": "DSC03382.jpg",
+  "acceptable": [
+   "DSC03382.jpg",
+   "DSC03383.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "high",
+  "reason": "Hai ảnh gần như giống nhau, đều nét."
+ },
+ {
+  "files": [
+   "DSC04717.jpg",
+   "DSC04718.jpg",
+   "DSC04719.jpg",
+   "DSC04720.jpg",
+   "DSC04721.jpg",
+   "DSC04722.jpg",
+   "DSC04723.jpg",
+   "DSC04724.jpg",
+   "DSC04725.jpg",
+   "DSC04726.jpg"
+  ],
+  "best": "DSC04721.jpg",
+  "acceptable": [
+   "DSC04720.jpg",
+   "DSC04721.jpg"
+  ],
+  "mixed": true,
+  "scenes": [
+   [
+    "DSC04717.jpg",
+    "DSC04718.jpg"
+   ],
+   [
+    "DSC04719.jpg",
+    "DSC04720.jpg",
+    "DSC04721.jpg"
+   ],
+   [
+    "DSC04722.jpg",
+    "DSC04723.jpg",
+    "DSC04724.jpg",
+    "DSC04725.jpg",
+    "DSC04726.jpg"
+   ]
+  ],
+  "confidence": "medium",
+  "reason": "Ảnh 4 mọi người cười, mắt mở, tạo dáng trái tim; có 3 tư thế khác nhau."
+ },
+ {
+  "files": [
+   "DSC04631.jpg",
+   "DSC04632.jpg"
+  ],
+  "best": "DSC04631.jpg",
+  "acceptable": [
+   "DSC04631.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Cả bốn người cười tự nhiên; ảnh 1 chú rể mặt đơ."
+ },
+ {
+  "files": [
+   "DSC04496.jpg",
+   "DSC04497.jpg"
+  ],
+  "best": "DSC04496.jpg",
+  "acceptable": [
+   "DSC04496.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "low",
+  "reason": "Cô gái nghiêng mặt rõ, bố cục đầy đủ hơn."
+ },
+ {
+  "files": [
+   "DSC03492.jpg",
+   "DSC03493.jpg",
+   "DSC03495.jpg"
+  ],
+  "best": "DSC03493.jpg",
+  "acceptable": [
+   "DSC03493.jpg",
+   "DSC03495.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Cả bốn người cười, mắt mở; ảnh 0 chú rể mặt đơ."
+ },
+ {
+  "files": [
+   "DSC03871.jpg",
+   "DSC03872.jpg",
+   "DSC03873.jpg",
+   "DSC03874.jpg",
+   "DSC03875.jpg",
+   "DSC03876.jpg"
+  ],
+  "best": "DSC03871.jpg",
+  "acceptable": [
+   "DSC03871.jpg",
+   "DSC03874.jpg",
+   "DSC03875.jpg",
+   "DSC03876.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Cô dâu cười tươi, mắt mở, nét."
+ },
+ {
+  "files": [
+   "DSC04270.jpg",
+   "DSC04271.jpg"
+  ],
+  "best": "DSC04271.jpg",
+  "acceptable": [
+   "DSC04270.jpg",
+   "DSC04271.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Cặp đôi cười, mắt mở, chú rể giơ ngón cái rõ."
+ },
+ {
+  "files": [
+   "DSC03962.jpg",
+   "DSC03963.jpg",
+   "DSC03964.jpg",
+   "DSC03965.jpg"
+  ],
+  "best": "DSC03962.jpg",
+  "acceptable": [
+   "DSC03962.jpg",
+   "DSC03963.jpg",
+   "DSC03964.jpg"
+  ],
+  "mixed": false,
+  "scenes": [],
+  "confidence": "medium",
+  "reason": "Hai người cười mắt mở; ảnh 3 có người lạ chen vào mép."
+ }
+]

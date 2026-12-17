@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Photo Culler – Tất cả nhóm{% endblock %}
+{% block head %}
+<style>
+  .row { display:flex; gap:12px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px; margin-bottom:8px; }
+  .row .th { display:flex; gap:4px; }
+  .row img { height:84px; width:112px; object-fit:cover; border-radius:4px; background:#000; border:2px solid transparent; }
+  .row img.k { border-color:var(--ok); }
+  .row .info { flex:1; min-width:0; }
+  .tag { display:inline-block; font-size:11px; padding:1px 7px; border-radius:10px; background:#2a2a2a; margin-right:6px; }
+  .tag.pending { background:var(--warn); color:#000; }
+  .tag.reviewed { background:var(--acc); color:#000; }
+  .toolbar { display:flex; gap:10px; align-items:center; margin-bottom:12px; flex-wrap:wrap; }
+</style>
+{% endblock %}
+{% block body %}
+<main>
+  <div class="toolbar">
+    <h2 style="margin:0">Tất cả nhóm</h2>
+    <select id="filter">
+      <option value="multi">Nhóm nhiều ảnh</option>
+      <option value="all">Tất cả (kể cả ảnh đơn)</option>
+      <option value="pending">Cần bạn chọn</option>
+      <option value="auto">Máy tự chọn</option>
+      <option value="reviewed">Đã duyệt</option>
+    </select>
+    <span class="stats">Ảnh viền xanh là ảnh sẽ được giữ. Bấm “Sửa” để đổi lựa chọn.</span>
+  </div>
+  <div id="list"></div>
+</main>
+{% endblock %}
+{% block script %}
+<script>
+const ST = {pending:"Cần chọn", auto:"Máy tự chọn", reviewed:"Đã duyệt"};
+async function load() {
+  const r = await api("/api/groups?detail=1&filter=" + $("#filter").value);
+  $("#hstats").textContent = `Cần chọn: ${r.stats.pending} · Đã duyệt: ${r.stats.reviewed}`;
+  if (!r.groups.length) { $("#list").innerHTML = '<p class="stats">Không có nhóm nào.</p>'; return; }
+  $("#list").innerHTML = r.groups.slice(0, 400).map(g => {
+    const kept = g.status === "reviewed" && g.chosen ? g.chosen : (g.keep === null ? [] : [g.keep]);
+    return `<div class="row"><div class="th">${g.members.slice(0, 6).map((m, i) =>
+      `<img loading="lazy" class="${kept.includes(i) ? "k" : ""}" src="/img?p=${encodeURIComponent(m)}&s=240" title="${esc(g.names[i])}">`).join("")}${g.count > 6 ? `<span class="stats">+${g.count - 6}</span>` : ""}</div>
+      <div class="info"><b>Nhóm #${g.id}</b> · ${g.count} ảnh <span class="tag ${g.status}">${ST[g.status]}</span><span class="tag">${esc(UC[g.use_case] || g.use_case)}</span>
+      <div class="stats">${kept.length ? "Giữ: " + kept.map(i => esc(g.names[i])).join(", ") : "Bỏ hết"}${g.reasons.length ? " · " + g.reasons.map(esc).join(" · ") : ""}</div></div>
+      <a href="/review?g=${g.id}"><button class="ghost">Sửa</button></a></div>`;
+  }).join("") + (r.groups.length > 400 ? `<p class="stats">Chỉ hiện 400 nhóm đầu (${r.groups.length} nhóm). Dùng bộ lọc để thu hẹp.</p>` : "");
+}
+$("#filter").onchange = load;
+load();
+</script>
+{% endblock %}

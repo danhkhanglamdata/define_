@@ -1,0 +1,10 @@
+[
+  {"files": ["20261213_053330.jpg", "20261213_053334.jpg", "20261213_053340.jpg"],
+   "best": "20261213_053330.jpg",
+   "acceptable": ["20261213_053330.jpg", "20261213_053334.jpg", "20261213_053340.jpg"],
+   "note": "Ca bắt buộc của người dùng: cùng 2 người, máy xê dịch -> phải chung 1 nhóm, giữ 1 tấm"},
+  {"files": ["20261213_052953.jpg", "20261213_052954.jpg"],
+   "best": "20261213_052953.jpg",
+   "acceptable": ["20261213_052953.jpg", "20261213_052954.jpg"],
+   "note": "Ca bắt buộc của người dùng: ảnh chụp liên tiếp -> chung 1 nhóm, giữ 1 tấm"}
+]
