@@ -8,6 +8,7 @@ import threading
 import time
 import multiprocessing
 from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures.process import BrokenProcessPool
 from pathlib import Path
 from typing import Callable, Optional
 
@@ -134,6 +135,67 @@ def _worker_init(settings: Settings):
     models.init_worker(settings)
 
 
+
+CRASH_MSG = "Ảnh làm tiến trình phân tích bị dừng đột ngột (ảnh lỗi hoặc thiếu RAM), đã bỏ qua"
+WORKER_RAM_MB = 1300   # mỗi tiến trình nạp đủ model + 1 ảnh lớn: ~1 GB đo trên ảnh 33 MP
+
+
+def _ram_workers() -> int:
+    """Số tiến trình tối đa mà RAM còn trống cho phép (không đo được thì không giới hạn)."""
+    try:
+        import psutil
+        avail = psutil.virtual_memory().available
+    except Exception:
+        try:
+            with open("/proc/meminfo") as f:
+                info = {l.split(":")[0]: int(l.split()[1]) * 1024 for l in f}
+            avail = info["MemAvailable"]
+        except Exception:
+            return 1 << 30
+    return max(1, int(avail // (WORKER_RAM_MB * 2**20)))
+
+
+def _new_pool(n: int, settings: Settings) -> ProcessPoolExecutor:
+    return ProcessPoolExecutor(n, mp_context=multiprocessing.get_context("spawn"),
+                               initializer=_worker_init, initargs=(settings,))
+
+
+def _run_pool(todo: list[str], settings: Settings, workers: int, record) -> None:
+    """Chạy song song; nếu một tiến trình con chết đột ngột (BrokenProcessPool), không
+    bỏ cả lô: chạy lại từng ảnh đang dở trong một tiến trình riêng để tìm đúng ảnh gây
+    lỗi (ghi lỗi cho ảnh đó), rồi tiếp tục song song với số luồng giảm dần."""
+    remaining = list(todo)
+    while remaining:
+        finished = set()
+        try:
+            with _new_pool(workers, settings) as ex:
+                futs = {ex.submit(_job, p, settings): p for p in remaining}
+                for fu in as_completed(futs):
+                    res = fu.result()
+                    record(*res)
+                    finished.add(futs[fu])
+            return
+        except BrokenProcessPool:
+            remaining = [p for p in remaining if p not in finished]
+        # các ảnh đang dở nằm ở đầu hàng đợi: thử từng ảnh một, tiến trình riêng
+        suspects, remaining = remaining[:workers + 2], remaining[workers + 2:]
+        crashed = False
+        with _new_pool(1, settings) as ex1:
+            pool = ex1
+            for p in suspects:
+                try:
+                    record(*pool.submit(_job, p, settings).result())
+                except BrokenProcessPool:
+                    record(p, None, CRASH_MSG)
+                    crashed = True
+                    pool.shutdown(wait=False)
+                    pool = _new_pool(1, settings)
+            if pool is not ex1:
+                pool.shutdown()
+        if not crashed:          # không ảnh nào tự gây lỗi: nhiều khả năng thiếu RAM
+            workers = max(1, workers - 1)
+
+
 def extract_all(paths: list[Path], settings: Settings, cache_file: Path,
                 workers: Optional[int] = None,
                 progress: Optional[Callable[[int, int], None]] = None,
@@ -192,11 +254,7 @@ def extract_all(paths: list[Path], settings: Settings, cache_file: Path,
             for p in todo:
                 record(*_job(p, settings))
         else:
-            with ProcessPoolExecutor(workers, mp_context=multiprocessing.get_context("spawn"),
-                                 initializer=_worker_init, initargs=(settings,)) as ex:
-                futs = [ex.submit(_job, p, settings) for p in todo]
-                for fu in as_completed(futs):
-                    record(*fu.result())
+            _run_pool(todo, settings, min(workers, _ram_workers()), record)
 
     # lưu cache cuối, bỏ các mục không còn dùng
     live = set(keys.values())
