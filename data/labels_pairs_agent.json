@@ -1,0 +1,3368 @@
+[
+ {
+  "id": "p000",
+  "set": "psc",
+  "a": "DSC03537.jpg",
+  "b": "DSC03523.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "A couple posing; B couple holding child, different shot"
+ },
+ {
+  "id": "p001",
+  "set": "psc",
+  "a": "DSC04315.jpg",
+  "b": "DSC04316.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same family group pose; faces equally fine"
+ },
+ {
+  "id": "p002",
+  "set": "psc",
+  "a": "DSC03604.jpg",
+  "b": "DSC03596.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "A includes grandmother, landscape; B couple only, portrait"
+ },
+ {
+  "id": "p003",
+  "set": "psc",
+  "a": "DSC04099.jpg",
+  "b": "DSC04078.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Procession at different locations, different people framed"
+ },
+ {
+  "id": "p004",
+  "set": "phone",
+  "a": "20261213_055414.jpg",
+  "b": "20261213_055356.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Landscape wide vs portrait close; different orientation"
+ },
+ {
+  "id": "p005",
+  "set": "psc",
+  "a": "DSC04099.jpg",
+  "b": "DSC04108.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Procession at different place, petals in B"
+ },
+ {
+  "id": "p006",
+  "set": "phone",
+  "a": "20261213_071152.jpg",
+  "b": "20261213_071156.jpg",
+  "same": "unsure",
+  "keep": null,
+  "why": "Same dancing group, positions and poses shift candidly"
+ },
+ {
+  "id": "p007",
+  "set": "psc",
+  "a": "DSC04495.jpg",
+  "b": "DSC04494.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same pose holding tray; both faces fine"
+ },
+ {
+  "id": "p008",
+  "set": "psc",
+  "a": "DSC04292.jpg",
+  "b": "DSC04291.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Portrait vs landscape; different framing"
+ },
+ {
+  "id": "p009",
+  "set": "psc",
+  "a": "DSC04315.jpg",
+  "b": "DSC04332.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different group of people around couple"
+ },
+ {
+  "id": "p010",
+  "set": "phone",
+  "a": "20261213_060523_1.jpg",
+  "b": "20261213_060523_1.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same big group photo; differences negligible"
+ },
+ {
+  "id": "p011",
+  "set": "psc",
+  "a": "DSC03693.jpg",
+  "b": "DSC03674.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Bride seated vs couple walking; different scene"
+ },
+ {
+  "id": "p012",
+  "set": "psc",
+  "a": "DSC03809.jpg",
+  "b": "DSC03811.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same pose; A bride eyes downcast, B eyes open"
+ },
+ {
+  "id": "p013",
+  "set": "psc",
+  "a": "DSC04471.jpg",
+  "b": "DSC04446.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and orientation"
+ },
+ {
+  "id": "p014",
+  "set": "psc",
+  "a": "DSC03475.jpg",
+  "b": "DSC03464.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different guests greeted at different spot"
+ },
+ {
+  "id": "p015",
+  "set": "psc",
+  "a": "DSC03617.jpg",
+  "b": "DSC03616.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same bowing pose, faces equally down"
+ },
+ {
+  "id": "p016",
+  "set": "psc",
+  "a": "DSC03724.jpg",
+  "b": "DSC03728.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Landscape vs portrait orientation"
+ },
+ {
+  "id": "p017",
+  "set": "psc",
+  "a": "DSC04584.jpg",
+  "b": "DSC04603.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Cake cutting vs sand pouring; different action"
+ },
+ {
+  "id": "p018",
+  "set": "psc",
+  "a": "DSC04326.jpg",
+  "b": "DSC04298.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different relative giving gift, different framing"
+ },
+ {
+  "id": "p019",
+  "set": "psc",
+  "a": "DSC03449.jpg",
+  "b": "DSC03442.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Procession at different street position and framing"
+ },
+ {
+  "id": "p020",
+  "set": "psc",
+  "a": "DSC03772.jpg",
+  "b": "DSC03775.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same bride, backdrop, standing pose; A face turned in profile"
+ },
+ {
+  "id": "p021",
+  "set": "phone",
+  "a": "20261213_063618.jpg",
+  "b": "20261213_064549.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different runner as main subject"
+ },
+ {
+  "id": "p022",
+  "set": "psc",
+  "a": "DSC04310.jpg",
+  "b": "DSC04556.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Veil adjusting vs ring exchange; different people and orientation"
+ },
+ {
+  "id": "p023",
+  "set": "psc",
+  "a": "DSC03920.jpg",
+  "b": "DSC03934.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different guests posing with groom; orientation differs"
+ },
+ {
+  "id": "p024",
+  "set": "psc",
+  "a": "DSC03879.jpg",
+  "b": "DSC03895.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Close detail of gate vs wide venue shot"
+ },
+ {
+  "id": "p025",
+  "set": "psc",
+  "a": "DSC03773.jpg",
+  "b": "DSC03790.jpg",
+  "same": "unsure",
+  "keep": null,
+  "why": "A smiling at camera; B looks down holding skirt, gesture changed"
+ },
+ {
+  "id": "p026",
+  "set": "psc",
+  "a": "DSC04293.jpg",
+  "b": "DSC04294.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same gift moment; bride's face clearer and more open in A"
+ },
+ {
+  "id": "p027",
+  "set": "psc",
+  "a": "DSC04856.jpg",
+  "b": "DSC03648.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different groups of people"
+ },
+ {
+  "id": "p028",
+  "set": "psc",
+  "a": "DSC04209.jpg",
+  "b": "DSC03586.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Incense offering vs gift handover; different people"
+ },
+ {
+  "id": "p029",
+  "set": "psc",
+  "a": "DSC03684.jpg",
+  "b": "DSC03682.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same bridesmaid lineup and pose; faces comparable"
+ },
+ {
+  "id": "p030",
+  "set": "phone",
+  "a": "20261213_060451.jpg",
+  "b": "20261213_060529.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same group photo; A has photographer blocking foreground"
+ },
+ {
+  "id": "p031",
+  "set": "psc",
+  "a": "DSC03452.jpg",
+  "b": "DSC04126.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Procession, different people and street spot"
+ },
+ {
+  "id": "p032",
+  "set": "psc",
+  "a": "DSC04749.jpg",
+  "b": "DSC04755.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Standing straight vs friends hugging bride"
+ },
+ {
+  "id": "p033",
+  "set": "phone",
+  "a": "20261213_070550.jpg",
+  "b": "20261213_070550(0).jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same V-sign pose; both faces sharp and smiling"
+ },
+ {
+  "id": "p034",
+  "set": "psc",
+  "a": "DSC04089.jpg",
+  "b": "DSC03733.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and place"
+ },
+ {
+  "id": "p035",
+  "set": "psc",
+  "a": "DSC03584.jpg",
+  "b": "DSC03586.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same gift handover pose; faces equally fine"
+ },
+ {
+  "id": "p036",
+  "set": "psc",
+  "a": "DSC04726.jpg",
+  "b": "DSC04725.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same group gesture; B bride turned to groom, mouth open"
+ },
+ {
+  "id": "p037",
+  "set": "psc",
+  "a": "DSC03977.jpg",
+  "b": "DSC03944.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people: couple vs trio"
+ },
+ {
+  "id": "p038",
+  "set": "psc",
+  "a": "DSC03765.jpg",
+  "b": "DSC03764.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same group pose; faces nearly identical"
+ },
+ {
+  "id": "p039",
+  "set": "psc",
+  "a": "DSC04469.jpg",
+  "b": "DSC04472.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Handshake vs hands pressed together; different gesture"
+ },
+ {
+  "id": "p040",
+  "set": "psc",
+  "a": "DSC03971.jpg",
+  "b": "DSC03774.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different person and backdrop"
+ },
+ {
+  "id": "p041",
+  "set": "psc",
+  "a": "DSC04757.jpg",
+  "b": "DSC04750.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Friends hugging bride vs standing with finger hearts"
+ },
+ {
+  "id": "p042",
+  "set": "psc",
+  "a": "DSC03347.jpg",
+  "b": "DSC03879.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different decor locations, no people"
+ },
+ {
+  "id": "p043",
+  "set": "psc",
+  "a": "DSC03356.jpg",
+  "b": "DSC03347.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Close angled sign vs wide backdrop shot"
+ },
+ {
+  "id": "p044",
+  "set": "phone",
+  "a": "20261213_055224.jpg",
+  "b": "20261213_054508.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and place"
+ },
+ {
+  "id": "p045",
+  "set": "psc",
+  "a": "DSC04800.jpg",
+  "b": "DSC04667.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different guest groups with couple"
+ },
+ {
+  "id": "p046",
+  "set": "psc",
+  "a": "DSC03595.jpg",
+  "b": "DSC03604.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different arrangement: grandma praying aside vs standing between"
+ },
+ {
+  "id": "p047",
+  "set": "psc",
+  "a": "DSC03421.jpg",
+  "b": "DSC03419.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same pose holding offering; faces equally fine"
+ },
+ {
+  "id": "p048",
+  "set": "psc",
+  "a": "DSC03805.jpg",
+  "b": "DSC04089.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and place"
+ },
+ {
+  "id": "p049",
+  "set": "psc",
+  "a": "DSC04046.jpg",
+  "b": "DSC03961.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different place and pose"
+ },
+ {
+  "id": "p050",
+  "set": "psc",
+  "a": "DSC03566.jpg",
+  "b": "DSC04044.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different guests at different tables"
+ },
+ {
+  "id": "p051",
+  "set": "psc",
+  "a": "DSC03780.jpg",
+  "b": "DSC03823.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Bouquet close-up vs bride portrait"
+ },
+ {
+  "id": "p052",
+  "set": "psc",
+  "a": "DSC03556.jpg",
+  "b": "DSC04164.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different speakers and places"
+ },
+ {
+  "id": "p053",
+  "set": "phone",
+  "a": "20261213_065948.jpg",
+  "b": "20261213_065628.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Stretching bent over vs standing; different framing"
+ },
+ {
+  "id": "p054",
+  "set": "psc",
+  "a": "DSC03934.jpg",
+  "b": "DSC03927.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different group of guests and gesture"
+ },
+ {
+  "id": "p055",
+  "set": "psc",
+  "a": "DSC03537.jpg",
+  "b": "DSC03604.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Couple at entrance vs trio with grandmother elsewhere"
+ },
+ {
+  "id": "p056",
+  "set": "psc",
+  "a": "DSC03790.jpg",
+  "b": "DSC03890.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Portrait vs landscape; different pose"
+ },
+ {
+  "id": "p057",
+  "set": "psc",
+  "a": "DSC04237.jpg",
+  "b": "DSC04213.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Bowing head vs standing upright, different pose"
+ },
+ {
+  "id": "p058",
+  "set": "psc",
+  "a": "DSC04879.jpg",
+  "b": "DSC04718.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and backdrop"
+ },
+ {
+  "id": "p059",
+  "set": "psc",
+  "a": "DSC04853.jpg",
+  "b": "DSC04850.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same outstretched-arms group pose; faces comparable"
+ },
+ {
+  "id": "p060",
+  "set": "psc",
+  "a": "DSC03812.jpg",
+  "b": "DSC03814.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same standing bride pose; both faces open and smiling"
+ },
+ {
+  "id": "p061",
+  "set": "psc",
+  "a": "DSC04098.jpg",
+  "b": "DSC04127.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Procession at different spots, different people framed"
+ },
+ {
+  "id": "p062",
+  "set": "psc",
+  "a": "DSC03687.jpg",
+  "b": "DSC03684.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Bride raising arm vs holding bouquet; different gesture"
+ },
+ {
+  "id": "p063",
+  "set": "psc",
+  "a": "DSC03894.jpg",
+  "b": "DSC03890.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same bouquet-forward pose, framing shift; faces both fine"
+ },
+ {
+  "id": "p064",
+  "set": "phone",
+  "a": "20261213_063158.jpg",
+  "b": "20261213_063116.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different runners as subjects"
+ },
+ {
+  "id": "p065",
+  "set": "phone",
+  "a": "20261213_070516.jpg",
+  "b": "20261213_070513.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same back-turned V-sign pose; B face fully hidden"
+ },
+ {
+  "id": "p066",
+  "set": "psc",
+  "a": "DSC03427.jpg",
+  "b": "DSC03424.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same gift-tray pose; both faces fine"
+ },
+ {
+  "id": "p067",
+  "set": "phone",
+  "a": "20261213_071017.jpg",
+  "b": "20261213_071018.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same group pose, zoom shift; B right man looks away"
+ },
+ {
+  "id": "p068",
+  "set": "psc",
+  "a": "DSC04117.jpg",
+  "b": "DSC04388.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Groom walking vs elders walking; different people, orientation"
+ },
+ {
+  "id": "p069",
+  "set": "phone",
+  "a": "20261213_071731.jpg",
+  "b": "20261213_071757.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Arms-out gesture vs hands framing face"
+ },
+ {
+  "id": "p070",
+  "set": "phone",
+  "a": "20261213_065801.jpg",
+  "b": "20261213_065800.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same stretching pose; A face turned sideways, B faces camera"
+ },
+ {
+  "id": "p071",
+  "set": "psc",
+  "a": "DSC04245.jpg",
+  "b": "DSC04244.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same bowing pose, minor hand shift; faces equally downcast"
+ },
+ {
+  "id": "p072",
+  "set": "psc",
+  "a": "DSC03822.jpg",
+  "b": "DSC03777.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Landscape vs portrait orientation"
+ },
+ {
+  "id": "p073",
+  "set": "psc",
+  "a": "DSC04290.jpg",
+  "b": "DSC04291.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same gift moment; bride and grandma faces comparable"
+ },
+ {
+  "id": "p074",
+  "set": "psc",
+  "a": "DSC04734.jpg",
+  "b": "DSC04732.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Portrait vs landscape; different framing"
+ },
+ {
+  "id": "p075",
+  "set": "psc",
+  "a": "DSC03645.jpg",
+  "b": "DSC03651.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same group same pose, slight reshuffle; faces fine in both"
+ },
+ {
+  "id": "p076",
+  "set": "phone",
+  "a": "20261213_055333.jpg",
+  "b": "20261213_055329.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different main person"
+ },
+ {
+  "id": "p077",
+  "set": "psc",
+  "a": "DSC04000.jpg",
+  "b": "DSC03998.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "portrait vs landscape"
+ },
+ {
+  "id": "p078",
+  "set": "psc",
+  "a": "DSC04238.jpg",
+  "b": "DSC04239.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "hands together looking up vs bowing"
+ },
+ {
+  "id": "p079",
+  "set": "phone",
+  "a": "20261213_070021.jpg",
+  "b": "20261213_065948.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different framing and different people in foreground"
+ },
+ {
+  "id": "p080",
+  "set": "phone",
+  "a": "20261213_070030.jpg",
+  "b": "20261213_065948.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different framing and foreground people"
+ },
+ {
+  "id": "p081",
+  "set": "psc",
+  "a": "DSC04683.jpg",
+  "b": "DSC03907.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different group and backdrop"
+ },
+ {
+  "id": "p082",
+  "set": "psc",
+  "a": "DSC03411.jpg",
+  "b": "DSC03529.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "people with tray vs decor-only shot"
+ },
+ {
+  "id": "p083",
+  "set": "psc",
+  "a": "DSC03426.jpg",
+  "b": "DSC03417.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same parents and pose, different tray; both fine"
+ },
+ {
+  "id": "p084",
+  "set": "psc",
+  "a": "DSC04472.jpg",
+  "b": "DSC04471.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "A man on right looks away; B both face camera"
+ },
+ {
+  "id": "p085",
+  "set": "phone",
+  "a": "20261213_071740.jpg",
+  "b": "20261213_071735.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "hand-at-face gesture vs open palms gesture"
+ },
+ {
+  "id": "p086",
+  "set": "psc",
+  "a": "DSC04226.jpg",
+  "b": "DSC04242.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "wide landscape vs portrait close-up"
+ },
+ {
+  "id": "p087",
+  "set": "phone",
+  "a": "20261213_065155.jpg",
+  "b": "20261213_065154.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "same runners; A closer, faces larger and clearer"
+ },
+ {
+  "id": "p088",
+  "set": "phone",
+  "a": "20261213_060140.jpg",
+  "b": "20261213_060045.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different arrangement, kneeling person vs all standing"
+ },
+ {
+  "id": "p089",
+  "set": "psc",
+  "a": "DSC04820.jpg",
+  "b": "DSC04822.jpg",
+  "same": "unsure",
+  "keep": null,
+  "why": "same pose but looking at camera vs at each other"
+ },
+ {
+  "id": "p090",
+  "set": "psc",
+  "a": "DSC04332.jpg",
+  "b": "DSC04318.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different group of people"
+ },
+ {
+  "id": "p091",
+  "set": "psc",
+  "a": "DSC03356.jpg",
+  "b": "DSC03357.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same decor sign, slight shift, no people"
+ },
+ {
+  "id": "p092",
+  "set": "psc",
+  "a": "DSC04563.jpg",
+  "b": "DSC04309.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different people and action"
+ },
+ {
+  "id": "p093",
+  "set": "psc",
+  "a": "DSC03827.jpg",
+  "b": "DSC03830.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "portrait close-up vs landscape wide"
+ },
+ {
+  "id": "p094",
+  "set": "psc",
+  "a": "DSC03451.jpg",
+  "b": "DSC03445.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "procession at different spot, different backdrop"
+ },
+ {
+  "id": "p095",
+  "set": "psc",
+  "a": "DSC04392.jpg",
+  "b": "DSC04389.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different main people and framing"
+ },
+ {
+  "id": "p096",
+  "set": "psc",
+  "a": "DSC04081.jpg",
+  "b": "DSC03918.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different people and backdrop"
+ },
+ {
+  "id": "p097",
+  "set": "phone",
+  "a": "20261213_064019.jpg",
+  "b": "20261213_064022.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different runner in foreground"
+ },
+ {
+  "id": "p098",
+  "set": "psc",
+  "a": "DSC03815.jpg",
+  "b": "DSC03820.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "looking down holding bouquet vs arm raised"
+ },
+ {
+  "id": "p099",
+  "set": "phone",
+  "a": "20261213_053330.jpg",
+  "b": "20261213_053340.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different action, extra person's arm in A"
+ },
+ {
+  "id": "p100",
+  "set": "psc",
+  "a": "DSC03409.jpg",
+  "b": "DSC03417.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same parents gift-tray pose, different tray; both fine"
+ },
+ {
+  "id": "p101",
+  "set": "psc",
+  "a": "DSC04651.jpg",
+  "b": "DSC04792.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different guests with couple"
+ },
+ {
+  "id": "p102",
+  "set": "psc",
+  "a": "DSC03635.jpg",
+  "b": "DSC03544.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different place, orientation and people"
+ },
+ {
+  "id": "p103",
+  "set": "psc",
+  "a": "DSC04100.jpg",
+  "b": "DSC04113.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different people leading, different spot"
+ },
+ {
+  "id": "p104",
+  "set": "psc",
+  "a": "DSC04059.jpg",
+  "b": "DSC04057.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different main people"
+ },
+ {
+  "id": "p105",
+  "set": "psc",
+  "a": "DSC03703.jpg",
+  "b": "DSC03704.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "A hand covers mouth, eyes down; B smiling at camera"
+ },
+ {
+  "id": "p106",
+  "set": "psc",
+  "a": "DSC03402.jpg",
+  "b": "DSC03425.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same parents gift-tray pose, different tray"
+ },
+ {
+  "id": "p107",
+  "set": "phone",
+  "a": "20261213_062425.jpg",
+  "b": "20261213_062431.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different runners in foreground"
+ },
+ {
+  "id": "p108",
+  "set": "phone",
+  "a": "20261213_063858.jpg",
+  "b": "20261213_064246.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different people"
+ },
+ {
+  "id": "p109",
+  "set": "phone",
+  "a": "20261213_063203.jpg",
+  "b": "20261213_063224.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different runners"
+ },
+ {
+  "id": "p110",
+  "set": "psc",
+  "a": "DSC03697.jpg",
+  "b": "DSC04181.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different people and place"
+ },
+ {
+  "id": "p111",
+  "set": "psc",
+  "a": "DSC04606.jpg",
+  "b": "DSC04601.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "landscape vs portrait, different framing"
+ },
+ {
+  "id": "p112",
+  "set": "phone",
+  "a": "20261213_064926.jpg",
+  "b": "20261213_064924.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "V-sign in A vs none, different distance"
+ },
+ {
+  "id": "p113",
+  "set": "psc",
+  "a": "DSC03402.jpg",
+  "b": "DSC03422.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same parents gift-tray pose, different tray"
+ },
+ {
+  "id": "p114",
+  "set": "psc",
+  "a": "DSC03900.jpg",
+  "b": "DSC03340.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different backdrops, no people"
+ },
+ {
+  "id": "p115",
+  "set": "psc",
+  "a": "DSC04737.jpg",
+  "b": "DSC04734.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same pair same pose, small arm change; both smiling"
+ },
+ {
+  "id": "p116",
+  "set": "psc",
+  "a": "DSC03851.jpg",
+  "b": "DSC03854.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same bride same pose, slight framing shift; both fine"
+ },
+ {
+  "id": "p117",
+  "set": "psc",
+  "a": "DSC04031.jpg",
+  "b": "DSC03950.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different people"
+ },
+ {
+  "id": "p118",
+  "set": "psc",
+  "a": "DSC03784.jpg",
+  "b": "DSC03790.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "B face turned down and away; A face more visible"
+ },
+ {
+  "id": "p119",
+  "set": "psc",
+  "a": "DSC03756.jpg",
+  "b": "DSC03758.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "B lavender-dress woman looks away; A all at camera"
+ },
+ {
+  "id": "p120",
+  "set": "psc",
+  "a": "DSC03805.jpg",
+  "b": "DSC03748.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "person with child added, gestures differ"
+ },
+ {
+  "id": "p121",
+  "set": "psc",
+  "a": "DSC03842.jpg",
+  "b": "DSC03840.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "near identical; B eyes slightly narrower"
+ },
+ {
+  "id": "p122",
+  "set": "psc",
+  "a": "DSC04749.jpg",
+  "b": "DSC04757.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "standing straight vs friends hugging bride"
+ },
+ {
+  "id": "p123",
+  "set": "phone",
+  "a": "20261213_063736.jpg",
+  "b": "20261213_062051.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different runners and framing"
+ },
+ {
+  "id": "p124",
+  "set": "psc",
+  "a": "DSC03407.jpg",
+  "b": "DSC03406.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "B father eyes looking down; A both at camera"
+ },
+ {
+  "id": "p125",
+  "set": "phone",
+  "a": "20261213_065126.jpg",
+  "b": "20261213_065154.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different runners"
+ },
+ {
+  "id": "p126",
+  "set": "psc",
+  "a": "DSC04563.jpg",
+  "b": "DSC04556.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "B groom face turned down/away; A both faces visible"
+ },
+ {
+  "id": "p127",
+  "set": "psc",
+  "a": "DSC03604.jpg",
+  "b": "DSC03569.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "grandmother added, different place"
+ },
+ {
+  "id": "p128",
+  "set": "psc",
+  "a": "DSC03748.jpg",
+  "b": "DSC03745.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "facing camera with gestures vs turned to each other"
+ },
+ {
+  "id": "p129",
+  "set": "psc",
+  "a": "DSC03448.jpg",
+  "b": "DSC03445.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "procession at different spot, different backdrop"
+ },
+ {
+  "id": "p130",
+  "set": "psc",
+  "a": "DSC03829.jpg",
+  "b": "DSC03833.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same bride same pose, slight reframing; both faces fine"
+ },
+ {
+  "id": "p131",
+  "set": "psc",
+  "a": "DSC04293.jpg",
+  "b": "DSC04300.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different place and framing, bride absent in B"
+ },
+ {
+  "id": "p132",
+  "set": "psc",
+  "a": "DSC04304.jpg",
+  "b": "DSC04307.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different person hugging bride"
+ },
+ {
+  "id": "p133",
+  "set": "phone",
+  "a": "20261213_071018.jpg",
+  "b": "20261213_071251.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different place and different poses"
+ },
+ {
+  "id": "p134",
+  "set": "psc",
+  "a": "DSC03900.jpg",
+  "b": "DSC03378.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different backdrops, no people"
+ },
+ {
+  "id": "p135",
+  "set": "psc",
+  "a": "DSC03412.jpg",
+  "b": "DSC03404.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "same parents tray pose; A father looks off to side"
+ },
+ {
+  "id": "p136",
+  "set": "phone",
+  "a": "20261213_062704.jpg",
+  "b": "20261213_063022.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different runners"
+ },
+ {
+  "id": "p137",
+  "set": "phone",
+  "a": "20261213_064859.jpg",
+  "b": "20261213_064900.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "B girl eyes half-closed, mouth open; A eyes open"
+ },
+ {
+  "id": "p138",
+  "set": "phone",
+  "a": "20261213_070144.jpg",
+  "b": "20261213_070151.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different people and place"
+ },
+ {
+  "id": "p139",
+  "set": "psc",
+  "a": "DSC03871.jpg",
+  "b": "DSC03875.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "near identical; both faces fine"
+ },
+ {
+  "id": "p140",
+  "set": "psc",
+  "a": "DSC04721.jpg",
+  "b": "DSC04717.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "hand gestures in A vs standing straight in B"
+ },
+ {
+  "id": "p141",
+  "set": "psc",
+  "a": "DSC04224.jpg",
+  "b": "DSC04227.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same praying scene, B slightly wider; equal faces"
+ },
+ {
+  "id": "p142",
+  "set": "phone",
+  "a": "20261213_054439.jpg",
+  "b": "20261213_054237.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different people and action"
+ },
+ {
+  "id": "p143",
+  "set": "psc",
+  "a": "DSC03478.jpg",
+  "b": "DSC03479.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "A purple-dress lady looks down; B both face camera"
+ },
+ {
+  "id": "p144",
+  "set": "psc",
+  "a": "DSC03511.jpg",
+  "b": "DSC04178.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different people and place"
+ },
+ {
+  "id": "p145",
+  "set": "phone",
+  "a": "20261213_063705.jpg",
+  "b": "20261213_063704.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same three walkers, slight shift; faces small, similar"
+ },
+ {
+  "id": "p146",
+  "set": "psc",
+  "a": "DSC04068.jpg",
+  "b": "DSC04177.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different place and action"
+ },
+ {
+  "id": "p147",
+  "set": "psc",
+  "a": "DSC04865.jpg",
+  "b": "DSC03764.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different people and backdrop"
+ },
+ {
+  "id": "p148",
+  "set": "psc",
+  "a": "DSC04738.jpg",
+  "b": "DSC04741.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different friend with bride"
+ },
+ {
+  "id": "p149",
+  "set": "phone",
+  "a": "20261213_062427.jpg",
+  "b": "20261213_062428.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "same running group; B closer, lead runner face clearer"
+ },
+ {
+  "id": "p150",
+  "set": "psc",
+  "a": "DSC04446.jpg",
+  "b": "DSC04152.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Group on stage vs single man elsewhere"
+ },
+ {
+  "id": "p151",
+  "set": "psc",
+  "a": "DSC03694.jpg",
+  "b": "DSC03692.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Portrait vs landscape orientation"
+ },
+ {
+  "id": "p152",
+  "set": "psc",
+  "a": "DSC03805.jpg",
+  "b": "DSC03801.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Portrait vs landscape; different framing"
+ },
+ {
+  "id": "p153",
+  "set": "phone",
+  "a": "20261213_070439.jpg",
+  "b": "20261213_070832.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and place"
+ },
+ {
+  "id": "p154",
+  "set": "psc",
+  "a": "DSC03764.jpg",
+  "b": "DSC03761.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Orientation and gestures differ"
+ },
+ {
+  "id": "p155",
+  "set": "phone",
+  "a": "20261213_071251.jpg",
+  "b": "20261213_070635.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different place/backdrop"
+ },
+ {
+  "id": "p156",
+  "set": "psc",
+  "a": "DSC03355.jpg",
+  "b": "DSC03346.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different shot of decoration, no people"
+ },
+ {
+  "id": "p157",
+  "set": "phone",
+  "a": "20261213_054310.jpg",
+  "b": "20261213_063324.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different places and people"
+ },
+ {
+  "id": "p158",
+  "set": "psc",
+  "a": "DSC04340.jpg",
+  "b": "DSC04337.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Bride's eyes half-closed in A"
+ },
+ {
+  "id": "p159",
+  "set": "psc",
+  "a": "DSC03400.jpg",
+  "b": "DSC03342.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people"
+ },
+ {
+  "id": "p160",
+  "set": "phone",
+  "a": "20261213_064845.jpg",
+  "b": "20261213_064843.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same group walking; A closer, faces clearer"
+ },
+ {
+  "id": "p161",
+  "set": "phone",
+  "a": "20261213_055518.jpg",
+  "b": "20261213_055525.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different main person"
+ },
+ {
+  "id": "p162",
+  "set": "psc",
+  "a": "DSC03960.jpg",
+  "b": "DSC04046.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different place and pose"
+ },
+ {
+  "id": "p163",
+  "set": "psc",
+  "a": "DSC04177.jpg",
+  "b": "DSC03677.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and scene"
+ },
+ {
+  "id": "p164",
+  "set": "phone",
+  "a": "20261213_065832.jpg",
+  "b": "20261213_065715.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different main person"
+ },
+ {
+  "id": "p165",
+  "set": "psc",
+  "a": "DSC03522.jpg",
+  "b": "DSC03537.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different place, child added"
+ },
+ {
+  "id": "p166",
+  "set": "psc",
+  "a": "DSC03495.jpg",
+  "b": "DSC03507.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different guests with couple"
+ },
+ {
+  "id": "p167",
+  "set": "phone",
+  "a": "20261213_064451.jpg",
+  "b": "20261213_062318.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people"
+ },
+ {
+  "id": "p168",
+  "set": "phone",
+  "a": "20261213_055239.jpg",
+  "b": "20261213_055217.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different main person"
+ },
+ {
+  "id": "p169",
+  "set": "phone",
+  "a": "20261213_070211.jpg",
+  "b": "20261213_070207.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different main person"
+ },
+ {
+  "id": "p170",
+  "set": "phone",
+  "a": "20261213_062737.jpg",
+  "b": "20261213_062738.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Cup blocks woman's face in A"
+ },
+ {
+  "id": "p171",
+  "set": "psc",
+  "a": "DSC03904.jpg",
+  "b": "DSC04857.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different groups"
+ },
+ {
+  "id": "p172",
+  "set": "psc",
+  "a": "DSC03757.jpg",
+  "b": "DSC03807.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different group of people"
+ },
+ {
+  "id": "p173",
+  "set": "phone",
+  "a": "20261213_060347.jpg",
+  "b": "20261213_060344.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "A has man looking down, blurry child face"
+ },
+ {
+  "id": "p174",
+  "set": "psc",
+  "a": "DSC03950.jpg",
+  "b": "DSC03952.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "A person added"
+ },
+ {
+  "id": "p175",
+  "set": "psc",
+  "a": "DSC04116.jpg",
+  "b": "DSC04084.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Single groom walking vs group posing"
+ },
+ {
+  "id": "p176",
+  "set": "psc",
+  "a": "DSC03879.jpg",
+  "b": "DSC03897.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Detail close-up vs wide venue shot"
+ },
+ {
+  "id": "p177",
+  "set": "psc",
+  "a": "DSC03504.jpg",
+  "b": "DSC03498.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different guests posing with couple"
+ },
+ {
+  "id": "p178",
+  "set": "psc",
+  "a": "DSC03342.jpg",
+  "b": "DSC04040.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different main person"
+ },
+ {
+  "id": "p179",
+  "set": "psc",
+  "a": "DSC04213.jpg",
+  "b": "DSC04214.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same pose; faces equally fine"
+ },
+ {
+  "id": "p180",
+  "set": "psc",
+  "a": "DSC04177.jpg",
+  "b": "DSC04178.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Portrait vs landscape, different framing"
+ },
+ {
+  "id": "p181",
+  "set": "psc",
+  "a": "DSC03978.jpg",
+  "b": "DSC03981.jpg",
+  "same": "unsure",
+  "keep": null,
+  "why": "Arms linked in A, hands out in B"
+ },
+ {
+  "id": "p182",
+  "set": "psc",
+  "a": "DSC03694.jpg",
+  "b": "DSC03696.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Close-up vs wide shot of group"
+ },
+ {
+  "id": "p183",
+  "set": "psc",
+  "a": "DSC04646.jpg",
+  "b": "DSC04648.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same group pose; all faces fine in both"
+ },
+ {
+  "id": "p184",
+  "set": "psc",
+  "a": "DSC04108.jpg",
+  "b": "DSC04106.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Prominent man added in B foreground"
+ },
+ {
+  "id": "p185",
+  "set": "phone",
+  "a": "20261213_065210.jpg",
+  "b": "20261213_065211.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same candid group, same place"
+ },
+ {
+  "id": "p186",
+  "set": "phone",
+  "a": "20261213_064246.jpg",
+  "b": "20261213_063901.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people"
+ },
+ {
+  "id": "p187",
+  "set": "psc",
+  "a": "DSC04239.jpg",
+  "b": "DSC04213.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Bowing vs standing upright"
+ },
+ {
+  "id": "p188",
+  "set": "psc",
+  "a": "DSC03756.jpg",
+  "b": "DSC03754.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Portrait vs landscape orientation"
+ },
+ {
+  "id": "p189",
+  "set": "psc",
+  "a": "DSC04585.jpg",
+  "b": "DSC04586.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Portrait vs landscape, different framing"
+ },
+ {
+  "id": "p190",
+  "set": "psc",
+  "a": "DSC04352.jpg",
+  "b": "DSC04521.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different place and action"
+ },
+ {
+  "id": "p191",
+  "set": "psc",
+  "a": "DSC03745.jpg",
+  "b": "DSC03730.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different friends with bride"
+ },
+ {
+  "id": "p192",
+  "set": "psc",
+  "a": "DSC03906.jpg",
+  "b": "DSC03905.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Woman in red looks down in A"
+ },
+ {
+  "id": "p193",
+  "set": "phone",
+  "a": "20261213_071122.jpg",
+  "b": "20261213_071018.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different place and pose"
+ },
+ {
+  "id": "p194",
+  "set": "psc",
+  "a": "DSC03648.jpg",
+  "b": "DSC04855.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different groups"
+ },
+ {
+  "id": "p195",
+  "set": "phone",
+  "a": "20261213_065155.jpg",
+  "b": "20261213_065156.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "B closer, runners clearer facing camera"
+ },
+ {
+  "id": "p196",
+  "set": "psc",
+  "a": "DSC03840.jpg",
+  "b": "DSC03856.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Hand over mouth vs holding bouquet, reframed"
+ },
+ {
+  "id": "p197",
+  "set": "psc",
+  "a": "DSC04087.jpg",
+  "b": "DSC03518.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and place"
+ },
+ {
+  "id": "p198",
+  "set": "psc",
+  "a": "DSC04289.jpg",
+  "b": "DSC04290.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and action"
+ },
+ {
+  "id": "p199",
+  "set": "psc",
+  "a": "DSC03835.jpg",
+  "b": "DSC03811.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different backdrop"
+ },
+ {
+  "id": "p200",
+  "set": "psc",
+  "a": "DSC03475.jpg",
+  "b": "DSC03482.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different guests greeting"
+ },
+ {
+  "id": "p201",
+  "set": "psc",
+  "a": "DSC04876.jpg",
+  "b": "DSC04877.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same pose; both faces fine"
+ },
+ {
+  "id": "p202",
+  "set": "phone",
+  "a": "20261213_071418(0).jpg",
+  "b": "20261213_071418.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Passerby directly behind subject's head in A"
+ },
+ {
+  "id": "p203",
+  "set": "psc",
+  "a": "DSC04102.jpg",
+  "b": "DSC04099.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Prominent man added in B foreground"
+ },
+ {
+  "id": "p204",
+  "set": "psc",
+  "a": "DSC04722.jpg",
+  "b": "DSC04717.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Pointing gesture in A vs standing in B"
+ },
+ {
+  "id": "p205",
+  "set": "psc",
+  "a": "DSC03437.jpg",
+  "b": "DSC03429.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different place and people"
+ },
+ {
+  "id": "p206",
+  "set": "psc",
+  "a": "DSC04630.jpg",
+  "b": "DSC04648.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different guests with couple"
+ },
+ {
+  "id": "p207",
+  "set": "psc",
+  "a": "DSC04878.jpg",
+  "b": "DSC04005.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people"
+ },
+ {
+  "id": "p208",
+  "set": "psc",
+  "a": "DSC03521.jpg",
+  "b": "DSC03520.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Groom's mouth open mid-speech in A"
+ },
+ {
+  "id": "p209",
+  "set": "psc",
+  "a": "DSC03653.jpg",
+  "b": "DSC03655.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Groom faces camera awkwardly while bride turns to him in B"
+ },
+ {
+  "id": "p210",
+  "set": "phone",
+  "a": "20261213_063225.jpg",
+  "b": "20261213_063326.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different runners"
+ },
+ {
+  "id": "p211",
+  "set": "phone",
+  "a": "20261213_070030.jpg",
+  "b": "20261213_070856.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people, pose, orientation"
+ },
+ {
+  "id": "p212",
+  "set": "psc",
+  "a": "DSC03376.jpg",
+  "b": "DSC03352.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different person"
+ },
+ {
+  "id": "p213",
+  "set": "psc",
+  "a": "DSC03776.jpg",
+  "b": "DSC03716.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Bride squinting in A, eyes open in B"
+ },
+ {
+  "id": "p214",
+  "set": "phone",
+  "a": "20261213_071652.jpg",
+  "b": "20261213_071654.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same pose; all faces fine in both"
+ },
+ {
+  "id": "p215",
+  "set": "phone",
+  "a": "20261213_064531(0).jpg",
+  "b": "20261213_064531.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same people and poses, little difference"
+ },
+ {
+  "id": "p216",
+  "set": "phone",
+  "a": "20261213_071252.jpg",
+  "b": "20261213_071049.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different place and pose"
+ },
+ {
+  "id": "p217",
+  "set": "psc",
+  "a": "DSC03729.jpg",
+  "b": "DSC03732.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Right girl eyes closed/looking down in B"
+ },
+ {
+  "id": "p218",
+  "set": "phone",
+  "a": "20261213_065153.jpg",
+  "b": "20261213_064755.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different runners"
+ },
+ {
+  "id": "p219",
+  "set": "phone",
+  "a": "20261213_055855.jpg",
+  "b": "20261213_064246.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Empty street vs person, different orientation"
+ },
+ {
+  "id": "p220",
+  "set": "psc",
+  "a": "DSC04232.jpg",
+  "b": "DSC04207.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Praying hands vs holding bouquet"
+ },
+ {
+  "id": "p221",
+  "set": "psc",
+  "a": "DSC04209.jpg",
+  "b": "DSC04212.jpg",
+  "same": "unsure",
+  "keep": null,
+  "why": "Same man at altar, different action moment"
+ },
+ {
+  "id": "p222",
+  "set": "psc",
+  "a": "DSC04804.jpg",
+  "b": "DSC03460.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and place"
+ },
+ {
+  "id": "p223",
+  "set": "phone",
+  "a": "20261213_055341.jpg",
+  "b": "20261213_055022.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Close candid vs wide shot"
+ },
+ {
+  "id": "p224",
+  "set": "psc",
+  "a": "DSC04718.jpg",
+  "b": "DSC04720.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Men add heart gestures in B"
+ },
+ {
+  "id": "p225",
+  "set": "psc",
+  "a": "DSC04736.jpg",
+  "b": "DSC04734.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same bride and friend pose; friend's hand shifted slightly, both faces fine"
+ },
+ {
+  "id": "p226",
+  "set": "psc",
+  "a": "DSC03399.jpg",
+  "b": "DSC03342.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and framing; group conversation vs two men seated"
+ },
+ {
+  "id": "p227",
+  "set": "psc",
+  "a": "DSC04082.jpg",
+  "b": "DSC03920.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different place and different group of men"
+ },
+ {
+  "id": "p228",
+  "set": "psc",
+  "a": "DSC03666.jpg",
+  "b": "DSC03657.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Hand covering mouth vs standing smiling; different gesture"
+ },
+ {
+  "id": "p229",
+  "set": "psc",
+  "a": "DSC04567.jpg",
+  "b": "DSC04764.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Bride with groom vs bride alone handing bouquet"
+ },
+ {
+  "id": "p230",
+  "set": "psc",
+  "a": "DSC03796.jpg",
+  "b": "DSC03771.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Facing camera vs profile looking sideways; different pose"
+ },
+ {
+  "id": "p231",
+  "set": "phone",
+  "a": "20261213_055456.jpg",
+  "b": "20261213_055416.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different scenes of runners stretching vs walking"
+ },
+ {
+  "id": "p232",
+  "set": "psc",
+  "a": "DSC04100.jpg",
+  "b": "DSC04068.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different place and people in procession"
+ },
+ {
+  "id": "p233",
+  "set": "phone",
+  "a": "20261213_064847.jpg",
+  "b": "20261213_064845.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same running group; A closer with clearer faces"
+ },
+ {
+  "id": "p234",
+  "set": "psc",
+  "a": "DSC03584.jpg",
+  "b": "DSC04474.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Gift handover indoors vs handshake at backdrop"
+ },
+ {
+  "id": "p235",
+  "set": "phone",
+  "a": "20261213_064847.jpg",
+  "b": "20261213_064925.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different group of runners"
+ },
+ {
+  "id": "p236",
+  "set": "psc",
+  "a": "DSC03763.jpg",
+  "b": "DSC03758.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different group members and poses"
+ },
+ {
+  "id": "p237",
+  "set": "psc",
+  "a": "DSC04651.jpg",
+  "b": "DSC04653.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same family group pose; faces look fine in both"
+ },
+ {
+  "id": "p238",
+  "set": "phone",
+  "a": "20261213_053957.jpg",
+  "b": "20261213_053849.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different woman and place"
+ },
+ {
+  "id": "p239",
+  "set": "psc",
+  "a": "DSC03586.jpg",
+  "b": "DSC03585.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same gift handover moment; faces fine in both"
+ },
+ {
+  "id": "p240",
+  "set": "phone",
+  "a": "20261213_064549.jpg",
+  "b": "20261213_064550.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same woman walking; B closer and facing camera"
+ },
+ {
+  "id": "p241",
+  "set": "psc",
+  "a": "DSC03393.jpg",
+  "b": "DSC04062.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and places"
+ },
+ {
+  "id": "p242",
+  "set": "psc",
+  "a": "DSC03481.jpg",
+  "b": "DSC03464.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different handshakes, people and place"
+ },
+ {
+  "id": "p243",
+  "set": "phone",
+  "a": "20261213_063926.jpg",
+  "b": "20261213_063928.jpg",
+  "same": "unsure",
+  "keep": null,
+  "why": "Runners partly change between frames"
+ },
+ {
+  "id": "p244",
+  "set": "phone",
+  "a": "20261213_064900.jpg",
+  "b": "20261213_064925.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different runners"
+ },
+ {
+  "id": "p245",
+  "set": "psc",
+  "a": "DSC03818.jpg",
+  "b": "DSC03990.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different women and different backdrops"
+ },
+ {
+  "id": "p246",
+  "set": "phone",
+  "a": "20261213_063005.jpg",
+  "b": "20261213_063019.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different runners at different spots"
+ },
+ {
+  "id": "p247",
+  "set": "psc",
+  "a": "DSC03412.jpg",
+  "b": "DSC03413.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same gift tray pose; in B man looks down, woman looks away"
+ },
+ {
+  "id": "p248",
+  "set": "phone",
+  "a": "20261213_064711.jpg",
+  "b": "20261213_064755(0).jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different runners"
+ },
+ {
+  "id": "p249",
+  "set": "phone",
+  "a": "20261213_063512.jpg",
+  "b": "20261213_062308.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different runners"
+ },
+ {
+  "id": "p250",
+  "set": "psc",
+  "a": "DSC03733.jpg",
+  "b": "DSC03731.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same group pose; B has more friends with eyes closed"
+ },
+ {
+  "id": "p251",
+  "set": "phone",
+  "a": "20261213_071630.jpg",
+  "b": "20261213_071652.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Woman alone vs with two children"
+ },
+ {
+  "id": "p252",
+  "set": "psc",
+  "a": "DSC04714.jpg",
+  "b": "DSC04710.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Heart hand gestures vs arms linked standing"
+ },
+ {
+  "id": "p253",
+  "set": "phone",
+  "a": "20261213_052959.jpg",
+  "b": "20261213_052908.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different person and place"
+ },
+ {
+  "id": "p254",
+  "set": "psc",
+  "a": "DSC03751.jpg",
+  "b": "DSC03734.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Portrait vs landscape; different hand gestures"
+ },
+ {
+  "id": "p255",
+  "set": "phone",
+  "a": "20261213_063236.jpg",
+  "b": "20261213_063234.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same heart gesture pose; face fine in both"
+ },
+ {
+  "id": "p256",
+  "set": "phone",
+  "a": "20261213_064059.jpg",
+  "b": "20261213_063928.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different runners"
+ },
+ {
+  "id": "p257",
+  "set": "psc",
+  "a": "DSC04683.jpg",
+  "b": "DSC04684.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same group photo; more seated men look down in A"
+ },
+ {
+  "id": "p258",
+  "set": "psc",
+  "a": "DSC03639.jpg",
+  "b": "DSC04641.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Seated guests vs couple walking; different people and place"
+ },
+ {
+  "id": "p259",
+  "set": "psc",
+  "a": "DSC03346.jpg",
+  "b": "DSC03357.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Decor only; frontal wide vs angled close-up"
+ },
+ {
+  "id": "p260",
+  "set": "psc",
+  "a": "DSC04631.jpg",
+  "b": "DSC04630.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Portrait vs landscape orientation"
+ },
+ {
+  "id": "p261",
+  "set": "phone",
+  "a": "20261213_065106.jpg",
+  "b": "20261213_064958.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different runners"
+ },
+ {
+  "id": "p262",
+  "set": "phone",
+  "a": "20261213_070733.jpg",
+  "b": "20261213_070742.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different person posing at sign"
+ },
+ {
+  "id": "p263",
+  "set": "phone",
+  "a": "20261213_064838.jpg",
+  "b": "20261213_065115.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different runners"
+ },
+ {
+  "id": "p264",
+  "set": "psc",
+  "a": "DSC04323.jpg",
+  "b": "DSC04320.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same family group pose; no clear face faults either way"
+ },
+ {
+  "id": "p265",
+  "set": "phone",
+  "a": "20261213_062901.jpg",
+  "b": "20261213_062903.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same stretching pose; face turned away in both"
+ },
+ {
+  "id": "p266",
+  "set": "psc",
+  "a": "DSC03612.jpg",
+  "b": "DSC04215.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Couple praying vs different woman alone"
+ },
+ {
+  "id": "p267",
+  "set": "phone",
+  "a": "20261213_071822.jpg",
+  "b": "20261213_071818.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different tables and people"
+ },
+ {
+  "id": "p268",
+  "set": "psc",
+  "a": "DSC03350.jpg",
+  "b": "DSC03349.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same standing pose at backdrop; face fine in both"
+ },
+ {
+  "id": "p269",
+  "set": "psc",
+  "a": "DSC04620.jpg",
+  "b": "DSC04623.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Wider shot with groom hand at chin vs closer shot"
+ },
+ {
+  "id": "p270",
+  "set": "psc",
+  "a": "DSC04124.jpg",
+  "b": "DSC04125.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same procession group walking; candid faces similar in both"
+ },
+ {
+  "id": "p271",
+  "set": "psc",
+  "a": "DSC03804.jpg",
+  "b": "DSC03805.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same arms-linked pose; in A bride and friend look sideways"
+ },
+ {
+  "id": "p272",
+  "set": "psc",
+  "a": "DSC04792.jpg",
+  "b": "DSC04530.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Group standing vs couple bowing with MC"
+ },
+ {
+  "id": "p273",
+  "set": "psc",
+  "a": "DSC03808.jpg",
+  "b": "DSC03813.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same bride standing with bouquet; A looks down and away"
+ },
+ {
+  "id": "p274",
+  "set": "psc",
+  "a": "DSC03844.jpg",
+  "b": "DSC03869.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Hand over mouth close vs standing wider shot"
+ },
+ {
+  "id": "p275",
+  "set": "psc",
+  "a": "DSC04302.jpg",
+  "b": "DSC04293.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Close grandma vs wider shot including bride; different angle"
+ },
+ {
+  "id": "p276",
+  "set": "phone",
+  "a": "20261213_070451.jpg",
+  "b": "20261213_070450.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same couple from behind with V-signs; faces not visible"
+ },
+ {
+  "id": "p277",
+  "set": "psc",
+  "a": "DSC03593.jpg",
+  "b": "DSC03596.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Grandma present vs absent; landscape vs portrait"
+ },
+ {
+  "id": "p278",
+  "set": "psc",
+  "a": "DSC04792.jpg",
+  "b": "DSC04349.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different backdrop and added mother"
+ },
+ {
+  "id": "p279",
+  "set": "psc",
+  "a": "DSC04056.jpg",
+  "b": "DSC04641.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different women and places"
+ },
+ {
+  "id": "p280",
+  "set": "phone",
+  "a": "20261213_064843.jpg",
+  "b": "20261213_070839.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different runners"
+ },
+ {
+  "id": "p281",
+  "set": "psc",
+  "a": "DSC03855.jpg",
+  "b": "DSC03972.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different women and places"
+ },
+ {
+  "id": "p282",
+  "set": "psc",
+  "a": "DSC03968.jpg",
+  "b": "DSC03980.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Three vs four women; different orientation and backdrop"
+ },
+ {
+  "id": "p283",
+  "set": "psc",
+  "a": "DSC04340.jpg",
+  "b": "DSC04333.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Four people vs larger group; different orientation"
+ },
+ {
+  "id": "p284",
+  "set": "phone",
+  "a": "20261213_064531.jpg",
+  "b": "20261213_064530.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same candid scene of waving woman; similar quality"
+ },
+ {
+  "id": "p285",
+  "set": "psc",
+  "a": "DSC03775.jpg",
+  "b": "DSC03800.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same standing bouquet pose; B bride looks down"
+ },
+ {
+  "id": "p286",
+  "set": "psc",
+  "a": "DSC04298.jpg",
+  "b": "DSC04562.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Bracelet from grandma vs ring with groom; different people"
+ },
+ {
+  "id": "p287",
+  "set": "psc",
+  "a": "DSC04124.jpg",
+  "b": "DSC04113.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Same procession but different street spot and composition"
+ },
+ {
+  "id": "p288",
+  "set": "psc",
+  "a": "DSC03811.jpg",
+  "b": "DSC03813.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same pose; A eyes glance sideways, B looks at camera"
+ },
+ {
+  "id": "p289",
+  "set": "psc",
+  "a": "DSC03446.jpg",
+  "b": "DSC03449.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same procession moment; B slightly closer, faces fine both"
+ },
+ {
+  "id": "p290",
+  "set": "psc",
+  "a": "DSC04197.jpg",
+  "b": "DSC04207.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Couple swapped sides and changed pose"
+ },
+ {
+  "id": "p291",
+  "set": "psc",
+  "a": "DSC03967.jpg",
+  "b": "DSC03950.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Middle woman is a different person"
+ },
+ {
+  "id": "p292",
+  "set": "psc",
+  "a": "DSC04328.jpg",
+  "b": "DSC04352.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different relatives giving gifts; different moment"
+ },
+ {
+  "id": "p293",
+  "set": "psc",
+  "a": "DSC04044.jpg",
+  "b": "DSC04040.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different seated guests"
+ },
+ {
+  "id": "p294",
+  "set": "psc",
+  "a": "DSC04302.jpg",
+  "b": "DSC04290.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different framing and orientation; bride added"
+ },
+ {
+  "id": "p295",
+  "set": "phone",
+  "a": "20261213_064243.jpg",
+  "b": "20261213_064549.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people at different spots"
+ },
+ {
+  "id": "p296",
+  "set": "psc",
+  "a": "DSC03879.jpg",
+  "b": "DSC03383.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different signs and places; decor only"
+ },
+ {
+  "id": "p297",
+  "set": "psc",
+  "a": "DSC03740.jpg",
+  "b": "DSC03750.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Standing vs several friends making finger-heart gestures"
+ },
+ {
+  "id": "p298",
+  "set": "phone",
+  "a": "20261213_071039.jpg",
+  "b": "20261213_070704.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different place and pose; sidewalk vs steps"
+ },
+ {
+  "id": "p299",
+  "set": "psc",
+  "a": "DSC03413.jpg",
+  "b": "DSC03405.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same parents with different gift tray; B woman faces camera, A both look away"
+ },
+ {
+  "id": "p300",
+  "set": "psc",
+  "a": "DSC04493.jpg",
+  "b": "DSC04497.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Holding tray facing camera vs placing tray on altar, different pose"
+ },
+ {
+  "id": "p301",
+  "set": "psc",
+  "a": "DSC03585.jpg",
+  "b": "DSC04212.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and action: handing gift vs burning incense"
+ },
+ {
+  "id": "p302",
+  "set": "psc",
+  "a": "DSC04593.jpg",
+  "b": "DSC04591.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same cake-cutting pose, both faces fine"
+ },
+ {
+  "id": "p303",
+  "set": "psc",
+  "a": "DSC03598.jpg",
+  "b": "DSC04213.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different main person"
+ },
+ {
+  "id": "p304",
+  "set": "psc",
+  "a": "DSC03996.jpg",
+  "b": "DSC03995.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Thumbs-up vs standing straight"
+ },
+ {
+  "id": "p305",
+  "set": "phone",
+  "a": "20261213_062544.jpg",
+  "b": "20261213_062545.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same group pose, faces too small to differ"
+ },
+ {
+  "id": "p306",
+  "set": "psc",
+  "a": "DSC04810.jpg",
+  "b": "DSC04815.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Landscape vs portrait orientation"
+ },
+ {
+  "id": "p307",
+  "set": "psc",
+  "a": "DSC04102.jpg",
+  "b": "DSC04100.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same walking pair; B has person cut off at left edge"
+ },
+ {
+  "id": "p308",
+  "set": "psc",
+  "a": "DSC03900.jpg",
+  "b": "DSC03347.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different backdrops, no people"
+ },
+ {
+  "id": "p309",
+  "set": "psc",
+  "a": "DSC04548.jpg",
+  "b": "DSC04549.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same kneeling ring pose, both fine"
+ },
+ {
+  "id": "p310",
+  "set": "phone",
+  "a": "20261213_071636.jpg",
+  "b": "20261213_071630.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Pointing at cake vs holding cake with both hands"
+ },
+ {
+  "id": "p311",
+  "set": "psc",
+  "a": "DSC03397.jpg",
+  "b": "DSC03346.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different backdrops"
+ },
+ {
+  "id": "p312",
+  "set": "psc",
+  "a": "DSC04438.jpg",
+  "b": "DSC04520.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Pouring tea vs walking through guests, orientation differs"
+ },
+ {
+  "id": "p313",
+  "set": "psc",
+  "a": "DSC04599.jpg",
+  "b": "DSC04603.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different angle and arrangement of couple"
+ },
+ {
+  "id": "p314",
+  "set": "phone",
+  "a": "20261213_063737.jpg",
+  "b": "20261213_062404.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different runners"
+ },
+ {
+  "id": "p315",
+  "set": "phone",
+  "a": "20261213_070438.jpg",
+  "b": "20261213_071041.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and place"
+ },
+ {
+  "id": "p316",
+  "set": "phone",
+  "a": "20261213_071631.jpg",
+  "b": "20261213_071630.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same pose holding cake, background walker irrelevant"
+ },
+ {
+  "id": "p317",
+  "set": "psc",
+  "a": "DSC03893.jpg",
+  "b": "DSC03891.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same pose holding bouquet, both smiling"
+ },
+ {
+  "id": "p318",
+  "set": "psc",
+  "a": "DSC03844.jpg",
+  "b": "DSC03866.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Hand over mouth close vs standing far, different pose/framing"
+ },
+ {
+  "id": "p319",
+  "set": "phone",
+  "a": "20261213_052953.jpg",
+  "b": "20261213_052954.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same pair; right woman faces camera better in B"
+ },
+ {
+  "id": "p320",
+  "set": "psc",
+  "a": "DSC04474.jpg",
+  "b": "DSC03587.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and place"
+ },
+ {
+  "id": "p321",
+  "set": "phone",
+  "a": "20261213_062545.jpg",
+  "b": "20261213_062545(0).jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same group pose, faces too small to differ"
+ },
+ {
+  "id": "p322",
+  "set": "phone",
+  "a": "20261213_053334.jpg",
+  "b": "20261213_053330.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same two women at watch; B has extra person's arm blocking"
+ },
+ {
+  "id": "p323",
+  "set": "phone",
+  "a": "20261213_071016.jpg",
+  "b": "20261213_071017.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same four runners on steps, minor arm changes"
+ },
+ {
+  "id": "p324",
+  "set": "phone",
+  "a": "20261213_071041.jpg",
+  "b": "20261213_071039.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same four runners same pose, all faces fine"
+ },
+ {
+  "id": "p325",
+  "set": "psc",
+  "a": "DSC04213.jpg",
+  "b": "DSC03612.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different main people"
+ },
+ {
+  "id": "p326",
+  "set": "psc",
+  "a": "DSC03497.jpg",
+  "b": "DSC03493.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people in cream and pink outfits"
+ },
+ {
+  "id": "p327",
+  "set": "psc",
+  "a": "DSC04242.jpg",
+  "b": "DSC04243.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Hands together standing vs deep bow"
+ },
+ {
+  "id": "p328",
+  "set": "psc",
+  "a": "DSC03704.jpg",
+  "b": "DSC03700.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Smiling at camera vs hand covering mouth"
+ },
+ {
+  "id": "p329",
+  "set": "psc",
+  "a": "DSC04605.jpg",
+  "b": "DSC04567.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Pouring sand vs groom holding bride's hand, different action"
+ },
+ {
+  "id": "p330",
+  "set": "psc",
+  "a": "DSC03530.jpg",
+  "b": "DSC03335.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different framing and orientation of gift display"
+ },
+ {
+  "id": "p331",
+  "set": "psc",
+  "a": "DSC04216.jpg",
+  "b": "DSC04769.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Bouquet close-up vs bride with friend"
+ },
+ {
+  "id": "p332",
+  "set": "phone",
+  "a": "20261213_065837.jpg",
+  "b": "20261213_070144.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and exercise pose"
+ },
+ {
+  "id": "p333",
+  "set": "psc",
+  "a": "DSC04338.jpg",
+  "b": "DSC04341.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same family pose; groom looks away in B"
+ },
+ {
+  "id": "p334",
+  "set": "psc",
+  "a": "DSC03829.jpg",
+  "b": "DSC03828.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Landscape vs portrait, different framing"
+ },
+ {
+  "id": "p335",
+  "set": "psc",
+  "a": "DSC04232.jpg",
+  "b": "DSC04225.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Couple only vs couple with parents, orientation differs"
+ },
+ {
+  "id": "p336",
+  "set": "psc",
+  "a": "DSC04473.jpg",
+  "b": "DSC04471.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same two men; B both face camera, hands together"
+ },
+ {
+  "id": "p337",
+  "set": "psc",
+  "a": "DSC04551.jpg",
+  "b": "DSC04570.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Kneeling ring close-up vs wide standing shot"
+ },
+ {
+  "id": "p338",
+  "set": "psc",
+  "a": "DSC04862.jpg",
+  "b": "DSC04865.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same family pose; baby faces camera in B"
+ },
+ {
+  "id": "p339",
+  "set": "psc",
+  "a": "DSC04721.jpg",
+  "b": "DSC04723.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Finger hearts vs pointing at couple, different gesture"
+ },
+ {
+  "id": "p340",
+  "set": "psc",
+  "a": "DSC03677.jpg",
+  "b": "DSC03669.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Close greeting vs wide walk through envelope tunnel"
+ },
+ {
+  "id": "p341",
+  "set": "psc",
+  "a": "DSC03829.jpg",
+  "b": "DSC03827.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Landscape wide vs portrait close-up"
+ },
+ {
+  "id": "p342",
+  "set": "psc",
+  "a": "DSC04207.jpg",
+  "b": "DSC04216.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Couple standing vs bouquet close-up"
+ },
+ {
+  "id": "p343",
+  "set": "psc",
+  "a": "DSC04758.jpg",
+  "b": "DSC04750.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Hugging bride with leg kick vs standing with finger hearts"
+ },
+ {
+  "id": "p344",
+  "set": "phone",
+  "a": "20261213_070144.jpg",
+  "b": "20261213_070140.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different main person stretching"
+ },
+ {
+  "id": "p345",
+  "set": "phone",
+  "a": "20261213_071017.jpg",
+  "b": "20261213_064531(0).jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and place"
+ },
+ {
+  "id": "p346",
+  "set": "psc",
+  "a": "DSC03530.jpg",
+  "b": "DSC03411.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Gift display vs couple holding gift basket"
+ },
+ {
+  "id": "p347",
+  "set": "psc",
+  "a": "DSC03801.jpg",
+  "b": "DSC03804.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Landscape chatting vs portrait facing camera"
+ },
+ {
+  "id": "p348",
+  "set": "psc",
+  "a": "DSC03361.jpg",
+  "b": "DSC03963.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and place"
+ },
+ {
+  "id": "p349",
+  "set": "psc",
+  "a": "DSC03479.jpg",
+  "b": "DSC03486.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different main guests greeted"
+ },
+ {
+  "id": "p350",
+  "set": "phone",
+  "a": "20261213_071556.jpg",
+  "b": "20261213_071023.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and place"
+ },
+ {
+  "id": "p351",
+  "set": "psc",
+  "a": "DSC03397.jpg",
+  "b": "DSC03357.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different backdrops"
+ },
+ {
+  "id": "p352",
+  "set": "phone",
+  "a": "20261213_071408.jpg",
+  "b": "20261213_071409.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same four runners squatting, faces fine in both"
+ },
+ {
+  "id": "p353",
+  "set": "psc",
+  "a": "DSC03890.jpg",
+  "b": "DSC03828.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Landscape facing camera vs portrait profile"
+ },
+ {
+  "id": "p354",
+  "set": "psc",
+  "a": "DSC03782.jpg",
+  "b": "DSC03823.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Bouquet close-up vs full bride portrait"
+ },
+ {
+  "id": "p355",
+  "set": "psc",
+  "a": "DSC04117.jpg",
+  "b": "DSC04099.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Portrait groom close vs landscape wide procession"
+ },
+ {
+  "id": "p356",
+  "set": "psc",
+  "a": "DSC04164.jpg",
+  "b": "DSC03553.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different speakers and place"
+ },
+ {
+  "id": "p357",
+  "set": "phone",
+  "a": "20261213_071001.jpg",
+  "b": "20261213_071001(0).jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same pose at vending machine, both faces fine"
+ },
+ {
+  "id": "p358",
+  "set": "psc",
+  "a": "DSC03758.jpg",
+  "b": "DSC03807.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different group of people"
+ },
+ {
+  "id": "p359",
+  "set": "psc",
+  "a": "DSC04438.jpg",
+  "b": "DSC04435.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Pouring tea with bride vs serving guests, different people/place"
+ },
+ {
+  "id": "p360",
+  "set": "psc",
+  "a": "DSC03453.jpg",
+  "b": "DSC04078.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and street"
+ },
+ {
+  "id": "p361",
+  "set": "phone",
+  "a": "20261213_064929.jpg",
+  "b": "20261213_063901.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and place"
+ },
+ {
+  "id": "p362",
+  "set": "psc",
+  "a": "DSC04012.jpg",
+  "b": "DSC04010.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same thumbs-up group; A has stray hand at right edge"
+ },
+ {
+  "id": "p363",
+  "set": "psc",
+  "a": "DSC04576.jpg",
+  "b": "DSC04615.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Showing rings vs hands down"
+ },
+ {
+  "id": "p364",
+  "set": "phone",
+  "a": "20261213_064019.jpg",
+  "b": "20261213_064021.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same runner approaching same corner, faces tiny"
+ },
+ {
+  "id": "p365",
+  "set": "psc",
+  "a": "DSC04368.jpg",
+  "b": "DSC04548.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Couple walking on street vs kneeling ring on stage"
+ },
+ {
+  "id": "p366",
+  "set": "phone",
+  "a": "20261213_063836.jpg",
+  "b": "20261213_063757.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different runner"
+ },
+ {
+  "id": "p367",
+  "set": "psc",
+  "a": "DSC04332.jpg",
+  "b": "DSC04320.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different family groups"
+ },
+ {
+  "id": "p368",
+  "set": "psc",
+  "a": "DSC03393.jpg",
+  "b": "DSC03566.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different guests and orientation"
+ },
+ {
+  "id": "p369",
+  "set": "phone",
+  "a": "20261213_063903.jpg",
+  "b": "20261213_064445.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people crossing"
+ },
+ {
+  "id": "p370",
+  "set": "phone",
+  "a": "20261213_064515.jpg",
+  "b": "20261213_064516.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same man same pose by curb, face similar"
+ },
+ {
+  "id": "p371",
+  "set": "psc",
+  "a": "DSC03880.jpg",
+  "b": "DSC03877.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same decor shot, slight zoom; no people"
+ },
+ {
+  "id": "p372",
+  "set": "psc",
+  "a": "DSC04487.jpg",
+  "b": "DSC04177.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Two women exchanging tray vs different group, orientation differs"
+ },
+ {
+  "id": "p373",
+  "set": "psc",
+  "a": "DSC03402.jpg",
+  "b": "DSC03530.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Couple holding gift vs gift display only"
+ }
+]

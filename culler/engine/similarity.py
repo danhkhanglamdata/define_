@@ -315,6 +315,12 @@ def same_subjects(a: dict, b: dict) -> bool:
 
 
 NEIGHBORS = 40
+LINKAGE = "complete"      # "complete": mọi cặp chéo cùng cảnh; "average": xác suất trung bình + phủ quyết
+AVG_PROB = 0.6
+VETO_PROB = 0.2
+
+
+from . import pairmodel  # noqa: E402  (pairmodel dùng các hàm ở trên)
 
 
 def _sim_matrix(feats: list[dict]) -> np.ndarray:
@@ -345,6 +351,7 @@ def build_groups(feats: list[dict], s: Settings) -> list[dict]:
     M = _sim_matrix(feats)
     link = s.similar_threshold
     cache: dict = {}
+    probs: dict = {}
 
     def pair_ok(i: int, j: int) -> tuple[bool, bool]:
         """(cùng cảnh, trùng y hệt) — đối xứng, có cache."""
@@ -353,9 +360,16 @@ def build_groups(feats: list[dict], s: Settings) -> list[dict]:
             return cache[k]
         a, b, sim = feats[i], feats[j], float(M[i, j])
         res = (False, False)
+        model = pairmodel.load() if "emb" in a else None
         if sim >= SUBJECT_FLOOR:
             if "emb" in a and is_duplicate(a, b):
                 res = (True, True)
+            elif model is not None:
+                # mô hình học từ các cặp đã duyệt bằng mắt (xem pairmodel.py)
+                hard = (a["aspect"] > 1.05) != (b["aspect"] > 1.05)
+                pr = 0.0 if hard else pairmodel.prob_same(a, b, sim)
+                probs[k] = pr
+                res = (pr >= model["threshold"], False)
             elif sim >= link:
                 c = compare(a, b)
                 res = (c["same"] or (c["why"] in _SOFT_WHY(c["why"]) and same_subjects(a, b)), c["duplicate"])
@@ -390,7 +404,23 @@ def build_groups(feats: list[dict], s: Settings) -> list[dict]:
             continue
         cross = sorted(((a, b) for a in A for b in B), key=lambda p: M[p[0], p[1]])  # khác nhất trước
         ok, dup = True, True
-        for a, b in cross:
+        if LINKAGE == "average" and pairmodel.load() is not None and "emb" in feats[i]:
+            # cặp nối phải "cùng cảnh"; cả nhóm: xác suất trung bình đủ cao, không cặp nào chắc chắn khác
+            if not pair_ok(i, j)[0]:
+                ok = False
+            tot = 0.0
+            for a, b in cross:
+                same, d = pair_ok(a, b)
+                pr = 1.0 if d else probs.get((a, b) if a < b else (b, a), 0.0)
+                if pr < VETO_PROB:
+                    ok = False
+                    break
+                tot += pr
+                dup = dup and d
+            if ok and tot / len(cross) < AVG_PROB:
+                ok = False
+        else:
+          for a, b in cross:
             same, d = pair_ok(a, b)
             if not same:
                 ok = False
