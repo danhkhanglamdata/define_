@@ -103,7 +103,7 @@ ID_MAX_YAW = 20
 
 
 def _main_faces(f: dict) -> list[dict]:
-    fs = [x for x in f["faces"] if x.get("id")]
+    fs = [x for x in f.get("faces", []) if x.get("id")]
     if not fs:
         return []
     big = max(x["px"] for x in fs)
@@ -189,6 +189,50 @@ def compare(a: dict, b: dict) -> dict:
 
 LONG_GAP_SECONDS = 60.0   # cách xa hơn max_gap_seconds vẫn có thể cùng cảnh nếu gần như y hệt
 LONG_GAP_SIM = 0.95
+# Cùng nhân vật chính, cùng chỗ đứng, chỉ đổi đồ trên tay / người phía sau (vd. bố mẹ đỡ lần lượt
+# từng khay lễ): user coi là CÙNG cảnh, giữ 1 ảnh. Nhận theo mặt người chính thay vì cả khung hình.
+SUBJECT_SIM = 0.55        # embedding vẫn phải cùng bối cảnh
+SUBJECT_PX = 0.75         # nhân vật chính = mặt >= 75% mặt lớn nhất
+SUBJECT_ID = 0.35         # SFace: cùng một người
+SUBJECT_MOVE = (0.08, 0.10)
+SUBJECT_SCALE = 1.3       # cỡ mặt (khoảng cách máy) gần như không đổi
+
+
+def _subjects(f: dict) -> list[dict]:
+    fs = [x for x in f.get("faces", []) if x.get("id") and x.get("det_score", 1.0) >= 0.8]
+    if not fs:
+        return []
+    big = max(x["px"] for x in fs)
+    return [x for x in fs if x["px"] >= max(80, SUBJECT_PX * big)]
+
+
+def same_subjects(a: dict, b: dict) -> bool:
+    """Mọi nhân vật chính của 2 ảnh là cùng người, cùng chỗ, cùng cỡ (bỏ qua người phía sau)."""
+    if (a.get("aspect", 1.0) > 1.05) != (b.get("aspect", 1.0) > 1.05):
+        return False
+    sa, sb = _subjects(a), _subjects(b)
+    if not sa or len(sa) != len(sb) or len(sa) > 4:
+        return False
+    used = set()
+    for fa in sa:
+        va = _idv(fa["id"])
+        best, k = -1.0, None
+        for j, fb in enumerate(sb):
+            if j in used:
+                continue
+            if (abs(fb["center"][0] - fa["center"][0]) > SUBJECT_MOVE[0]
+                    or abs(fb["center"][1] - fa["center"][1]) > SUBJECT_MOVE[1]):
+                continue
+            r = fb["px"] / fa["px"]
+            if not 1 / SUBJECT_SCALE <= r <= SUBJECT_SCALE:
+                continue
+            c = float(va @ _idv(fb["id"]))
+            if c > best:
+                best, k = c, j
+        if k is None or best < SUBJECT_ID:
+            return False
+        used.add(k)
+    return pose_change(a, b) <= POSE_LIMB_DIFF
 
 
 def sim_threshold(gap: float, s: Settings) -> float:
@@ -251,6 +295,12 @@ def build_groups(feats: list[dict], s: Settings, lookback: int = 4) -> list[dict
             cs = [cmp(i, j) for i in g["members"][:8] for j in h["members"][-8:]]
             best = max(c["sim"] for c in cs)
             if best >= sim_threshold(gap, s) and all(c["same"] for c in cs):
+                target = (h, cs, best)
+                break
+            # cùng nhân vật chính đứng yên một chỗ, chỉ đổi vật cầm / người nền
+            if (best >= SUBJECT_SIM
+                    and all(same_subjects(feats[j], feats[i]) for i in g["members"][:8]
+                            for j in h["members"][-8:])):
                 target = (h, cs, best)
                 break
         if target:
