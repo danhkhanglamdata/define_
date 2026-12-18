@@ -51,21 +51,35 @@ def aesthetic(members: list[dict]) -> np.ndarray:
 FEATURES = {
     "scene": ["subject_sharp_z", "global_sharp_z", "exposure", "noise_z", "tilt_abs", "resolution_z",
               "fault_score", "aesthetic"],
-    "people": ["fault_score", "face_sharp_z", "subject_sharp_z", "exposure", "eyes_rel_min",
-               "smile_rel", "noise_z", "resolution_z", "aesthetic"],
+    "people": people.PICK_FEATURES + ["subject_sharp_z", "exposure", "fault_score", "aesthetic"],
 }
 DEFAULT_WEIGHTS = {
     "scene": [1.5, 0.5, 2.0, -0.5, -0.3, 0.3, -3.0, AESTHETIC_W],
-    # Hiệu chỉnh 2026-12-16 trên bộ ảnh cưới thật (142 cặp lựa chọn, kiểm tra chéo 74.6% -> ~82.6%)
-    # subject_sharp_z âm là CỐ Ý: ảnh có người mà vùng nét nhất lại là phông nền = lấy nét trượt
-    # khỏi mặt. Đã thử khoá về 0: chọn đúng giảm 77.5% -> 65% trên tập kiểm tra.
-    "people": [-1.47, 0.19, -0.39, 1.5, 2.92, 1.86, 0.08, 0.1, AESTHETIC_W],
+    # people: học từ 257 nhóm có nhãn "ảnh nên giữ" (3 album; tools/train_pick.py) -> data/pick_weights.json
+    "people": None,
 }
 # Dấu bắt buộc của trọng số (khi học theo user cũng không được lật): +1 >= 0, -1 <= 0, 0 tự do
 SIGNS = {
     "scene": [1, 1, 1, -1, -1, 1, -1, 0],
-    "people": [-1, 1, 0, 1, 1, 0, -1, 1, 0],
+    # mất mặt / không đọc được / quay đi / cúi / lỗi: chỉ được trừ; mở mắt / cười / nét / mặt to: chỉ được cộng
+    "people": [-1, -1, 1, 1, -1, 1, 0, 1, 1, -1, 0, 0, -1, 0],
 }
+
+_PICK_FILE = Path(__file__).resolve().parents[1] / "data" / "pick_weights.json"
+
+
+def _people_prior() -> list[float]:
+    import json
+    try:
+        d = json.loads(_PICK_FILE.read_text(encoding="utf-8"))
+        if d.get("features") == FEATURES["people"][:-1]:
+            return list(d["weights"]) + [AESTHETIC_W]
+    except (OSError, ValueError):
+        pass
+    return [-0.7, -0.35, 0.2, 0.55, -0.55, 0.45, 0.0, 0.15, 0.6, -0.1, 0.0, 0.1, -0.4, AESTHETIC_W]
+
+
+DEFAULT_WEIGHTS["people"] = _people_prior()
 
 # ngưỡng tuyệt đối cho ảnh đơn (UC5) — sẽ tinh chỉnh với dữ liệu thật
 SINGLE_BLUR = 4.5        # subject_sharpness dưới mức này = ảnh mờ (SPAQ/KonIQ: bắt ~62% ảnh mờ, báo nhầm ~1.5%)
@@ -105,13 +119,8 @@ def vectors(members: list[dict], category: str, fault_score: list[float],
         return np.column_stack([subj, glob, [m["exposure"] for m in members], noise,
                                 [min(abs(m["tilt"]), 10) / 10 for m in members], res, fault_score,
                                 aesthetic(members)])
-    st = [_face_stats(m) for m in members]
-    face_sharp = _z([s[2] for s in st])
-    n = len(members)
-    eyes_rel = (pstats or {}).get("eyes_rel", [0.0] * n)
-    smile_rel = (pstats or {}).get("smile_rel", [0.0] * n)
-    return np.column_stack([fault_score, face_sharp, subj, [m["exposure"] for m in members],
-                            eyes_rel, smile_rel, noise, res, aesthetic(members)])
+    return np.column_stack([people.pick_features(members), subj, [m["exposure"] for m in members],
+                            fault_score, aesthetic(members)])
 
 
 def _single_faults(m: dict) -> list[str]:
@@ -179,8 +188,13 @@ def decide(members: list[dict], settings: Settings, weights: dict, kind: str | N
     X = vectors(members, category, fscore, pstats)
     w = np.asarray(weights.get(category, DEFAULT_WEIGHTS[category]), dtype=float)
     scores = X @ w
-    # SPEC 4.2: ÍT LỖI NHẤT trước, điểm tổng chỉ phân định giữa các ảnh cùng mức lỗi
-    rank = sorted(range(n), key=lambda i: (round(float(fscore[i]), 3), -float(scores[i])))
+    if category == "people":
+        # điểm học từ nhãn đã gồm cả lỗi (mất mặt, quay đi, nhắm mắt...) dưới dạng mức độ liên tục;
+        # xếp "ít lỗi trước" cứng làm chọn kém hơn (lỗi đếm theo ngưỡng hay báo nhầm)
+        rank = sorted(range(n), key=lambda i: -float(scores[i]))
+    else:
+        # SPEC 4.2: ÍT LỖI NHẤT trước, điểm tổng chỉ phân định giữa các ảnh cùng mức lỗi
+        rank = sorted(range(n), key=lambda i: (round(float(fscore[i]), 3), -float(scores[i])))
     # An toàn (người dùng chọn "chấm lỗi là chính"): điểm "gu" chỉ được đổi ảnh giữ lại khi
     # ảnh mới KHÔNG nhiều lỗi hơn ảnh máy chọn nếu bỏ "gu" ra.
     k_aes = FEATURES[category].index("aesthetic")

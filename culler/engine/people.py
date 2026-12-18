@@ -197,3 +197,46 @@ def faults(members: list[dict]) -> tuple[list[list[str]], list[float], dict]:
         score[i] += isc[i]
     stats = {"tracks": tracks, "n_people": len(tracks), "eyes_rel": eyes_rel, "smile_rel": smile_rel}
     return labels, score, stats
+
+
+# ---------------------------------------------------------------- đặc trưng để CHỌN ảnh
+PICK_FEATURES = ["face_missing", "face_unread", "eye_gap_rel", "eyes_open_rel", "yaw_rel", "smile_rel",
+                 "jaw_rel", "eye_sharp_rel", "face_size_rel", "pitch_rel"]
+
+
+def _gap(f: dict):
+    return (f["gap_l"] + f["gap_r"]) / 2 if "gap_l" in f else None
+
+
+def pick_features(members: list[dict]) -> np.ndarray:
+    """Mỗi ảnh: tổng theo từng NGƯỜI trong nhóm của độ chênh so với tấm tốt nhất của CHÍNH người đó,
+    nhân trọng số theo cỡ mặt (cô dâu chú rể / người chính mặt to nặng hơn khách phía sau).
+    Học trọng số từ nhãn chọn ảnh (tools/train_pick.py)."""
+    n = len(members)
+    X = np.zeros((n, len(PICK_FEATURES)))
+    big = max((f["px"] for m in members for f in m["faces"]), default=1)
+    for tr in match_people(members):
+        fs = [members[i]["faces"][fi] if fi is not None else None for i, fi in enumerate(tr)]
+        px = max((f["px"] for f in fs if f), default=0)
+        if px < MIN_FACE_PX:
+            continue
+        w = min(1.0, px / big)
+        an = [f for f in fs if f and f["analyzed"]]
+        gaps = [g for g in (_gap(x) for x in an) if g is not None]
+        for i, f in enumerate(fs):
+            if f is None:                      # mất mặt người này: quay đi / bị che / ra khỏi khung
+                X[i, 0] += w
+                continue
+            if not f["analyzed"] or not an:    # không đọc được mặt: KHÔNG coi là hoàn hảo
+                X[i, 1] += w
+                continue
+            g = _gap(f)
+            X[i, 2] += w * ((g - max(gaps)) if g is not None and gaps else 0.0)
+            X[i, 3] += w * (f["eyes_open"] - max(x["eyes_open"] for x in an))
+            X[i, 4] += w * (abs(f["yaw"]) - min(abs(x["yaw"]) for x in an)) / 30
+            X[i, 5] += w * (f["smile"] - max(x["smile"] for x in an))
+            X[i, 6] += w * (f["jaw_open"] - min(x["jaw_open"] for x in an)) * (f["smile"] < 0.3)
+            X[i, 7] += w * (f.get("eye_sharp", 0.0) - max(x.get("eye_sharp", 0.0) for x in an))
+            X[i, 8] += w * float(np.log(f["px"]) - np.log(max(x["px"] for x in an)))
+            X[i, 9] += w * (abs(f["pitch"]) - min(abs(x["pitch"]) for x in an)) / 30
+    return X

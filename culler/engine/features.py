@@ -23,7 +23,7 @@ POSE_POINTS = [0, 11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28]
 # điểm phụ (lưu riêng "more"): mắt L/R, tai L/R, khoé miệng L/R, đầu ngón út/trỏ/cái L/R
 POSE_MORE = [2, 5, 7, 8, 9, 10, 17, 18, 19, 20, 21, 22]
 TINY = 64
-FEATURE_VERSION = 10  # tăng khi đổi cách trích đặc trưng -> cache cũ tự bị bỏ
+FEATURE_VERSION = 11  # tăng khi đổi cách trích đặc trưng -> cache cũ tự bị bỏ
 
 
 # ---------------------------------------------------------------- tiện ích mã hoá
@@ -170,7 +170,38 @@ def _landmark_face(crop_rgb: np.ndarray):
     b = {c.category_name: float(c.score) for c in res.face_blendshapes[0]}
     mats = res.facial_transformation_matrixes
     yaw, pitch = _yaw_pitch(mats[0]) if mats else (0.0, 0.0)
-    return b, yaw, pitch
+    geo = _eye_geometry(res.face_landmarks[0], crop_rgb) if res.face_landmarks else None
+    return b, yaw, pitch, geo
+
+
+# lưới 478 điểm: (góc ngoài, góc trong, mí trên, mí dưới) mỗi mắt; tâm mống mắt 468 / 473
+_EYE_L = (33, 133, 159, 145)
+_EYE_R = (362, 263, 386, 374)
+
+
+def _eye_geometry(lm, crop_rgb: np.ndarray) -> dict:
+    """Số đo hình học của mắt (không phụ thuộc mô hình blendshape):
+    - gap: khe mí (trên-dưới) / bề ngang mắt, từng mắt (mở ~0.25-0.35, nhắm < ~0.1);
+    - eye_sharp / face_sharp: độ nét (Laplacian) đo trên ảnh mặt đã đưa về CÙNG cỡ (256 px)
+      -> so được giữa mặt to và mặt nhỏ, ở vùng mắt riêng (lấy nét trượt khỏi mắt)."""
+    P = np.array([[p.x, p.y] for p in lm], dtype=np.float32)
+    out = {}
+    for name, (o, i, t, b) in (("l", _EYE_L), ("r", _EYE_R)):
+        w = float(np.linalg.norm(P[o] - P[i]))
+        out["gap_" + name] = round(float(np.linalg.norm(P[t] - P[b])) / w, 4) if w > 1e-4 else 0.0
+    g = cv2.cvtColor(crop_rgb, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    H, W = g.shape
+    lap = cv2.Laplacian(g, cv2.CV_32F)
+    def region(idx, pad):
+        x0, y0 = (P[list(idx)].min(0) - pad) * (W, H)
+        x1, y1 = (P[list(idx)].max(0) + pad) * (W, H)
+        r = lap[max(0, int(y0)):int(y1), max(0, int(x0)):int(x1)]
+        base = g[max(0, int(y0)):int(y1), max(0, int(x0)):int(x1)]
+        # chuẩn hoá theo độ tương phản để mặt tối / mặt sáng so được với nhau
+        return float(np.log1p(r.var() / (base.std() + 8.0))) if r.size > 16 else 0.0
+    out["eye_sharp"] = round(max(region(_EYE_L, 0.02), region(_EYE_R, 0.02)), 4)
+    out["face_sharp"] = round(region(range(len(P)), 0.0), 4)
+    return out
 
 
 SMALL_FACE_PX = 70   # mặt nhỏ hơn mức này (ở ảnh face_size) -> đọc lại ảnh ở độ phân giải cao hơn
@@ -238,7 +269,9 @@ def faces(rgb: np.ndarray, full_rgb: np.ndarray, hires=None) -> list[dict]:
             "analyzed": r is not None,
         }
         if r is not None:
-            b, yaw, pitch = r
+            b, yaw, pitch, geo = r
+            if geo:
+                f.update(geo)
             look_away = max(b.get("eyeLookOutLeft", 0) + b.get("eyeLookInRight", 0),
                             b.get("eyeLookInLeft", 0) + b.get("eyeLookOutRight", 0),
                             b.get("eyeLookUpLeft", 0) + b.get("eyeLookUpRight", 0),

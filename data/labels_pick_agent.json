@@ -1,0 +1,2790 @@
+[
+ {
+  "id": "g000",
+  "set": "phone",
+  "files": [
+   "20261213_070449.jpg",
+   "20261213_070450.jpg",
+   "20261213_070451.jpg"
+  ],
+  "best": "20261213_070450.jpg",
+  "acceptable": [
+   "20261213_070449.jpg",
+   "20261213_070450.jpg",
+   "20261213_070451.jpg"
+  ],
+  "faults": {
+   "20261213_070449.jpg": [
+    "face_turned"
+   ],
+   "20261213_070450.jpg": [
+    "face_turned"
+   ],
+   "20261213_070451.jpg": [
+    "face_turned"
+   ]
+  },
+  "confidence": "low",
+  "why": "Couple seen from behind in all; near-identical frames."
+ },
+ {
+  "id": "g001",
+  "set": "phone",
+  "files": [
+   "20261213_071001(0).jpg",
+   "20261213_071001.jpg"
+  ],
+  "best": "20261213_071001(0).jpg",
+  "acceptable": [
+   "20261213_071001(0).jpg",
+   "20261213_071001.jpg"
+  ],
+  "faults": {
+   "20261213_071001.jpg": [
+    "expression"
+   ]
+  },
+  "confidence": "medium",
+  "why": "#0 straight natural smile to camera; #1 head tilted."
+ },
+ {
+  "id": "g002",
+  "set": "event",
+  "files": [
+   "SEE_0085.jpg",
+   "SEE_0087.jpg"
+  ],
+  "best": "SEE_0085.jpg",
+  "acceptable": [
+   "SEE_0085.jpg"
+  ],
+  "faults": {
+   "SEE_0087.jpg": [
+    "framing"
+   ]
+  },
+  "confidence": "medium",
+  "why": "#0 frames both performers better; #1 dominated by screen."
+ },
+ {
+  "id": "g003",
+  "set": "phone",
+  "files": [
+   "20261213_070129.jpg",
+   "20261213_070130.jpg"
+  ],
+  "best": "20261213_070129.jpg",
+  "acceptable": [
+   "20261213_070129.jpg"
+  ],
+  "faults": {
+   "20261213_070130.jpg": [
+    "cut_off",
+    "framing"
+   ]
+  },
+  "confidence": "high",
+  "why": "Main woman centered in #0, near left edge in #1."
+ },
+ {
+  "id": "g004",
+  "set": "phone",
+  "files": [
+   "20261213_071128.jpg",
+   "20261213_071130.jpg"
+  ],
+  "best": "20261213_071128.jpg",
+  "acceptable": [
+   "20261213_071128.jpg",
+   "20261213_071130.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Nearly identical poses; both eyes open."
+ },
+ {
+  "id": "g005",
+  "set": "phone",
+  "files": [
+   "20261213_062309.jpg",
+   "20261213_062311.jpg"
+  ],
+  "best": "20261213_062311.jpg",
+  "acceptable": [
+   "20261213_062311.jpg"
+  ],
+  "faults": {
+   "20261213_062309.jpg": [
+    "eyes_half_closed"
+   ],
+   "20261213_062311.jpg": [
+    "mouth_awkward"
+   ]
+  },
+  "confidence": "medium",
+  "why": "#0 runner eyes downcast/half closed; #1 looking ahead."
+ },
+ {
+  "id": "g006",
+  "set": "event",
+  "files": [
+   "SEE_9850.jpg",
+   "SEE_9851.jpg"
+  ],
+  "best": "SEE_9850.jpg",
+  "acceptable": [
+   "SEE_9850.jpg"
+  ],
+  "faults": {
+   "SEE_9851.jpg": [
+    "eyes_half_closed"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Singer eyes more open in #0; #1 eyes lowered."
+ },
+ {
+  "id": "g007",
+  "set": "phone",
+  "files": [
+   "20261213_065800.jpg",
+   "20261213_065801.jpg"
+  ],
+  "best": "20261213_065800.jpg",
+  "acceptable": [
+   "20261213_065800.jpg"
+  ],
+  "faults": {
+   "20261213_065801.jpg": [
+    "blocked",
+    "framing"
+   ]
+  },
+  "confidence": "high",
+  "why": "#1 has intruding person at left edge."
+ },
+ {
+  "id": "g008",
+  "set": "phone",
+  "files": [
+   "20261213_064055.jpg",
+   "20261213_064056.jpg"
+  ],
+  "best": "20261213_064055.jpg",
+  "acceptable": [
+   "20261213_064055.jpg"
+  ],
+  "faults": {
+   "20261213_064056.jpg": [
+    "blur"
+   ]
+  },
+  "confidence": "medium",
+  "why": "#0 sharper face with big smile; #1 more blurred."
+ },
+ {
+  "id": "g009",
+  "set": "wedding",
+  "files": [
+   "DSC03826.jpg",
+   "DSC03827.jpg",
+   "DSC03828.jpg"
+  ],
+  "best": "DSC03827.jpg",
+  "acceptable": [
+   "DSC03826.jpg",
+   "DSC03827.jpg",
+   "DSC03828.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Three near-identical profile smiles; #1 cleanest composition."
+ },
+ {
+  "id": "g010",
+  "set": "event",
+  "files": [
+   "A-451.jpg",
+   "A-452.jpg"
+  ],
+  "best": "A-451.jpg",
+  "acceptable": [
+   "A-451.jpg",
+   "A-452.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Singer eyes open both; #0 dancers' wings nicely spread."
+ },
+ {
+  "id": "g011",
+  "set": "phone",
+  "files": [
+   "20261213_062829.jpg",
+   "20261213_062830.jpg"
+  ],
+  "best": "20261213_062830.jpg",
+  "acceptable": [
+   "20261213_062830.jpg"
+  ],
+  "faults": {
+   "20261213_062829.jpg": [
+    "eyes_half_closed",
+    "mouth_awkward"
+   ],
+   "20261213_062830.jpg": [
+    "face_turned"
+   ]
+  },
+  "confidence": "medium",
+  "why": "#0 girl eyes downcast, woman mid-word; #1 kids look at camera."
+ },
+ {
+  "id": "g012",
+  "set": "phone",
+  "files": [
+   "20261213_060447.jpg",
+   "20261213_060451.jpg",
+   "20261213_060454.jpg"
+  ],
+  "best": "20261213_060454.jpg",
+  "acceptable": [
+   "20261213_060451.jpg",
+   "20261213_060454.jpg"
+  ],
+  "faults": {
+   "20261213_060447.jpg": [
+    "blocked",
+    "blur"
+   ],
+   "20261213_060451.jpg": [
+    "blocked"
+   ],
+   "20261213_060454.jpg": [
+    "blur"
+   ]
+  },
+  "confidence": "low",
+  "why": "Night group shot; #2 has no foreground photographer intruding."
+ },
+ {
+  "id": "g013",
+  "set": "phone",
+  "files": [
+   "20261213_055528(0).jpg",
+   "20261213_055528.jpg",
+   "20261213_055529.jpg"
+  ],
+  "best": "20261213_055529.jpg",
+  "acceptable": [
+   "20261213_055529.jpg"
+  ],
+  "faults": {
+   "20261213_055528.jpg": [
+    "mouth_awkward"
+   ]
+  },
+  "confidence": "high",
+  "why": "#2 main woman's big genuine smile; #1 mid-word."
+ },
+ {
+  "id": "g014",
+  "set": "wedding",
+  "files": [
+   "DSC04351.jpg",
+   "DSC04352.jpg",
+   "DSC04353.jpg",
+   "DSC04354.jpg"
+  ],
+  "best": "DSC04353.jpg",
+  "acceptable": [
+   "DSC04353.jpg",
+   "DSC04354.jpg"
+  ],
+  "faults": {
+   "DSC04351.jpg": [
+    "eyes_half_closed"
+   ],
+   "DSC04352.jpg": [
+    "eyes_half_closed"
+   ],
+   "DSC04353.jpg": [
+    "mouth_awkward"
+   ],
+   "DSC04354.jpg": [
+    "eyes_half_closed"
+   ]
+  },
+  "confidence": "medium",
+  "why": "#2 groom eyes open, bride smiling; others groom eyes downcast."
+ },
+ {
+  "id": "g015",
+  "set": "phone",
+  "files": [
+   "20261213_065210.jpg",
+   "20261213_065211.jpg"
+  ],
+  "best": "20261213_065210.jpg",
+  "acceptable": [
+   "20261213_065210.jpg",
+   "20261213_065211.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Candid distant scene, essentially identical."
+ },
+ {
+  "id": "g016",
+  "set": "phone",
+  "files": [
+   "20261213_064531(0).jpg",
+   "20261213_064531.jpg"
+  ],
+  "best": "20261213_064531(0).jpg",
+  "acceptable": [
+   "20261213_064531(0).jpg",
+   "20261213_064531.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Near-identical candid; #0 smiling face slightly clearer."
+ },
+ {
+  "id": "g017",
+  "set": "wedding",
+  "files": [
+   "DSC04295.jpg",
+   "DSC04296.jpg",
+   "DSC04297.jpg",
+   "DSC04298.jpg"
+  ],
+  "best": "DSC04297.jpg",
+  "acceptable": [
+   "DSC04296.jpg",
+   "DSC04297.jpg"
+  ],
+  "faults": {
+   "DSC04295.jpg": [
+    "eyes_half_closed"
+   ],
+   "DSC04298.jpg": [
+    "eyes_half_closed"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Bride smiling; groom eyes most open in #2."
+ },
+ {
+  "id": "g018",
+  "set": "wedding",
+  "files": [
+   "DSC03696.jpg",
+   "DSC03697.jpg",
+   "DSC03698.jpg",
+   "DSC03699.jpg"
+  ],
+  "best": "DSC03697.jpg",
+  "acceptable": [
+   "DSC03697.jpg"
+  ],
+  "faults": {
+   "DSC03696.jpg": [
+    "face_hidden"
+   ],
+   "DSC03698.jpg": [
+    "face_hidden"
+   ],
+   "DSC03699.jpg": [
+    "eyes_half_closed"
+   ]
+  },
+  "confidence": "high",
+  "why": "#1 bride smiling at camera, mouth visible; others hand covers or eyes down."
+ },
+ {
+  "id": "g019",
+  "set": "wedding",
+  "files": [
+   "DSC04355.jpg",
+   "DSC04357.jpg"
+  ],
+  "best": "DSC04357.jpg",
+  "acceptable": [
+   "DSC04355.jpg",
+   "DSC04357.jpg"
+  ],
+  "faults": {
+   "DSC04355.jpg": [
+    "eyes_half_closed"
+   ]
+  },
+  "confidence": "low",
+  "why": "Group shot; #1 middle man's eyes more open."
+ },
+ {
+  "id": "g020",
+  "set": "wedding",
+  "files": [
+   "DSC03763.jpg",
+   "DSC03764.jpg",
+   "DSC03765.jpg"
+  ],
+  "best": "DSC03764.jpg",
+  "acceptable": [
+   "DSC03764.jpg"
+  ],
+  "faults": {
+   "DSC03763.jpg": [
+    "eyes_half_closed"
+   ],
+   "DSC03765.jpg": [
+    "eyes_half_closed"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Bride's eyes most open in #1; downcast in #0 and #2; groom looks at camera."
+ },
+ {
+  "id": "g021",
+  "set": "phone",
+  "files": [
+   "20261213_065712.jpg",
+   "20261213_065715.jpg"
+  ],
+  "best": "20261213_065712.jpg",
+  "acceptable": [
+   "20261213_065712.jpg",
+   "20261213_065715.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Nearly identical stretching shots; main woman looks down in both."
+ },
+ {
+  "id": "g022",
+  "set": "event",
+  "files": [
+   "SEE_1505.jpg",
+   "SEE_1506.jpg"
+  ],
+  "best": "SEE_1505.jpg",
+  "acceptable": [
+   "SEE_1505.jpg"
+  ],
+  "faults": {
+   "SEE_1506.jpg": [
+    "face_turned"
+   ]
+  },
+  "confidence": "high",
+  "why": "All three singers face forward in #0; outer singers turned away in #1."
+ },
+ {
+  "id": "g023",
+  "set": "phone",
+  "files": [
+   "20261213_070550(0).jpg",
+   "20261213_070550.jpg"
+  ],
+  "best": "20261213_070550(0).jpg",
+  "acceptable": [
+   "20261213_070550(0).jpg",
+   "20261213_070550.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Near duplicates, both natural smile with eyes open."
+ },
+ {
+  "id": "g024",
+  "set": "event",
+  "files": [
+   "A-142.jpg",
+   "A-143.jpg"
+  ],
+  "best": "A-142.jpg",
+  "acceptable": [
+   "A-142.jpg",
+   "A-143.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Both good; eyes open and smiling in each."
+ },
+ {
+  "id": "g025",
+  "set": "event",
+  "files": [
+   "SEE_9874.jpg",
+   "SEE_9876.jpg"
+  ],
+  "best": "SEE_9876.jpg",
+  "acceptable": [
+   "SEE_9876.jpg"
+  ],
+  "faults": {
+   "SEE_9874.jpg": [
+    "eyes_half_closed"
+   ]
+  },
+  "confidence": "high",
+  "why": "Singer's eyes squinted nearly shut in #0, open in #1."
+ },
+ {
+  "id": "g026",
+  "set": "event",
+  "files": [
+   "SEE_0613.jpg",
+   "SEE_0614.jpg"
+  ],
+  "best": "SEE_0613.jpg",
+  "acceptable": [
+   "SEE_0613.jpg"
+  ],
+  "faults": {
+   "SEE_0614.jpg": [
+    "eyes_half_closed"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Singer's eyes open in #0, lowered/half-closed in #1."
+ },
+ {
+  "id": "g027",
+  "set": "wedding",
+  "files": [
+   "DSC04764.jpg",
+   "DSC04766.jpg"
+  ],
+  "best": "DSC04766.jpg",
+  "acceptable": [
+   "DSC04764.jpg",
+   "DSC04766.jpg"
+  ],
+  "faults": {},
+  "confidence": "medium",
+  "why": "Bride looks up with open eyes and bright smile in #1; #0 eyes lowered."
+ },
+ {
+  "id": "g028",
+  "set": "event",
+  "files": [
+   "A-765.jpg",
+   "A-766.jpg"
+  ],
+  "best": "A-765.jpg",
+  "acceptable": [
+   "A-765.jpg",
+   "A-766.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Wide stage shots, nearly identical; no meaningful difference."
+ },
+ {
+  "id": "g029",
+  "set": "event",
+  "files": [
+   "A-521.jpg",
+   "A-522.jpg",
+   "OMD_8041.jpg"
+  ],
+  "best": "OMD_8041.jpg",
+  "acceptable": [
+   "A-522.jpg",
+   "OMD_8041.jpg"
+  ],
+  "faults": {
+   "A-521.jpg": [
+    "face_hidden"
+   ]
+  },
+  "confidence": "low",
+  "why": "Singer's face clearest, eyes open in #2; #0 face not readable."
+ },
+ {
+  "id": "g030",
+  "set": "phone",
+  "files": [
+   "20261213_071418(0).jpg",
+   "20261213_071418.jpg"
+  ],
+  "best": "20261213_071418.jpg",
+  "acceptable": [
+   "20261213_071418.jpg"
+  ],
+  "faults": {
+   "20261213_071418(0).jpg": [
+    "blocked"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Passerby directly behind subject in #0; separated from him in #1."
+ },
+ {
+  "id": "g031",
+  "set": "phone",
+  "files": [
+   "20261213_064515.jpg",
+   "20261213_064516.jpg"
+  ],
+  "best": "20261213_064515.jpg",
+  "acceptable": [
+   "20261213_064515.jpg"
+  ],
+  "faults": {
+   "20261213_064516.jpg": [
+    "mouth_awkward"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Mouth closed in #0; mid-word open mouth in #1."
+ },
+ {
+  "id": "g032",
+  "set": "wedding",
+  "files": [
+   "DSC03639.jpg",
+   "DSC03641.jpg",
+   "DSC03642.jpg"
+  ],
+  "best": "DSC03639.jpg",
+  "acceptable": [
+   "DSC03639.jpg",
+   "DSC03642.jpg"
+  ],
+  "faults": {
+   "DSC03641.jpg": [
+    "eyes_half_closed"
+   ]
+  },
+  "confidence": "low",
+  "why": "Front woman eyes open with pleasant smile in #0; downcast in #1."
+ },
+ {
+  "id": "g033",
+  "set": "event",
+  "files": [
+   "A-86.jpg",
+   "A-96.jpg"
+  ],
+  "best": "A-96.jpg",
+  "acceptable": [
+   "A-86.jpg",
+   "A-96.jpg"
+  ],
+  "faults": {},
+  "confidence": "medium",
+  "why": "Both guests clapping and smiling in #1, livelier moment."
+ },
+ {
+  "id": "g034",
+  "set": "event",
+  "files": [
+   "A-384.jpg",
+   "A-385.jpg"
+  ],
+  "best": "A-384.jpg",
+  "acceptable": [
+   "A-384.jpg",
+   "A-385.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Wide stage shots; performers small, no meaningful difference."
+ },
+ {
+  "id": "g035",
+  "set": "phone",
+  "files": [
+   "20261213_055239.jpg",
+   "20261213_055241.jpg"
+  ],
+  "best": "20261213_055241.jpg",
+  "acceptable": [
+   "20261213_055241.jpg"
+  ],
+  "faults": {
+   "20261213_055239.jpg": [
+    "face_turned",
+    "mouth_awkward"
+   ],
+   "20261213_055241.jpg": [
+    "blur",
+    "mouth_awkward"
+   ]
+  },
+  "confidence": "low",
+  "why": "Face toward camera in #1; profile in #0. Both weak."
+ },
+ {
+  "id": "g036",
+  "set": "phone",
+  "files": [
+   "20261213_062737.jpg",
+   "20261213_062738.jpg"
+  ],
+  "best": "20261213_062738.jpg",
+  "acceptable": [
+   "20261213_062738.jpg"
+  ],
+  "faults": {
+   "20261213_062737.jpg": [
+    "face_hidden"
+   ]
+  },
+  "confidence": "high",
+  "why": "Woman's face hidden by drinking cup in #0; visible in #1."
+ },
+ {
+  "id": "g037",
+  "set": "event",
+  "files": [
+   "A-994.jpg",
+   "A-995.jpg"
+  ],
+  "best": "A-995.jpg",
+  "acceptable": [
+   "A-994.jpg",
+   "A-995.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Both fine group shots; slightly more smiles toward camera in #1."
+ },
+ {
+  "id": "g038",
+  "set": "wedding",
+  "files": [
+   "DSC03688.jpg",
+   "DSC03689.jpg",
+   "DSC03690.jpg",
+   "DSC03691.jpg"
+  ],
+  "best": "DSC03690.jpg",
+  "acceptable": [
+   "DSC03689.jpg",
+   "DSC03690.jpg"
+  ],
+  "faults": {
+   "DSC03688.jpg": [
+    "eyes_closed"
+   ],
+   "DSC03691.jpg": [
+    "eyes_closed"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Everyone's eyes open in #2; blinks/winks in #0 and #3."
+ },
+ {
+  "id": "g039",
+  "set": "wedding",
+  "files": [
+   "DSC04164.jpg",
+   "DSC04166.jpg"
+  ],
+  "best": "DSC04166.jpg",
+  "acceptable": [
+   "DSC04166.jpg"
+  ],
+  "faults": {
+   "DSC04164.jpg": [
+    "eyes_half_closed",
+    "mouth_awkward"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Speaker's eyes open toward camera in #1; lowered mid-word in #0."
+ },
+ {
+  "id": "g040",
+  "set": "event",
+  "files": [
+   "A-42.jpg",
+   "A-43.jpg"
+  ],
+  "best": "A-43.jpg",
+  "acceptable": [
+   "A-43.jpg"
+  ],
+  "faults": {
+   "A-42.jpg": [
+    "expression"
+   ]
+  },
+  "confidence": "high",
+  "why": "Both smiling naturally in #1; red-dress girl pouting in #0."
+ },
+ {
+  "id": "g041",
+  "set": "wedding",
+  "files": [
+   "DSC03711.jpg",
+   "DSC03714.jpg",
+   "DSC03714_1.jpg"
+  ],
+  "best": "DSC03714.jpg",
+  "acceptable": [
+   "DSC03711.jpg",
+   "DSC03714.jpg",
+   "DSC03714_1.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Bride smiling, eyes open in all; #1 has friends posing nicely."
+ },
+ {
+  "id": "g042",
+  "set": "event",
+  "files": [
+   "A-988.jpg",
+   "A-989.jpg"
+  ],
+  "best": "A-989.jpg",
+  "acceptable": [
+   "A-989.jpg"
+  ],
+  "faults": {
+   "A-988.jpg": [
+    "blocked"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Woman with bouquet smiling openly in #1; partly blocked in #0."
+ },
+ {
+  "id": "g043",
+  "set": "event",
+  "files": [
+   "A-89.jpg",
+   "A-90.jpg"
+  ],
+  "best": "A-89.jpg",
+  "acceptable": [
+   "A-89.jpg",
+   "A-90.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Both MCs smiling in both; #0 sparks less crowded near woman."
+ },
+ {
+  "id": "g044",
+  "set": "event",
+  "files": [
+   "A-245.jpg",
+   "A-246.jpg",
+   "A-247.jpg"
+  ],
+  "best": "A-246.jpg",
+  "acceptable": [
+   "A-246.jpg"
+  ],
+  "faults": {
+   "A-247.jpg": [
+    "face_hidden"
+   ],
+   "A-245.jpg": [
+    "face_turned"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Both performers engaged looking up in #1; pole covers face in #2."
+ },
+ {
+  "id": "g045",
+  "set": "event",
+  "files": [
+   "SEE_1617.jpg",
+   "SEE_1618.jpg"
+  ],
+  "best": "SEE_1617.jpg",
+  "acceptable": [
+   "SEE_1617.jpg",
+   "SEE_1618.jpg"
+  ],
+  "faults": {
+   "SEE_1618.jpg": [
+    "framing"
+   ]
+  },
+  "confidence": "low",
+  "why": "Performers larger and clearer in #0."
+ },
+ {
+  "id": "g046",
+  "set": "wedding",
+  "files": [
+   "DSC03948.jpg",
+   "DSC03950.jpg"
+  ],
+  "best": "DSC03948.jpg",
+  "acceptable": [
+   "DSC03948.jpg",
+   "DSC03950.jpg"
+  ],
+  "faults": {},
+  "confidence": "medium",
+  "why": "All three smiling with eyes open in both; near identical."
+ },
+ {
+  "id": "g047",
+  "set": "event",
+  "files": [
+   "SEE_9896.jpg",
+   "SEE_9901.jpg"
+  ],
+  "best": "SEE_9901.jpg",
+  "acceptable": [
+   "SEE_9901.jpg"
+  ],
+  "faults": {
+   "SEE_9896.jpg": [
+    "eyes_closed"
+   ]
+  },
+  "confidence": "high",
+  "why": "Singer's eyes closed in #0, open in #1."
+ },
+ {
+  "id": "g048",
+  "set": "phone",
+  "files": [
+   "20261213_070151.jpg",
+   "20261213_070152.jpg"
+  ],
+  "best": "20261213_070151.jpg",
+  "acceptable": [
+   "20261213_070151.jpg",
+   "20261213_070152.jpg"
+  ],
+  "faults": {},
+  "confidence": "medium",
+  "why": "Near identical; both smiling with eyes open."
+ },
+ {
+  "id": "g049",
+  "set": "wedding",
+  "files": [
+   "DSC03804.jpg",
+   "DSC03805.jpg",
+   "DSC03807.jpg"
+  ],
+  "best": "DSC03807.jpg",
+  "acceptable": [
+   "DSC03805.jpg",
+   "DSC03807.jpg"
+  ],
+  "faults": {
+   "DSC03804.jpg": [
+    "face_turned",
+    "eyes_closed"
+   ]
+  },
+  "confidence": "medium",
+  "why": "All three look at camera smiling in #2; bride looks away in #0."
+ },
+ {
+  "id": "g050",
+  "set": "event",
+  "files": [
+   "A-156.jpg",
+   "A-157.jpg",
+   "A-158.jpg",
+   "A-159.jpg",
+   "A-160.jpg"
+  ],
+  "best": "A-160.jpg",
+  "acceptable": [
+   "A-159.jpg",
+   "A-160.jpg"
+  ],
+  "faults": {
+   "A-156.jpg": [
+    "mouth_awkward"
+   ],
+   "A-157.jpg": [
+    "mouth_awkward"
+   ],
+   "A-158.jpg": [
+    "face_turned"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Speaker smiling at camera in #4; others mid-word or turned."
+ },
+ {
+  "id": "g051",
+  "set": "event",
+  "files": [
+   "SEE_1760.jpg",
+   "SEE_1761.jpg"
+  ],
+  "best": "SEE_1761.jpg",
+  "acceptable": [
+   "SEE_1760.jpg",
+   "SEE_1761.jpg"
+  ],
+  "faults": {
+   "SEE_1760.jpg": [
+    "blocked"
+   ]
+  },
+  "confidence": "low",
+  "why": "Cheering crowd more lively in #1; foreground man blocks more in #0."
+ },
+ {
+  "id": "g052",
+  "set": "phone",
+  "files": [
+   "20261213_062148.jpg",
+   "20261213_062149.jpg"
+  ],
+  "best": "20261213_062148.jpg",
+  "acceptable": [
+   "20261213_062148.jpg"
+  ],
+  "faults": {
+   "20261213_062149.jpg": [
+    "face_turned",
+    "blur"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Both runners face camera in #0; left runner turned and blurred in #1."
+ },
+ {
+  "id": "g053",
+  "set": "wedding",
+  "files": [
+   "DSC04292.jpg",
+   "DSC04293.jpg",
+   "DSC04294.jpg"
+  ],
+  "best": "DSC04292.jpg",
+  "acceptable": [
+   "DSC04292.jpg",
+   "DSC04293.jpg",
+   "DSC04294.jpg"
+  ],
+  "faults": {
+   "DSC04293.jpg": [
+    "framing"
+   ],
+   "DSC04294.jpg": [
+    "framing"
+   ]
+  },
+  "confidence": "low",
+  "why": "Similar moment; #0 cleanest framing without edge intrusions."
+ },
+ {
+  "id": "g054",
+  "set": "event",
+  "files": [
+   "A-589.jpg",
+   "A-590.jpg",
+   "A-591.jpg"
+  ],
+  "best": "A-589.jpg",
+  "acceptable": [
+   "A-589.jpg",
+   "A-590.jpg"
+  ],
+  "faults": {
+   "A-591.jpg": [
+    "face_turned"
+   ]
+  },
+  "confidence": "low",
+  "why": "Stage fills frame better in #0, fewer audience heads."
+ },
+ {
+  "id": "g055",
+  "set": "event",
+  "files": [
+   "A-62.jpg",
+   "A-64.jpg",
+   "A-65.jpg"
+  ],
+  "best": "A-64.jpg",
+  "acceptable": [
+   "A-62.jpg",
+   "A-64.jpg",
+   "A-65.jpg"
+  ],
+  "faults": {},
+  "confidence": "medium",
+  "why": "Smiling with nice open-arm pose in #1; all eyes open."
+ },
+ {
+  "id": "g056",
+  "set": "wedding",
+  "files": [
+   "DSC03931.jpg",
+   "DSC03932.jpg",
+   "DSC03933.jpg"
+  ],
+  "best": "DSC03931.jpg",
+  "acceptable": [
+   "DSC03931.jpg",
+   "DSC03932.jpg"
+  ],
+  "faults": {
+   "DSC03933.jpg": [
+    "eyes_half_closed"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Both men eyes open in #0; older man squinting in #2."
+ },
+ {
+  "id": "g057",
+  "set": "event",
+  "files": [
+   "A-320.jpg",
+   "A-321.jpg"
+  ],
+  "best": "A-321.jpg",
+  "acceptable": [
+   "A-321.jpg"
+  ],
+  "faults": {
+   "A-320.jpg": [
+    "mouth_awkward"
+   ]
+  },
+  "confidence": "medium",
+  "why": "MC smiling in #1; mid-word in #0."
+ },
+ {
+  "id": "g058",
+  "set": "event",
+  "files": [
+   "A-949.jpg",
+   "A-950.jpg"
+  ],
+  "best": "A-949.jpg",
+  "acceptable": [
+   "A-949.jpg"
+  ],
+  "faults": {
+   "A-950.jpg": [
+    "face_turned"
+   ]
+  },
+  "confidence": "high",
+  "why": "MCs face camera in #0; turned to side in #1."
+ },
+ {
+  "id": "g059",
+  "set": "event",
+  "files": [
+   "SEE_9687.jpg",
+   "SEE_9690.jpg"
+  ],
+  "best": "SEE_9687.jpg",
+  "acceptable": [
+   "SEE_9687.jpg",
+   "SEE_9690.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Near identical group shots; all eyes open in both."
+ },
+ {
+  "id": "g060",
+  "set": "phone",
+  "files": [
+   "20261213_060339.jpg",
+   "20261213_060344.jpg",
+   "20261213_060347.jpg"
+  ],
+  "best": "20261213_060347.jpg",
+  "acceptable": [
+   "20261213_060339.jpg",
+   "20261213_060347.jpg"
+  ],
+  "faults": {
+   "20261213_060339.jpg": [
+    "expression"
+   ],
+   "20261213_060344.jpg": [
+    "exposure"
+   ]
+  },
+  "confidence": "low",
+  "why": "Everyone facing camera, decent exposure; #1 darker, #0 girl at bottom right looking up."
+ },
+ {
+  "id": "g061",
+  "set": "wedding",
+  "files": [
+   "DSC03675.jpg",
+   "DSC03676.jpg",
+   "DSC03677.jpg",
+   "DSC03678.jpg"
+  ],
+  "best": "DSC03677.jpg",
+  "acceptable": [
+   "DSC03676.jpg",
+   "DSC03677.jpg",
+   "DSC03678.jpg"
+  ],
+  "faults": {
+   "DSC03675.jpg": [
+    "expression"
+   ]
+  },
+  "confidence": "low",
+  "why": "Couple both smiling naturally at each other; guests friendly in #2."
+ },
+ {
+  "id": "g062",
+  "set": "phone",
+  "files": [
+   "20261213_064755(0).jpg",
+   "20261213_064755.jpg"
+  ],
+  "best": "20261213_064755(0).jpg",
+  "acceptable": [
+   "20261213_064755(0).jpg",
+   "20261213_064755.jpg"
+  ],
+  "faults": {
+   "20261213_064755(0).jpg": [
+    "blur"
+   ],
+   "20261213_064755.jpg": [
+    "blur"
+   ]
+  },
+  "confidence": "low",
+  "why": "Both soft; #0 runners closer and waving, smiling."
+ },
+ {
+  "id": "g063",
+  "set": "phone",
+  "files": [
+   "20261213_064711(0).jpg",
+   "20261213_064712.jpg"
+  ],
+  "best": "20261213_064712.jpg",
+  "acceptable": [
+   "20261213_064712.jpg"
+  ],
+  "faults": {
+   "20261213_064711(0).jpg": [
+    "mouth_awkward"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Runner closer, mouth less open in #1."
+ },
+ {
+  "id": "g064",
+  "set": "event",
+  "files": [
+   "SEE_0013.jpg",
+   "SEE_0015.jpg"
+  ],
+  "best": "SEE_0015.jpg",
+  "acceptable": [
+   "SEE_0015.jpg"
+  ],
+  "faults": {
+   "SEE_0013.jpg": [
+    "face_turned"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Female MC smiling at camera in #1; turned away in #0."
+ },
+ {
+  "id": "g065",
+  "set": "phone",
+  "files": [
+   "20261213_062420.jpg",
+   "20261213_062421.jpg",
+   "20261213_062645.jpg"
+  ],
+  "best": "20261213_062421.jpg",
+  "acceptable": [
+   "20261213_062421.jpg"
+  ],
+  "faults": {
+   "20261213_062645.jpg": [
+    "framing"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Group closer and smiling in #1; #2 scattered runners."
+ },
+ {
+  "id": "g066",
+  "set": "phone",
+  "files": [
+   "20261213_063234.jpg",
+   "20261213_063236.jpg",
+   "20261213_063237.jpg"
+  ],
+  "best": "20261213_063234.jpg",
+  "acceptable": [
+   "20261213_063234.jpg",
+   "20261213_063236.jpg",
+   "20261213_063237.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Nearly identical heart poses; #0 broadest smile, clean background."
+ },
+ {
+  "id": "g067",
+  "set": "phone",
+  "files": [
+   "20261213_064038.jpg",
+   "20261213_064041.jpg"
+  ],
+  "best": "20261213_064038.jpg",
+  "acceptable": [
+   "20261213_064038.jpg",
+   "20261213_064041.jpg"
+  ],
+  "faults": {
+   "20261213_064041.jpg": [
+    "blocked"
+   ]
+  },
+  "confidence": "low",
+  "why": "No clear subject; #1 has walking man intruding in front."
+ },
+ {
+  "id": "g068",
+  "set": "event",
+  "files": [
+   "A-116.jpg",
+   "A-117.jpg",
+   "A-118.jpg"
+  ],
+  "best": "A-118.jpg",
+  "acceptable": [
+   "A-117.jpg",
+   "A-118.jpg"
+  ],
+  "faults": {
+   "A-116.jpg": [
+    "face_turned",
+    "mouth_awkward"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Speaker faces forward with gentle smile in #2."
+ },
+ {
+  "id": "g069",
+  "set": "event",
+  "files": [
+   "SEE_0917.jpg",
+   "SEE_0918.jpg"
+  ],
+  "best": "SEE_0918.jpg",
+  "acceptable": [
+   "SEE_0917.jpg",
+   "SEE_0918.jpg"
+  ],
+  "faults": {
+   "SEE_0917.jpg": [
+    "other"
+   ]
+  },
+  "confidence": "low",
+  "why": "Equal pianist expression; #1 avoids distracting blue light behind head."
+ },
+ {
+  "id": "g070",
+  "set": "event",
+  "files": [
+   "A-410.jpg",
+   "A-412.jpg"
+  ],
+  "best": "A-410.jpg",
+  "acceptable": [
+   "A-410.jpg"
+  ],
+  "faults": {
+   "A-412.jpg": [
+    "face_turned"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Both singers' faces visible in #0; man in profile in #1."
+ },
+ {
+  "id": "g071",
+  "set": "wedding",
+  "files": [
+   "DSC04854.jpg",
+   "DSC04855.jpg",
+   "DSC04856.jpg",
+   "DSC04857.jpg",
+   "DSC04858.jpg"
+  ],
+  "best": "DSC04858.jpg",
+  "acceptable": [
+   "DSC04857.jpg",
+   "DSC04858.jpg"
+  ],
+  "faults": {
+   "DSC04854.jpg": [
+    "framing"
+   ],
+   "DSC04855.jpg": [
+    "face_hidden"
+   ],
+   "DSC04856.jpg": [
+    "eyes_closed",
+    "face_hidden"
+   ]
+  },
+  "confidence": "medium",
+  "why": "All smiling, eyes open; winks are intentional poses; #2 glasses girl eyes closed."
+ },
+ {
+  "id": "g072",
+  "set": "wedding",
+  "files": [
+   "DSC04003.jpg",
+   "DSC04004.jpg",
+   "DSC04005.jpg",
+   "DSC04006.jpg",
+   "DSC04007.jpg",
+   "DSC04008.jpg"
+  ],
+  "best": "DSC04007.jpg",
+  "acceptable": [
+   "DSC04004.jpg",
+   "DSC04006.jpg",
+   "DSC04007.jpg",
+   "DSC04008.jpg"
+  ],
+  "faults": {
+   "DSC04003.jpg": [
+    "framing"
+   ]
+  },
+  "confidence": "low",
+  "why": "Both men open eyes, natural smiles, thumbs up."
+ },
+ {
+  "id": "g073",
+  "set": "wedding",
+  "files": [
+   "DSC04081.jpg",
+   "DSC04082.jpg",
+   "DSC04083.jpg",
+   "DSC04084.jpg"
+  ],
+  "best": "DSC04083.jpg",
+  "acceptable": [
+   "DSC04082.jpg",
+   "DSC04083.jpg"
+  ],
+  "faults": {
+   "DSC04081.jpg": [
+    "expression"
+   ],
+   "DSC04084.jpg": [
+    "blocked"
+   ]
+  },
+  "confidence": "medium",
+  "why": "All four smiling with thumbs up; #3 has bystander at edge."
+ },
+ {
+  "id": "g074",
+  "set": "event",
+  "files": [
+   "A-212.jpg",
+   "A-213.jpg"
+  ],
+  "best": "A-213.jpg",
+  "acceptable": [
+   "A-212.jpg",
+   "A-213.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Near identical stage shots; #1 hosts all facing forward."
+ },
+ {
+  "id": "g075",
+  "set": "phone",
+  "files": [
+   "20261213_060518.jpg",
+   "20261213_060520.jpg",
+   "20261213_060523.jpg",
+   "20261213_060523_1.jpg",
+   "20261213_060529_1.jpg"
+  ],
+  "best": "20261213_060523.jpg",
+  "acceptable": [
+   "20261213_060523.jpg",
+   "20261213_060523_1.jpg"
+  ],
+  "faults": {
+   "20261213_060529_1.jpg": [
+    "exposure"
+   ],
+   "20261213_060518.jpg": [
+    "blur"
+   ]
+  },
+  "confidence": "low",
+  "why": "Large night group; #2 brighter with sharper faces; #4 dark."
+ },
+ {
+  "id": "g076",
+  "set": "event",
+  "files": [
+   "SEE_9810.jpg",
+   "SEE_9811.jpg"
+  ],
+  "best": "SEE_9811.jpg",
+  "acceptable": [
+   "SEE_9810.jpg",
+   "SEE_9811.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Singer looks straight at camera in #1."
+ },
+ {
+  "id": "g077",
+  "set": "phone",
+  "files": [
+   "20261213_070513.jpg",
+   "20261213_070515.jpg",
+   "20261213_070516.jpg"
+  ],
+  "best": "20261213_070516.jpg",
+  "acceptable": [
+   "20261213_070515.jpg",
+   "20261213_070516.jpg"
+  ],
+  "faults": {
+   "20261213_070513.jpg": [
+    "face_hidden"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Face visible with smile in #2; #0 back only."
+ },
+ {
+  "id": "g078",
+  "set": "event",
+  "files": [
+   "SEE_1525.jpg",
+   "SEE_1526.jpg"
+  ],
+  "best": "SEE_1525.jpg",
+  "acceptable": [
+   "SEE_1525.jpg"
+  ],
+  "faults": {
+   "SEE_1526.jpg": [
+    "face_turned"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Singer face more frontal in #0; profile in #1."
+ },
+ {
+  "id": "g079",
+  "set": "wedding",
+  "files": [
+   "DSC04270.jpg",
+   "DSC04271.jpg"
+  ],
+  "best": "DSC04270.jpg",
+  "acceptable": [
+   "DSC04270.jpg",
+   "DSC04271.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Couple both smiling, eyes open; #0 cleaner framing."
+ },
+ {
+  "id": "g080",
+  "set": "event",
+  "files": [
+   "SEE_9825.jpg",
+   "SEE_9828.jpg"
+  ],
+  "best": "SEE_9825.jpg",
+  "acceptable": [
+   "SEE_9825.jpg",
+   "SEE_9828.jpg"
+  ],
+  "faults": {
+   "SEE_9828.jpg": [
+    "face_turned"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Singer's face more toward camera in #0; #1 is a profile."
+ },
+ {
+  "id": "g081",
+  "set": "wedding",
+  "files": [
+   "DSC03593.jpg",
+   "DSC03595.jpg"
+  ],
+  "best": "DSC03593.jpg",
+  "acceptable": [
+   "DSC03593.jpg",
+   "DSC03595.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Nearly identical; bride's expression slightly nicer in #0."
+ },
+ {
+  "id": "g082",
+  "set": "event",
+  "files": [
+   "SEE_0185.jpg",
+   "SEE_0188.jpg"
+  ],
+  "best": "SEE_0188.jpg",
+  "acceptable": [
+   "SEE_0185.jpg",
+   "SEE_0188.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Near duplicates mid-speech; #1 slightly better framing."
+ },
+ {
+  "id": "g083",
+  "set": "event",
+  "files": [
+   "SEE_9766.jpg",
+   "SEE_9767.jpg"
+  ],
+  "best": "SEE_9766.jpg",
+  "acceptable": [
+   "SEE_9766.jpg"
+  ],
+  "faults": {
+   "SEE_9767.jpg": [
+    "eyes_closed",
+    "framing"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Woman in blue has eyes closed in #1; #0 wider and cleaner."
+ },
+ {
+  "id": "g084",
+  "set": "phone",
+  "files": [
+   "20261213_054438.jpg",
+   "20261213_054439.jpg"
+  ],
+  "best": "20261213_054439.jpg",
+  "acceptable": [
+   "20261213_054439.jpg"
+  ],
+  "faults": {
+   "20261213_054438.jpg": [
+    "face_turned",
+    "mouth_awkward"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Blue-shirt man turned away and talking in #0; facing camera in #1."
+ },
+ {
+  "id": "g085",
+  "set": "event",
+  "files": [
+   "A-269.jpg",
+   "OMD_7150.jpg"
+  ],
+  "best": "OMD_7150.jpg",
+  "acceptable": [
+   "OMD_7150.jpg"
+  ],
+  "faults": {
+   "A-269.jpg": [
+    "exposure"
+   ]
+  },
+  "confidence": "high",
+  "why": "#0 underexposed; #1 properly exposed stage shot."
+ },
+ {
+  "id": "g086",
+  "set": "event",
+  "files": [
+   "A-856.jpg",
+   "A-857.jpg",
+   "A-858.jpg"
+  ],
+  "best": "A-857.jpg",
+  "acceptable": [
+   "A-857.jpg",
+   "A-858.jpg"
+  ],
+  "faults": {
+   "A-856.jpg": [
+    "expression"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Main man has a full natural smile in #1 and #2."
+ },
+ {
+  "id": "g087",
+  "set": "phone",
+  "files": [
+   "20261213_071652.jpg",
+   "20261213_071654.jpg"
+  ],
+  "best": "20261213_071654.jpg",
+  "acceptable": [
+   "20261213_071652.jpg",
+   "20261213_071654.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Near identical; slightly warmer smiles in #1."
+ },
+ {
+  "id": "g088",
+  "set": "event",
+  "files": [
+   "A-108.jpg",
+   "A-109.jpg"
+  ],
+  "best": "A-109.jpg",
+  "acceptable": [
+   "A-109.jpg"
+  ],
+  "faults": {
+   "A-108.jpg": [
+    "mouth_awkward"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Speaker mid-word in #0; composed mouth in #1."
+ },
+ {
+  "id": "g089",
+  "set": "wedding",
+  "files": [
+   "DSC03477.jpg",
+   "DSC03478.jpg"
+  ],
+  "best": "DSC03478.jpg",
+  "acceptable": [
+   "DSC03478.jpg"
+  ],
+  "faults": {
+   "DSC03477.jpg": [
+    "blocked",
+    "framing"
+   ]
+  },
+  "confidence": "medium",
+  "why": "#1 shows the two hostesses smiling clearly; #0 dominated by foreground man."
+ },
+ {
+  "id": "g090",
+  "set": "wedding",
+  "files": [
+   "DSC04637.jpg",
+   "DSC04638.jpg",
+   "DSC04639.jpg"
+  ],
+  "best": "DSC04637.jpg",
+  "acceptable": [
+   "DSC04637.jpg"
+  ],
+  "faults": {
+   "DSC04638.jpg": [
+    "face_turned"
+   ],
+   "DSC04639.jpg": [
+    "face_turned"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Groom faces camera only in #0; turned away in #1, #2."
+ },
+ {
+  "id": "g091",
+  "set": "event",
+  "files": [
+   "A-1011.jpg",
+   "A-1014.jpg"
+  ],
+  "best": "A-1011.jpg",
+  "acceptable": [
+   "A-1011.jpg"
+  ],
+  "faults": {
+   "A-1014.jpg": [
+    "eyes_closed"
+   ]
+  },
+  "confidence": "high",
+  "why": "Right man looking down with eyes closed in #1."
+ },
+ {
+  "id": "g092",
+  "set": "event",
+  "files": [
+   "SEE_0077.jpg",
+   "SEE_0079.jpg",
+   "SEE_0081.jpg"
+  ],
+  "best": "SEE_0079.jpg",
+  "acceptable": [
+   "SEE_0077.jpg",
+   "SEE_0079.jpg",
+   "SEE_0081.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "All fine; #1 best framing and clean expression."
+ },
+ {
+  "id": "g093",
+  "set": "event",
+  "files": [
+   "SEE_9854.jpg",
+   "SEE_9858.jpg"
+  ],
+  "best": "SEE_9854.jpg",
+  "acceptable": [
+   "SEE_9854.jpg"
+  ],
+  "faults": {
+   "SEE_9858.jpg": [
+    "eyes_closed"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Singer's eyes closed in #1; open in #0."
+ },
+ {
+  "id": "g094",
+  "set": "event",
+  "files": [
+   "A-801.jpg",
+   "A-802.jpg"
+  ],
+  "best": "A-802.jpg",
+  "acceptable": [
+   "A-801.jpg",
+   "A-802.jpg"
+  ],
+  "faults": {
+   "A-801.jpg": [
+    "mouth_awkward"
+   ]
+  },
+  "confidence": "low",
+  "why": "Both singers performing expressively in #1; nicer lighting."
+ },
+ {
+  "id": "g095",
+  "set": "phone",
+  "files": [
+   "20261213_062424(0).jpg",
+   "20261213_062424.jpg",
+   "20261213_062425.jpg",
+   "20261213_062427.jpg",
+   "20261213_062428.jpg"
+  ],
+  "best": "20261213_062424(0).jpg",
+  "acceptable": [
+   "20261213_062424(0).jpg",
+   "20261213_062425.jpg"
+  ],
+  "faults": {
+   "20261213_062427.jpg": [
+    "framing"
+   ],
+   "20261213_062428.jpg": [
+    "framing"
+   ]
+  },
+  "confidence": "low",
+  "why": "Runners smiling at camera in #0; all distant shots."
+ },
+ {
+  "id": "g096",
+  "set": "wedding",
+  "files": [
+   "DSC04791.jpg",
+   "DSC04792.jpg",
+   "DSC04796.jpg"
+  ],
+  "best": "DSC04792.jpg",
+  "acceptable": [
+   "DSC04791.jpg",
+   "DSC04792.jpg"
+  ],
+  "faults": {
+   "DSC04796.jpg": [
+    "expression"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Everyone looking at camera with good expressions in #1."
+ },
+ {
+  "id": "g097",
+  "set": "event",
+  "files": [
+   "SEE_1668.jpg",
+   "SEE_1676.jpg"
+  ],
+  "best": "SEE_1668.jpg",
+  "acceptable": [
+   "SEE_1668.jpg",
+   "SEE_1676.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "#0 captures more energetic cheering crowd moment."
+ },
+ {
+  "id": "g098",
+  "set": "wedding",
+  "files": [
+   "DSC03531.jpg",
+   "DSC03533.jpg",
+   "DSC03534.jpg",
+   "DSC03535.jpg",
+   "DSC03536.jpg",
+   "DSC03537.jpg"
+  ],
+  "best": "DSC03535.jpg",
+  "acceptable": [
+   "DSC03534.jpg",
+   "DSC03535.jpg",
+   "DSC03536.jpg"
+  ],
+  "faults": {
+   "DSC03537.jpg": [
+    "face_turned"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Both smiling at camera, eyes open in #3; groom looks aside in #5."
+ },
+ {
+  "id": "g099",
+  "set": "phone",
+  "files": [
+   "20261213_063322.jpg",
+   "20261213_063324.jpg"
+  ],
+  "best": "20261213_063324.jpg",
+  "acceptable": [
+   "20261213_063324.jpg"
+  ],
+  "faults": {
+   "20261213_063322.jpg": [
+    "blur"
+   ]
+  },
+  "confidence": "low",
+  "why": "Runners approaching camera more clearly in #1."
+ },
+ {
+  "id": "g100",
+  "set": "wedding",
+  "files": [
+   "DSC03823.jpg",
+   "DSC03825.jpg"
+  ],
+  "best": "DSC03823.jpg",
+  "acceptable": [
+   "DSC03823.jpg",
+   "DSC03825.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Near identical; bride smiling, eyes open in both."
+ },
+ {
+  "id": "g101",
+  "set": "event",
+  "files": [
+   "A-71.jpg",
+   "A-72.jpg"
+  ],
+  "best": "A-72.jpg",
+  "acceptable": [
+   "A-71.jpg",
+   "A-72.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Both good; woman's smile slightly more natural in #1."
+ },
+ {
+  "id": "g102",
+  "set": "wedding",
+  "files": [
+   "DSC03513.jpg",
+   "DSC03514.jpg",
+   "DSC03515.jpg"
+  ],
+  "best": "DSC03513.jpg",
+  "acceptable": [
+   "DSC03513.jpg",
+   "DSC03515.jpg"
+  ],
+  "faults": {
+   "DSC03514.jpg": [
+    "face_turned"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Man in red looks sideways in #1; #0 everyone faces camera."
+ },
+ {
+  "id": "g103",
+  "set": "event",
+  "files": [
+   "SEE_0493.jpg",
+   "SEE_0494.jpg",
+   "SEE_0495.jpg",
+   "SEE_0497.jpg",
+   "SEE_0499.jpg",
+   "SEE_0500.jpg"
+  ],
+  "best": "SEE_0499.jpg",
+  "acceptable": [
+   "SEE_0499.jpg"
+  ],
+  "faults": {
+   "SEE_0493.jpg": [
+    "face_turned"
+   ],
+   "SEE_0494.jpg": [
+    "face_turned"
+   ],
+   "SEE_0495.jpg": [
+    "eyes_closed",
+    "face_turned"
+   ],
+   "SEE_0497.jpg": [
+    "face_turned"
+   ],
+   "SEE_0500.jpg": [
+    "mouth_awkward"
+   ]
+  },
+  "confidence": "medium",
+  "why": "#4 both singers face camera with eyes open; #2 man eyes closed."
+ },
+ {
+  "id": "g104",
+  "set": "wedding",
+  "files": [
+   "DSC03815.jpg",
+   "DSC03816.jpg"
+  ],
+  "best": "DSC03816.jpg",
+  "acceptable": [
+   "DSC03815.jpg",
+   "DSC03816.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Nearly identical candid; bride smiling looking down in both."
+ },
+ {
+  "id": "g105",
+  "set": "phone",
+  "files": [
+   "20261213_053330.jpg",
+   "20261213_053334.jpg",
+   "20261213_053340.jpg"
+  ],
+  "best": "20261213_053340.jpg",
+  "acceptable": [
+   "20261213_053334.jpg",
+   "20261213_053340.jpg"
+  ],
+  "faults": {
+   "20261213_053330.jpg": [
+    "blocked"
+   ]
+  },
+  "confidence": "low",
+  "why": "#2 both faces visible, younger woman smiling; #0 arm blocks view."
+ },
+ {
+  "id": "g106",
+  "set": "event",
+  "files": [
+   "SEE_1620.jpg",
+   "SEE_1621.jpg"
+  ],
+  "best": "SEE_1620.jpg",
+  "acceptable": [
+   "SEE_1620.jpg"
+  ],
+  "faults": {
+   "SEE_1621.jpg": [
+    "face_turned"
+   ]
+  },
+  "confidence": "low",
+  "why": "Woman in pink waves and faces forward in #0; looks down in #1."
+ },
+ {
+  "id": "g107",
+  "set": "event",
+  "files": [
+   "A-657.jpg",
+   "A-660.jpg"
+  ],
+  "best": "A-660.jpg",
+  "acceptable": [
+   "A-660.jpg"
+  ],
+  "faults": {
+   "A-657.jpg": [
+    "face_turned"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Lead dancer faces camera clearly in #1; profile in #0."
+ },
+ {
+  "id": "g108",
+  "set": "event",
+  "files": [
+   "A-170.jpg",
+   "A-171.jpg"
+  ],
+  "best": "A-170.jpg",
+  "acceptable": [
+   "A-170.jpg",
+   "A-171.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Singer eyes open both; #0 face slightly sharper."
+ },
+ {
+  "id": "g109",
+  "set": "wedding",
+  "files": [
+   "DSC04326.jpg",
+   "DSC04327.jpg",
+   "DSC04328.jpg",
+   "DSC04329.jpg",
+   "DSC04330.jpg",
+   "DSC04331.jpg"
+  ],
+  "best": "DSC04326.jpg",
+  "acceptable": [
+   "DSC04326.jpg",
+   "DSC04329.jpg"
+  ],
+  "faults": {
+   "DSC04327.jpg": [
+    "eyes_half_closed"
+   ],
+   "DSC04328.jpg": [
+    "eyes_half_closed"
+   ],
+   "DSC04330.jpg": [
+    "eyes_half_closed"
+   ],
+   "DSC04331.jpg": [
+    "eyes_half_closed"
+   ]
+  },
+  "confidence": "medium",
+  "why": "#0 bride's eyes clearly open with big smile; others look downcast."
+ },
+ {
+  "id": "g110",
+  "set": "event",
+  "files": [
+   "OMD_8532.jpg",
+   "OMD_8633.jpg"
+  ],
+  "best": "OMD_8633.jpg",
+  "acceptable": [
+   "OMD_8532.jpg",
+   "OMD_8633.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "#1 shows singer performing with dramatic lighting."
+ },
+ {
+  "id": "g111",
+  "set": "wedding",
+  "files": [
+   "DSC03996.jpg",
+   "DSC03998.jpg"
+  ],
+  "best": "DSC03996.jpg",
+  "acceptable": [
+   "DSC03996.jpg",
+   "DSC03998.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Nearly identical posed shot; both men eyes open."
+ },
+ {
+  "id": "g112",
+  "set": "event",
+  "files": [
+   "A-4.jpg",
+   "A-5.jpg",
+   "A-6.jpg",
+   "A-7.jpg"
+  ],
+  "best": "A-6.jpg",
+  "acceptable": [
+   "A-4.jpg",
+   "A-5.jpg",
+   "A-6.jpg",
+   "A-7.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "All good; #2 natural smiles from all three."
+ },
+ {
+  "id": "g113",
+  "set": "wedding",
+  "files": [
+   "DSC04631.jpg",
+   "DSC04632.jpg"
+  ],
+  "best": "DSC04631.jpg",
+  "acceptable": [
+   "DSC04631.jpg",
+   "DSC04632.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Nearly identical; all eyes open and smiling."
+ },
+ {
+  "id": "g114",
+  "set": "event",
+  "files": [
+   "A-1065.jpg",
+   "A-1066.jpg",
+   "A-1068.jpg"
+  ],
+  "best": "A-1068.jpg",
+  "acceptable": [
+   "A-1065.jpg",
+   "A-1066.jpg",
+   "A-1068.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "All fine; #2 widest smiles from the men."
+ },
+ {
+  "id": "g115",
+  "set": "phone",
+  "files": [
+   "20261213_061049.jpg",
+   "20261213_061054.jpg"
+  ],
+  "best": "20261213_061049.jpg",
+  "acceptable": [
+   "20261213_061049.jpg"
+  ],
+  "faults": {
+   "20261213_061054.jpg": [
+    "eyes_half_closed",
+    "blocked"
+   ]
+  },
+  "confidence": "low",
+  "why": "Woman's face more open in #0; #1 eyes downcast, balloons block man."
+ },
+ {
+  "id": "g116",
+  "set": "wedding",
+  "files": [
+   "DSC04828.jpg",
+   "DSC04829.jpg",
+   "DSC04830.jpg"
+  ],
+  "best": "DSC04828.jpg",
+  "acceptable": [
+   "DSC04828.jpg",
+   "DSC04830.jpg"
+  ],
+  "faults": {
+   "DSC04829.jpg": [
+    "face_turned"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Bride turns head sideways in #1; #0 everyone faces camera smiling."
+ },
+ {
+  "id": "g117",
+  "set": "phone",
+  "files": [
+   "20261213_062542.jpg",
+   "20261213_062544.jpg",
+   "20261213_062545(0).jpg",
+   "20261213_062545.jpg"
+  ],
+  "best": "20261213_062542.jpg",
+  "acceptable": [
+   "20261213_062542.jpg",
+   "20261213_062544.jpg",
+   "20261213_062545.jpg"
+  ],
+  "faults": {
+   "20261213_062545(0).jpg": [
+    "face_turned"
+   ]
+  },
+  "confidence": "low",
+  "why": "Group shots similar; #0 consistent smiles, eyes open."
+ },
+ {
+  "id": "g118",
+  "set": "event",
+  "files": [
+   "SEE_0996.jpg",
+   "SEE_0997.jpg"
+  ],
+  "best": "SEE_0996.jpg",
+  "acceptable": [
+   "SEE_0996.jpg"
+  ],
+  "faults": {
+   "SEE_0997.jpg": [
+    "eyes_half_closed"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Singer's eyes open in #0; narrowed in #1."
+ },
+ {
+  "id": "g119",
+  "set": "phone",
+  "files": [
+   "20261213_064019.jpg",
+   "20261213_064021.jpg",
+   "20261213_064022.jpg"
+  ],
+  "best": "20261213_064022.jpg",
+  "acceptable": [
+   "20261213_064022.jpg"
+  ],
+  "faults": {
+   "20261213_064019.jpg": [
+    "framing"
+   ],
+   "20261213_064021.jpg": [
+    "framing"
+   ]
+  },
+  "confidence": "low",
+  "why": "Runner closest and most prominent in #2."
+ },
+ {
+  "id": "g120",
+  "set": "event",
+  "files": [
+   "A-889.jpg",
+   "A-890.jpg"
+  ],
+  "best": "A-890.jpg",
+  "acceptable": [
+   "A-889.jpg",
+   "A-890.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Near-identical; singer eyes closed while singing in both, natural performance moment."
+ },
+ {
+  "id": "g121",
+  "set": "wedding",
+  "files": [
+   "DSC04237.jpg",
+   "DSC04238.jpg",
+   "DSC04239.jpg"
+  ],
+  "best": "DSC04238.jpg",
+  "acceptable": [
+   "DSC04237.jpg",
+   "DSC04238.jpg",
+   "DSC04239.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Praying pose, eyes down intentionally; #1 hands clasped nicely near face."
+ },
+ {
+  "id": "g122",
+  "set": "wedding",
+  "files": [
+   "DSC04771.jpg",
+   "DSC04772.jpg",
+   "DSC04773.jpg"
+  ],
+  "best": "DSC04772.jpg",
+  "acceptable": [
+   "DSC04771.jpg",
+   "DSC04772.jpg",
+   "DSC04773.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Phone-screen shot, background intentionally blurred; #1 clearest phone screen framing."
+ },
+ {
+  "id": "g123",
+  "set": "wedding",
+  "files": [
+   "DSC03399.jpg",
+   "DSC03400.jpg"
+  ],
+  "best": "DSC03400.jpg",
+  "acceptable": [
+   "DSC03400.jpg"
+  ],
+  "faults": {},
+  "confidence": "medium",
+  "why": "#1 two men laughing toward camera, livelier moment."
+ },
+ {
+  "id": "g124",
+  "set": "phone",
+  "files": [
+   "20261213_063512.jpg",
+   "20261213_063514.jpg"
+  ],
+  "best": "20261213_063514.jpg",
+  "acceptable": [
+   "20261213_063512.jpg",
+   "20261213_063514.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Runner closer and larger in #1."
+ },
+ {
+  "id": "g125",
+  "set": "wedding",
+  "files": [
+   "DSC03755.jpg",
+   "DSC03756.jpg",
+   "DSC03757.jpg",
+   "DSC03758.jpg"
+  ],
+  "best": "DSC03756.jpg",
+  "acceptable": [
+   "DSC03756.jpg",
+   "DSC03757.jpg"
+  ],
+  "faults": {
+   "DSC03758.jpg": [
+    "face_turned"
+   ]
+  },
+  "confidence": "medium",
+  "why": "#1 everyone facing camera, bride smiling; #3 lavender woman turned away."
+ },
+ {
+  "id": "g126",
+  "set": "wedding",
+  "files": [
+   "DSC03759.jpg",
+   "DSC03761.jpg",
+   "DSC03762.jpg"
+  ],
+  "best": "DSC03759.jpg",
+  "acceptable": [
+   "DSC03759.jpg",
+   "DSC03762.jpg"
+  ],
+  "faults": {
+   "DSC03761.jpg": [
+    "eyes_half_closed"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Man in glasses blinks/winks in #1; #0 all eyes open, playful poses."
+ },
+ {
+  "id": "g127",
+  "set": "phone",
+  "files": [
+   "20261213_065155.jpg",
+   "20261213_065156.jpg"
+  ],
+  "best": "20261213_065156.jpg",
+  "acceptable": [
+   "20261213_065156.jpg"
+  ],
+  "faults": {
+   "20261213_065156.jpg": [
+    "blur"
+   ]
+  },
+  "confidence": "low",
+  "why": "#1 runners closer, smiling woman; #0 subjects tiny."
+ },
+ {
+  "id": "g128",
+  "set": "event",
+  "files": [
+   "A-614.jpg",
+   "A-615.jpg"
+  ],
+  "best": "A-614.jpg",
+  "acceptable": [
+   "A-614.jpg"
+  ],
+  "faults": {
+   "A-615.jpg": [
+    "eyes_closed"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Right singer eyes closed in #1."
+ },
+ {
+  "id": "g129",
+  "set": "event",
+  "files": [
+   "A-1007.jpg",
+   "A-1008.jpg",
+   "A-1009.jpg"
+  ],
+  "best": "A-1009.jpg",
+  "acceptable": [
+   "A-1007.jpg",
+   "A-1008.jpg",
+   "A-1009.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Group stage photo, faces fine in all; #2 performers smiling well."
+ },
+ {
+  "id": "g130",
+  "set": "phone",
+  "files": [
+   "20261213_062901.jpg",
+   "20261213_062903.jpg"
+  ],
+  "best": "20261213_062903.jpg",
+  "acceptable": [
+   "20261213_062901.jpg",
+   "20261213_062903.jpg"
+  ],
+  "faults": {
+   "20261213_062901.jpg": [
+    "face_hidden"
+   ],
+   "20261213_062903.jpg": [
+    "face_hidden"
+   ]
+  },
+  "confidence": "low",
+  "why": "Nearly identical stretching shots; face partly hidden by phone in both."
+ },
+ {
+  "id": "g131",
+  "set": "event",
+  "files": [
+   "SEE_1318.jpg",
+   "SEE_1319.jpg",
+   "SEE_1320.jpg"
+  ],
+  "best": "SEE_1320.jpg",
+  "acceptable": [
+   "SEE_1319.jpg",
+   "SEE_1320.jpg"
+  ],
+  "faults": {
+   "SEE_1318.jpg": [
+    "eyes_half_closed"
+   ]
+  },
+  "confidence": "medium",
+  "why": "Singer eyes half closed in #0; #2 eyes open, clear face."
+ },
+ {
+  "id": "g132",
+  "set": "event",
+  "files": [
+   "SEE_1669.jpg",
+   "SEE_1670.jpg",
+   "SEE_1675.jpg"
+  ],
+  "best": "SEE_1670.jpg",
+  "acceptable": [
+   "SEE_1669.jpg",
+   "SEE_1670.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Audience cheering; #1 slightly better expressions."
+ },
+ {
+  "id": "g133",
+  "set": "event",
+  "files": [
+   "A-682.jpg",
+   "A-683.jpg",
+   "A-684.jpg"
+  ],
+  "best": "A-684.jpg",
+  "acceptable": [
+   "A-684.jpg"
+  ],
+  "faults": {
+   "A-682.jpg": [
+    "eyes_closed"
+   ],
+   "A-683.jpg": [
+    "eyes_closed"
+   ]
+  },
+  "confidence": "high",
+  "why": "Bride eyes closed/downcast in #0,#1; #2 eyes open smiling."
+ },
+ {
+  "id": "g134",
+  "set": "wedding",
+  "files": [
+   "DSC03373.jpg",
+   "DSC03374.jpg",
+   "DSC03375.jpg",
+   "DSC03376.jpg"
+  ],
+  "best": "DSC03374.jpg",
+  "acceptable": [
+   "DSC03374.jpg",
+   "DSC03375.jpg"
+  ],
+  "faults": {},
+  "confidence": "medium",
+  "why": "#1 groom natural smile, eyes open."
+ },
+ {
+  "id": "g135",
+  "set": "wedding",
+  "files": [
+   "DSC03752.jpg",
+   "DSC03753.jpg",
+   "DSC03754.jpg"
+  ],
+  "best": "DSC03753.jpg",
+  "acceptable": [
+   "DSC03752.jpg",
+   "DSC03753.jpg",
+   "DSC03754.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "All good; #1 everyone smiling, eyes open."
+ },
+ {
+  "id": "g136",
+  "set": "event",
+  "files": [
+   "A-585.jpg",
+   "A-586.jpg",
+   "A-587.jpg"
+  ],
+  "best": "A-586.jpg",
+  "acceptable": [
+   "A-586.jpg",
+   "A-587.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "#1 couple smiling at each other, best moment."
+ },
+ {
+  "id": "g137",
+  "set": "wedding",
+  "files": [
+   "DSC04469.jpg",
+   "DSC04474.jpg",
+   "DSC04475.jpg"
+  ],
+  "best": "DSC04475.jpg",
+  "acceptable": [
+   "DSC04475.jpg"
+  ],
+  "faults": {
+   "DSC04469.jpg": [
+    "face_turned"
+   ],
+   "DSC04474.jpg": [
+    "face_turned"
+   ]
+  },
+  "confidence": "medium",
+  "why": "#2 both men look at camera smiling."
+ },
+ {
+  "id": "g138",
+  "set": "event",
+  "files": [
+   "SEE_9679.jpg",
+   "SEE_9681.jpg"
+  ],
+  "best": "SEE_9679.jpg",
+  "acceptable": [
+   "SEE_9679.jpg",
+   "SEE_9681.jpg"
+  ],
+  "faults": {},
+  "confidence": "low",
+  "why": "Near-identical; all eyes open, smiling."
+ },
+ {
+  "id": "g139",
+  "set": "phone",
+  "files": [
+   "20261213_055524.jpg",
+   "20261213_055525.jpg"
+  ],
+  "best": "20261213_055525.jpg",
+  "acceptable": [
+   "20261213_055525.jpg"
+  ],
+  "faults": {},
+  "confidence": "medium",
+  "why": "#1 main woman smiling at camera."
+ }
+]
