@@ -316,11 +316,11 @@ def same_subjects(a: dict, b: dict) -> bool:
 
 NEIGHBORS = 40
 # Ghép 2 nhóm: cặp nối phải "cùng cảnh"; xác suất TRUNG BÌNH mọi cặp chéo >= AVG_PROB và không cặp
-# nào < VETO_PROB (chắc chắn khác: người khác, đổi cử chỉ). Chọn trên 374 cặp duyệt bằng mắt:
-# khớp 89.6% ở phần giữ riêng (complete linkage: 84-88%, chuỗi dài như khay lễ bị chặt vụn).
+# nào < VETO_PROB (chắc chắn khác: người khác, đổi cử chỉ). Chọn trên 806 cặp duyệt bằng mắt
+# (3 album: cưới, điện thoại, sự kiện sân khấu), 5 cách chia: khớp 90.0% +- 0.8 ở phần giữ riêng.
 LINKAGE = "average"
 AVG_PROB = 0.5
-VETO_PROB = 0.3
+VETO_PROB = 0.2
 
 
 from . import pairmodel  # noqa: E402  (pairmodel dùng các hàm ở trên)
