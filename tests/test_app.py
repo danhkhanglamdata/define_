@@ -68,7 +68,8 @@ def test_export(folder, tmp_path):
     assert "a_1.jpg" in names and "a_2.jpg" not in names and "sub/person_1.jpg" in names
     assert "blur_1.png" not in names           # UC5 keep=None -> bỏ
     rows = list(csv.reader(open(r["report"], encoding="utf-8-sig")))
-    assert rows[0][0] == "group" and len(rows) == 1 + 6
+    assert rows[0][0] == "group" and len(rows) == 1 + 7   # + ảnh không đọc được: vẫn giữ, ghi rõ
+    assert "broken_1.jpg" in names
     r2 = export.export(folder)                  # chạy lại: không nhân đôi
     assert r2["copied"] == 0 and not list(out.rglob("* (1)*"))
     # trùng tên khác nội dung -> hậu tố
@@ -77,6 +78,33 @@ def test_export(folder, tmp_path):
     assert (out / "ok_1 (1).jpg").exists() and (out / "ok_1.jpg").read_bytes() == b"other"
     with pytest.raises(ValueError):
         export.export(folder, folder)
+    with pytest.raises(ValueError):                # đầu ra nằm TRONG thư mục gốc
+        export.export(folder, folder / "ket_qua")
+
+
+def test_reexport_removes_unchosen_copies(folder):
+    """Đổi lựa chọn rồi xuất lại: bản chép cũ không còn được chọn bị xoá -> vẫn 1 ảnh / cảnh.
+    Ảnh gốc không bị đụng tới."""
+    from culler.app import export, pipeline
+    run(folder)
+    before = {p: p.read_bytes() for p in folder.rglob("*") if p.is_file() and ".culler" not in p.parts}
+    out = Path(export.export(folder)["out"])
+    s = pipeline.load_session(folder)
+    g = next(g for g in s["groups"] if len(g["members"]) > 1)
+    other = next(i for i in range(len(g["members"])) if i != g["keep"])
+
+    def pick(sess):
+        sess["groups"][g["id"]]["chosen"] = [other]
+        sess["groups"][g["id"]]["status"] = "reviewed"
+    pipeline.update_session(folder, pick)
+    r = export.export(folder)
+    assert r["removed"] == 1
+    kept = Path(g["members"][other]).name
+    dropped = Path(g["members"][g["keep"]]).name
+    names = {p.name for p in out.rglob("*") if p.is_file()}
+    assert kept in names and dropped not in names
+    after = {p: p.read_bytes() for p in folder.rglob("*") if p.is_file() and ".culler" not in p.parts}
+    assert before == after
 
 
 def test_server_flow(folder):
@@ -110,7 +138,7 @@ def test_server_flow(folder):
     assert r["ok"] and r["agreed"] is True
     assert c.get("/api/status").get_json()["summary"]["pending"] == 0
     x = c.post("/api/export", json={}).get_json()
-    assert x["copied"] == 3, x     # a_1, person_1 or 2 (chosen), ok_1
+    assert x["copied"] == 4, x     # a_1, person_1 or 2 (chosen), ok_1, broken_1 (không đọc được)
     for _ in range(10):
         c.post("/api/choose", json={"group": g3["id"], "chosen": [0]})
     assert fake_engine.CALLS["train"] >= 1

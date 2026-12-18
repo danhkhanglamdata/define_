@@ -41,6 +41,10 @@ def _tiny(f):
     return f["_t"]
 
 
+def _tiny_diff(a, b) -> float:
+    return float(np.abs(_tiny(a) - _tiny(b)).mean())
+
+
 def _people_count(f) -> int:
     return max(len(f["faces"]), len(f["poses"]))
 
@@ -75,18 +79,20 @@ def pose_change(a: dict, b: dict) -> float:
         return P, sh, size
 
     worst = 0.0
-    for pa in a["poses"]:
+    a_poses = [p for p in a["poses"] if len(p.get("points", [])) >= 13]
+    b_poses = [p for p in b["poses"] if len(p.get("points", [])) >= 13]
+    for pa in a_poses:
         A, ca, sa = body(pa)
         if sa < 0.08 or min(A[1, 2], A[2, 2]) < 0.7:
             continue
-        cand = [(np.linalg.norm(body(pb)[1] - ca), pb) for pb in b["poses"]]
+        cand = [(np.linalg.norm(body(pb)[1] - ca), pb) for pb in b_poses]
         if not cand:
             continue
         d, pb = min(cand, key=lambda t: t[0])
         B, cb, sb = body(pb)
         # người có thể bước đi giữa 2 tấm (chú rể bước tới quỳ) -> cho lệch tới ~1 thân,
         # nhưng phải là cặp gần nhau nhất từ cả 2 phía để không ghép nhầm người bên cạnh
-        back = min(np.linalg.norm(body(q)[1] - body(pb)[1]) for q in a["poses"])
+        back = min(np.linalg.norm(body(q)[1] - body(pb)[1]) for q in a_poses)
         if d > POSE_MATCH * max(sa, sb) or d > back + 1e-6 or sb < 0.08:
             continue
         size = max(sa, sb)
@@ -98,7 +104,7 @@ def pose_change(a: dict, b: dict) -> float:
     return worst
 
 
-ID_SAME = 0.30        # SFace cosine: dưới mức này = người khác (khuyến nghị của OpenCV: 0.363)
+ID_SAME = 0.50        # SFace cosine: dưới mức này = người khác (đo trên ảnh cưới: cùng người 0.79-0.93, khác người <= 0.34)
 ID_MAX_YAW = 20
 
 
@@ -156,45 +162,65 @@ def region_change(a: dict, b: dict) -> tuple[float, float]:
     return float(blocks.max()), float(np.median(blocks) + 1e-3)
 
 
-def compare(a: dict, b: dict) -> dict:
-    """Trả về {"sim": 0..1, "same": bool, "duplicate": bool, "why": str}."""
+def is_duplicate(a: dict, b: dict) -> bool:
+    """Cùng 1 ảnh lưu lại / resize / nén lại (đối xứng, không dùng giờ chụp)."""
     d = min(_ham(a["phash"], b["phash"]), _ham(a["dhash"], b["dhash"]))
-    cos = float(np.dot(_emb(a), _emb(b)))
-    # "trùng" = cùng ảnh lưu lại / resize / nén lại: phải giống cả độ nét lẫn độ sáng,
-    # nếu không thì là ảnh chụp liên tiếp (1 tấm mờ, 1 tấm nét) -> để UC2/UC3 chấm chất lượng
-    dup = (d <= 4 and cos >= 0.97 and abs(a["aspect"] - b["aspect"]) < 0.02
-           and abs(a["subject_sharpness"] - b["subject_sharpness"]) < 0.35
-           and abs(a["brightness"] - b["brightness"]) < 0.03
-           # ảnh chụp liên tiếp (burst) cách nhau >= 0.05s: KHÔNG phải trùng, phải chấm biểu cảm
-           and abs(a["timestamp"] - b["timestamp"]) < 0.05)
-    if dup:
-        return {"sim": max(0.97, cos), "same": True, "duplicate": True, "why": "trùng"}
-    sim = cos
+    if d > 4 or abs(a["aspect"] - b["aspect"]) >= 0.02 or float(np.dot(_emb(a), _emb(b))) < 0.97:
+        return False
+    if (a["width"], a["height"]) != (b["width"], b["height"]):
+        return _tiny_diff(a, b) < 0.03          # bản resize: độ nét đo ở cỡ khác nên không so
+    return (abs(a["subject_sharpness"] - b["subject_sharpness"]) < 0.35
+            and abs(a["brightness"] - b["brightness"]) < 0.03 and _tiny_diff(a, b) < 0.02)
+
+
+def _hard_diff(a: dict, b: dict) -> str:
+    """Khác cảnh chắc chắn, không gì được bỏ qua: đổi khung, người khác, đổi tư thế.
+    Xét CẢ HAI chiều (kết quả không phụ thuộc ảnh nào đứng trước / tên file)."""
     if (a["aspect"] > 1.05) != (b["aspect"] > 1.05):
-        return {"sim": sim, "same": False, "duplicate": False, "why": "đổi khung ngang/dọc"}
-    if people_changed(a, b):
-        return {"sim": sim, "same": False, "duplicate": False, "why": "số người khác nhau"}
-    idc = identity_changed(a, b)
-    if idc is not None and idc < ID_SAME:
-        return {"sim": sim, "same": False, "duplicate": False, "why": f"người khác ({idc:.2f})"}
-    pc = pose_change(a, b)
+        return "đổi khung ngang/dọc"
+    for x, y in ((a, b), (b, a)):
+        idc = identity_changed(x, y)
+        if idc is not None and idc < ID_SAME:
+            return f"người khác ({idc:.2f})"
+    pc = max(pose_change(a, b), pose_change(b, a))
     if pc > POSE_LIMB_DIFF:
-        return {"sim": sim, "same": False, "duplicate": False, "why": f"tư thế khác ({pc:.2f})"}
-    rmax, rmed = region_change(a, b)
-    thr = REGION_DIFF_PEOPLE if (a["faces"] or b["faces"]) else REGION_DIFF
-    if rmax > thr and rmax / rmed > REGION_RATIO:
-        return {"sim": sim, "same": False, "duplicate": False, "why": f"nội dung vùng khác ({rmax:.2f})"}
-    return {"sim": sim, "same": True, "duplicate": False, "why": ""}
+        return f"tư thế khác ({pc:.2f})"
+    return ""
 
 
-LONG_GAP_SECONDS = 60.0   # cách xa hơn max_gap_seconds vẫn có thể cùng cảnh nếu gần như y hệt
-LONG_GAP_SIM = 0.95
+def _soft_diff(a: dict, b: dict) -> str:
+    """Khác biệt có thể chỉ là người phía sau / vật cầm trên tay / máy xê dịch."""
+    if people_changed(a, b):
+        return "số người khác nhau"
+    for x, y in ((a, b), (b, a)):
+        rmax, rmed = region_change(x, y)
+        thr = REGION_DIFF_PEOPLE if (a["faces"] or b["faces"]) else REGION_DIFF
+        if rmax > thr and rmax / rmed > REGION_RATIO:
+            return f"nội dung vùng khác ({rmax:.2f})"
+    return ""
+
+
+def compare(a: dict, b: dict) -> dict:
+    """Trả về {"sim": 0..1, "same": bool, "duplicate": bool, "why": str}. Đối xứng."""
+    cos = float(np.dot(_emb(a), _emb(b)))
+    if is_duplicate(a, b):
+        return {"sim": max(0.97, cos), "same": True, "duplicate": True, "why": "trùng"}
+    why = _hard_diff(a, b) or _soft_diff(a, b)
+    return {"sim": cos, "same": not why, "duplicate": False, "why": why}
+
+
+# Gom nhóm CHỈ theo nội dung ảnh, trên toàn bộ thư mục. KHÔNG dùng thời gian chụp
+# (user: tên file / giờ chụp / thứ tự không được quyết định 2 ảnh có cùng cảnh hay không).
+# ngưỡng giống tổng thể: Settings.similar_threshold (0.85)
 # Cùng nhân vật chính, cùng chỗ đứng, chỉ đổi đồ trên tay / người phía sau (vd. bố mẹ đỡ lần lượt
 # từng khay lễ): user coi là CÙNG cảnh, giữ 1 ảnh. Nhận theo mặt người chính thay vì cả khung hình.
-SUBJECT_SIM = 0.55        # embedding vẫn phải cùng bối cảnh
+SUBJECT_SIM = 0.70        # cặp nối 2 nhóm (đường 'cùng nhân vật') phải cùng bối cảnh rõ
+SUBJECT_FLOOR = 0.55      # mọi cặp chéo trong nhóm gộp cũng không được khác bối cảnh hẳn
 SUBJECT_PX = 0.75         # nhân vật chính = mặt >= 75% mặt lớn nhất
-SUBJECT_ID = 0.35         # SFace: cùng một người
-SUBJECT_MOVE = (0.08, 0.10)
+SUBJECT_ID = ID_SAME      # SFace: cùng một người
+SUBJECT_LIMBS = [3, 4, 9, 10, 11, 12]   # khuỷu, gối, cổ chân (đơn vị: bề rộng vai)
+SUBJECT_WRISTS = [5, 6]   # cổ tay: cho lệch nhiều hơn (đỡ khay to/nhỏ) nhưng giơ ngón cái / tạo dáng tay = khác
+WRIST_DIFF = 1.2
 SUBJECT_SCALE = 1.3       # cỡ mặt (khoảng cách máy) gần như không đổi
 
 
@@ -206,10 +232,56 @@ def _subjects(f: dict) -> list[dict]:
     return [x for x in fs if x["px"] >= max(80, SUBJECT_PX * big)]
 
 
-def same_subjects(a: dict, b: dict) -> bool:
-    """Mọi nhân vật chính của 2 ảnh là cùng người, cùng chỗ, cùng cỡ (bỏ qua người phía sau)."""
-    if (a.get("aspect", 1.0) > 1.05) != (b.get("aspect", 1.0) > 1.05):
-        return False
+def _pose_at(f: dict, face: dict):
+    """Khung xương của đúng người có khuôn mặt này (mũi gần tâm mặt nhất)."""
+    best, bd = None, 0.06
+    for p in f.get("poses", []):
+        P = np.asarray(p["points"], dtype=float)
+        if P[0, 2] < 0.5:
+            continue
+        d = float(np.hypot(P[0, 0] - face["center"][0], P[0, 1] - face["center"][1]))
+        if d < bd:
+            best, bd = P, d
+    return best
+
+
+def _limb_move(A: np.ndarray, B: np.ndarray) -> float | None:
+    """Đổi tư thế của 1 người (đã khử dịch chuyển), đơn vị = chiều dài thân."""
+    if min(A[1, 2], A[2, 2], B[1, 2], B[2, 2]) < 0.7:
+        return None
+    ca, cb = A[[1, 2], :2].mean(0), B[[1, 2], :2].mean(0)
+    size = max(np.linalg.norm(A[1, :2] - A[2, :2]), np.linalg.norm(B[1, :2] - B[2, :2]))
+    if size < 0.04:
+        return None
+    def mv(ks):
+        return [float(np.linalg.norm((A[k, :2] - ca) - (B[k, :2] - cb)) / size)
+                for k in ks if A[k, 2] > 0.8 and B[k, 2] > 0.8]
+    moves = mv(SUBJECT_LIMBS) + [m * POSE_LIMB_DIFF / WRIST_DIFF for m in mv(SUBJECT_WRISTS)]
+    return max(moves) if moves else None
+
+
+def person_pose_change(a: dict, b: dict) -> float:
+    """Đổi tư thế lớn nhất của từng người, ghép người theo KHUÔN MẶT (không theo vị trí),
+    nên bắt được cả khi người bước sang chỗ khác. Đơn vị đã quy về POSE_LIMB_DIFF."""
+    worst = 0.0
+    fb_all = [x for x in b.get("faces", []) if x.get("id") and x["px"] >= 80]
+    for fa in a.get("faces", []):
+        if not fa.get("id") or fa["px"] < 80 or not fb_all:
+            continue
+        va = _idv(fa["id"])
+        c, fb = max(((float(va @ _idv(x["id"])), x) for x in fb_all), key=lambda t: t[0])
+        if c < ID_SAME:
+            continue
+        A, B = _pose_at(a, fa), _pose_at(b, fb)
+        if A is None or B is None:
+            continue
+        m = _limb_move(A, B)
+        if m is not None:
+            worst = max(worst, m)
+    return worst
+
+
+def _same_subjects_dir(a: dict, b: dict) -> bool:
     sa, sb = _subjects(a), _subjects(b)
     if not sa or len(sa) != len(sb) or len(sa) > 4:
         return False
@@ -218,13 +290,7 @@ def same_subjects(a: dict, b: dict) -> bool:
         va = _idv(fa["id"])
         best, k = -1.0, None
         for j, fb in enumerate(sb):
-            if j in used:
-                continue
-            if (abs(fb["center"][0] - fa["center"][0]) > SUBJECT_MOVE[0]
-                    or abs(fb["center"][1] - fa["center"][1]) > SUBJECT_MOVE[1]):
-                continue
-            r = fb["px"] / fa["px"]
-            if not 1 / SUBJECT_SCALE <= r <= SUBJECT_SCALE:
+            if j in used or not 1 / SUBJECT_SCALE <= fb["px"] / fa["px"] <= SUBJECT_SCALE:
                 continue
             c = float(va @ _idv(fb["id"]))
             if c > best:
@@ -232,91 +298,127 @@ def same_subjects(a: dict, b: dict) -> bool:
         if k is None or best < SUBJECT_ID:
             return False
         used.add(k)
-    return pose_change(a, b) <= POSE_LIMB_DIFF
+        A, B = _pose_at(a, fa), _pose_at(b, sb[k])
+        mv = _limb_move(A, B) if A is not None and B is not None else None
+        if mv is None or mv > POSE_LIMB_DIFF:   # không đo được tư thế = không chắc -> tách
+            return False
+    return True
 
 
-def sim_threshold(gap: float, s: Settings) -> float:
-    """Ngưỡng giống nhau theo khoảng cách thời gian: chụp càng sát nhau thì càng chấp nhận
-    đổi khung/góc máy (user: cùng người, cùng hành động, vài giây sau = cùng cảnh)."""
-    if gap <= 2:
-        return s.similar_threshold - 0.10
-    if gap <= 6:
-        return s.similar_threshold - 0.07
-    if gap <= s.max_gap_seconds:
-        return s.similar_threshold
-    # chụp lại cùng bố cục sau một lúc (chờ khách chỉnh trang phục...): chỉ ghép khi gần như y hệt
-    return LONG_GAP_SIM if gap <= LONG_GAP_SECONDS else 2.0
+def same_subjects(a: dict, b: dict) -> bool:
+    """Cùng (các) nhân vật chính — nhận theo khuôn mặt — cùng tư thế, cỡ gần như nhau.
+    Vị trí trong khung được phép đổi (máy xê dịch / người bước sang), vật cầm trên tay và
+    người nhỏ phía sau được bỏ qua. Xét cả 2 chiều; không chắc thì False (tách)."""
+    if (a.get("aspect", 1.0) > 1.05) != (b.get("aspect", 1.0) > 1.05):
+        return False
+    return _same_subjects_dir(a, b) and _same_subjects_dir(b, a)
 
 
-def build_groups(feats: list[dict], s: Settings, lookback: int = 4) -> list[dict]:
-    """Xét ảnh theo thời gian chụp, 2 lượt:
-    1) nhóm lõi với ngưỡng chuẩn: ảnh vào nhóm nếu giống ảnh gần nhất (>= ngưỡng) VÀ cùng nội dung
-       với mọi ảnh trong nhóm (tránh chuỗi giơ tay -> lưng chừng -> hạ tay);
-    2) ghép nhóm lân cận với ngưỡng nới theo thời gian (chụp sát nhau, máy xê dịch/đổi góc nhẹ).
-    Làm 2 lượt để ảnh "lưng chừng" không chiếm chỗ trước rồi chặn các tấm thật sự giống nhau."""
-    order = sorted(range(len(feats)), key=lambda i: (feats[i]["timestamp"], feats[i]["path"]))
+NEIGHBORS = 40
+
+
+def _sim_matrix(feats: list[dict]) -> np.ndarray:
+    n = len(feats)
+    if all("emb" in f for f in feats):
+        E = np.stack([_emb(f) for f in feats]).astype(np.float32)
+        E = E / (np.linalg.norm(E, axis=1, keepdims=True) + 1e-9)
+        return E @ E.T
+    M = np.eye(n)
+    for i in range(n):
+        for j in range(i + 1, n):
+            M[i, j] = M[j, i] = compare(feats[i], feats[j])["sim"]
+    return M
+
+
+def build_groups(feats: list[dict], s: Settings) -> list[dict]:
+    """Gom ảnh cùng cảnh trên toàn thư mục, CHỈ theo nội dung (không giờ chụp, tên hay thứ tự file).
+
+    Hai ảnh "cùng cảnh" (pair_ok) khi không có khác biệt chắc chắn (đổi khung, người khác,
+    đổi tư thế) và:
+      - giống tổng thể >= similar_threshold và không khác nội dung chi tiết, hoặc
+      - cùng nhân vật chính, cùng tư thế (bỏ qua vật cầm tay / người phía sau / máy xê dịch).
+    Ghép nhóm theo cặp giống nhất trước; hai nhóm chỉ được ghép khi MỌI cặp chéo đều cùng cảnh
+    (complete linkage) -> không nối dây A~B~C khi A khác C. Phân vân thì tách."""
+    n = len(feats)
+    if n == 0:
+        return []
+    M = _sim_matrix(feats)
+    link = s.similar_threshold
     cache: dict = {}
 
-    def cmp(i, j):
-        if (i, j) not in cache:          # compare() không đối xứng (căn ảnh j theo ảnh i)
-            cache[(i, j)] = compare(feats[i], feats[j])
-        return cache[(i, j)]
+    def pair_ok(i: int, j: int) -> tuple[bool, bool]:
+        """(cùng cảnh, trùng y hệt) — đối xứng, có cache."""
+        k = (i, j) if i < j else (j, i)
+        if k in cache:
+            return cache[k]
+        a, b, sim = feats[i], feats[j], float(M[i, j])
+        res = (False, False)
+        if sim >= SUBJECT_FLOOR:
+            if "emb" in a and is_duplicate(a, b):
+                res = (True, True)
+            elif sim >= link:
+                c = compare(a, b)
+                res = (c["same"] or (c["why"] in _SOFT_WHY(c["why"]) and same_subjects(a, b)), c["duplicate"])
+            elif same_subjects(a, b) and not _hard_diff(a, b):
+                res = (True, False)
+        cache[k] = res
+        return res
 
-    def gap_of(g, members):
-        return min(abs(feats[i]["timestamp"] - feats[j]["timestamp"]) for i in members for j in g["members"])
-
-    groups: list[dict] = []
-    for i in order:
-        placed = False
-        for g in reversed(groups[-lookback:]):
-            gap = gap_of(g, [i])
-            if gap > LONG_GAP_SECONDS:
-                continue
-            cs = [cmp(i, j) for j in g["members"][-8:]]
-            best = max(c["sim"] for c in cs)
-            thr = s.similar_threshold if gap <= s.max_gap_seconds else LONG_GAP_SIM
-            if best >= thr and all(c["same"] for c in cs):
-                g["members"].append(i)
-                g["similarity"] = min(g["similarity"], best)
-                g["_dup"] = g["_dup"] and all(c["duplicate"] for c in cs)
-                placed = True
+    owner = list(range(n))
+    groups = {i: {"members": [i], "similarity": 1.0, "_dup": True} for i in range(n)}
+    failed: set = set()
+    low = min(link, SUBJECT_SIM)
+    # ứng viên: mỗi ảnh chỉ xét K ảnh giống nó nhất (thư mục vài nghìn ảnh vẫn nhanh)
+    K = min(n - 1, NEIGHBORS)
+    cand = set()
+    if K > 0:
+        nb = np.argpartition(-M, kth=K, axis=1)[:, :K + 1]
+        for i in range(n):
+            for j in nb[i]:
+                j = int(j)
+                if j != i and M[i, j] >= low:
+                    cand.add((i, j) if i < j else (j, i))
+    pairs = sorted(cand, key=lambda p: -M[p])
+    for i, j in pairs:
+        sim = float(M[i, j])
+        gi, gj = owner[i], owner[j]
+        if gi == gj:
+            continue
+        A, B = groups[gi]["members"], groups[gj]["members"]
+        sig = (min(gi, gj), max(gi, gj), len(A), len(B))
+        if sig in failed:
+            continue
+        cross = sorted(((a, b) for a in A for b in B), key=lambda p: M[p[0], p[1]])  # khác nhất trước
+        ok, dup = True, True
+        for a, b in cross:
+            same, d = pair_ok(a, b)
+            if not same:
+                ok = False
                 break
-        if not placed:
-            groups.append({"members": [i], "similarity": 1.0, "_dup": True})
-
-    # lượt 2: ghép nhóm k vào một nhóm đứng trước (trong lookback) nếu mọi cặp chéo cùng nội dung
-    merged: list[dict] = []
-    for g in groups:
-        target = None
-        for h in reversed(merged[-lookback:]):
-            gap = gap_of(h, g["members"])
-            if gap > LONG_GAP_SECONDS:
-                continue
-            cs = [cmp(i, j) for i in g["members"][:8] for j in h["members"][-8:]]
-            best = max(c["sim"] for c in cs)
-            if best >= sim_threshold(gap, s) and all(c["same"] for c in cs):
-                target = (h, cs, best)
-                break
-            # cùng nhân vật chính đứng yên một chỗ, chỉ đổi vật cầm / người nền
-            if (best >= SUBJECT_SIM
-                    and all(same_subjects(feats[j], feats[i]) for i in g["members"][:8]
-                            for j in h["members"][-8:])):
-                target = (h, cs, best)
-                break
-        if target:
-            h, cs, best = target
-            h["members"] = sorted(h["members"] + g["members"],
-                                  key=lambda i: (feats[i]["timestamp"], feats[i]["path"]))
-            h["similarity"] = min(h["similarity"], g["similarity"], best)
-            h["_dup"] = h["_dup"] and g["_dup"] and all(c["duplicate"] for c in cs)
-        else:
-            merged.append(g)
-    groups = merged
-    for g in groups:
-        g["kind"] = "single" if len(g["members"]) == 1 else ("duplicate" if g.pop("_dup") else "similar")
+            dup = dup and d
+        if not ok:
+            failed.add(sig)
+            continue
+        g, h = groups[gi], groups.pop(gj)
+        g["members"] = A + B
+        g["similarity"] = min(g["similarity"], h["similarity"], sim)
+        g["_dup"] = g["_dup"] and h["_dup"] and dup
+        for b in B:
+            owner[b] = gi
+    out = []
+    for g in groups.values():
+        g["members"] = sorted(g["members"], key=lambda i: feats[i].get("path", ""))   # chỉ để hiển thị
+        g["kind"] = "single" if len(g["members"]) == 1 else ("duplicate" if g["_dup"] else "similar")
         g.pop("_dup", None)
         g["similarity"] = round(float(g["similarity"]), 4)
+        out.append(g)
+    out.sort(key=lambda g: feats[g["members"][0]].get("path", ""))
     for f in feats:
         f.pop("_e", None)
         f.pop("_t", None)
-    return groups
+    return out
+
+
+def _SOFT_WHY(why: str) -> tuple:
+    """Lý do 'mềm' mà 'cùng nhân vật chính' được phép bỏ qua (KHÔNG gồm người khác / tư thế)."""
+    return (why,) if why.startswith(("số người khác nhau", "nội dung vùng khác")) else ()

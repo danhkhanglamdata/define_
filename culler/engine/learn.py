@@ -14,7 +14,7 @@ from contextlib import closing
 import numpy as np
 
 from ..config import HOME_DIR
-from .scoring import DEFAULT_WEIGHTS, FEATURES
+from .scoring import SIGNS, DEFAULT_WEIGHTS, FEATURES
 
 MIN_PAIRS = 6
 PRIOR_STRENGTH = 20.0     # độ "neo" về tiêu chuẩn chung (SPEC: không lệch quá xa)
@@ -74,8 +74,21 @@ def _fit(D: np.ndarray, prior: np.ndarray, epochs=800, lr=0.05) -> np.ndarray:
     for _ in range(epochs):
         p = 1 / (1 + np.exp(-np.clip(X @ w, -30, 30)))
         # tổng log-loss + PRIOR_STRENGTH * ||w - prior||^2 / 2, chia cho số mẫu
-        grad = (X.T @ (p - y) + PRIOR_STRENGTH * (w - prior)) / len(X)
+        # neo tăng theo số cặp: nhiều dữ liệu cũng không kéo xa tiêu chuẩn (kèm _bound)
+        grad = (X.T @ (p - y) + PRIOR_STRENGTH * max(1.0, len(D) / 100) * (w - prior)) / len(X)
         w -= lr * grad
+    return w
+
+
+def _bound(w: np.ndarray, prior: np.ndarray, cat: str) -> np.ndarray:
+    """SPEC 7: không lệch xa tiêu chuẩn và không lật dấu (vd. không bao giờ "thích" ảnh nhắm mắt)."""
+    lim = np.maximum(0.5, 0.6 * np.abs(prior))
+    w = np.clip(w, prior - lim, prior + lim)
+    for k, sg in enumerate(SIGNS[cat]):
+        if sg > 0:
+            w[k] = max(w[k], 0.0)
+        elif sg < 0:
+            w[k] = min(w[k], 0.0)
     return w
 
 
@@ -84,14 +97,18 @@ def train() -> dict:
         rows = c.execute("SELECT category, xw, xl FROM pairs").fetchall()
     result, saved = {}, {}
     for cat in FEATURES:
-        D = np.array([np.subtract(json.loads(a), json.loads(b)) for k, a, b in rows if k == cat])
         prior = np.asarray(DEFAULT_WEIGHTS[cat], dtype=float)
+        D = np.array([np.subtract(json.loads(a), json.loads(b)) for k, a, b in rows
+                      if k == cat and len(json.loads(a)) == len(prior) == len(json.loads(b))])
         if len(D) < MIN_PAIRS:
             result[cat] = {"pairs": int(len(D)), "status": f"chưa đủ dữ liệu (cần {MIN_PAIRS} cặp)"}
             continue
-        w = _fit(D, prior)
+        w = _bound(_fit(D, prior), prior, cat)
         acc_new = float((D @ w > 0).mean())
         acc_old = float((D @ prior > 0).mean())
+        if acc_new < acc_old:      # học ra kém hơn tiêu chuẩn chung -> giữ tiêu chuẩn
+            w = prior.copy()
+            acc_new = acc_old
         saved[cat] = {"features": FEATURES[cat], "weights": w.round(4).tolist(), "pairs": int(len(D)),
                       "acc_default": round(acc_old, 3), "acc_learned": round(acc_new, 3)}
         result[cat] = {**saved[cat], "status": "đã học",

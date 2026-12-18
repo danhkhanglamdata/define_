@@ -26,4 +26,3 @@ class Settings:
     # ngưỡng độ giống (0..1), xem SPEC mục 3
     dup_threshold: float = 0.97
     similar_threshold: float = 0.85
-    max_gap_seconds: float = 10.0  # cách nhau quá 10s = khoảnh khắc khác (đo trên ảnh cưới thật)

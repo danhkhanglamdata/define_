@@ -166,10 +166,10 @@ def test_scene_group_auto_never_asks():
 
 # ---------------------------------------------------------------- similarity
 def test_identical_features_are_duplicate():
+    """Bản lưu lại / resize: trùng. Không dùng giờ chụp; ảnh liên tiếp gần y hệt
+    nhưng CÙNG cỡ vẫn được chấm lỗi (scoring chỉ coi là UC1 khi các bản khác cỡ)."""
     a = photo("a.jpg", ts=0.0)
-    b = dict(a, path="/anh/b.jpg", timestamp=0.0)   # cùng thời điểm chụp = bản lưu lại
-    burst = dict(a, path="/anh/c.jpg", timestamp=0.5)
-    assert similarity.compare(a, burst)["duplicate"] is False  # chụp liên tiếp != trùng
+    b = dict(a, path="/anh/b.jpg", timestamp=999.0, width=2000, height=1500)
     cmp = similarity.compare(a, b)
     assert cmp["duplicate"] is True
     assert cmp["same"] is True
@@ -245,29 +245,36 @@ def test_training_raises_weight_of_preferred_feature(home):
     assert (home / "weights.json").exists()
 
 
-def test_build_groups_two_pass(monkeypatch):
-    """Tấm 'lưng chừng' không được chiếm nhóm trước rồi chặn các tấm giống nhau (lượt lõi + lượt ghép),
-    và tấm chụp sát giờ với độ giống thấp hơn ngưỡng chuẩn vẫn được ghép (ngưỡng nới theo thời gian)."""
+def test_build_groups_ignores_time_name_and_order(monkeypatch):
+    """Gom nhóm chỉ theo nội dung: đổi giờ chụp, đổi tên file, đảo thứ tự -> cùng kết quả.
+    Không nối dây: 0~1, 1~2 nhưng 0 khác nội dung 2 -> 0 không chung nhóm với 2."""
+    import random
     from culler.config import Settings
     from culler.engine import similarity as S
-    sims = {(1, 0): 0.80, (2, 0): 0.80, (2, 1): 0.92, (3, 0): 0.84, (3, 1): 0.87, (3, 2): 0.91}
-    not_same = {(3, 0), (0, 3)}
+    sims = {(0, 1): 0.90, (1, 2): 0.95, (0, 2): 0.88, (2, 3): 0.20, (0, 3): 0.10, (1, 3): 0.15}
+    not_same = {(0, 2)}
 
     def fake_compare(a, b):
-        i, j = a["id"], b["id"]
-        sim = sims.get((i, j), sims.get((j, i), 0.0))
-        return {"sim": sim, "same": (i, j) not in not_same, "duplicate": False, "why": ""}
+        i, j = sorted((a["id"], b["id"]))
+        return {"sim": sims.get((i, j), 0.0), "same": (i, j) not in not_same,
+                "duplicate": False, "why": ""}
 
     monkeypatch.setattr(S, "compare", fake_compare)
-    feats = [{"id": k, "timestamp": 100.0 + k, "path": f"p{k}.jpg"} for k in range(4)]
-    groups = S.build_groups(feats, Settings())
-    members = sorted(sorted(g["members"]) for g in groups)
-    assert members == [[0], [1, 2, 3]]
+    monkeypatch.setattr(S, "same_subjects", lambda a, b: False)
 
-    sims.clear(); sims.update({(1, 0): 0.80})       # 0.80 < 0.85 nhưng chỉ cách 1s -> cùng cảnh
-    not_same.clear()
-    groups = S.build_groups(feats[:2], Settings())
-    assert len(groups) == 1
+    def run(ts, names, order):
+        feats = [{"id": k, "timestamp": ts[k], "path": names[k]} for k in order]
+        gs = S.build_groups(feats, Settings())
+        return sorted(sorted(feats[i]["id"] for i in g["members"]) for g in gs)
+
+    base = run([0, 1, 2, 3], ["a", "b", "c", "d"], [0, 1, 2, 3])
+    assert base == [[0], [1, 2], [3]]
+    rnd = random.Random(1)
+    for _ in range(5):
+        ts = [rnd.uniform(0, 1e5) for _ in range(4)]
+        names = rnd.sample(["x", "y", "z", "w"], 4)
+        order = rnd.sample(range(4), 4)
+        assert run(ts, names, order) == base
 
 
 def test_identity_changed_detects_swapped_person():

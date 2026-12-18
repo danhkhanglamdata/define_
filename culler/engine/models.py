@@ -42,9 +42,18 @@ def init_worker(settings: Settings | None = None, threads: int = 1) -> None:
         output_facial_transformation_matrixes=True, num_faces=1,
         min_face_detection_confidence=0.3))   # chạy trên từng vùng mặt đã cắt
     import cv2
-    _yunet = cv2.FaceDetectorYN.create(str(MODEL_DIR / MODELS["yunet"][0]), "", (320, 320),
-                                       0.6, 0.3, 5000)
-    _sface = cv2.FaceRecognizerSF.create(str(MODEL_DIR / MODELS["sface"][0]), "")
+    import numpy as np
+    # nạp từ bộ nhớ: OpenCV trên Windows không mở được đường dẫn có dấu (C:\Users\Nguyễn\...)
+    yn = MODEL_DIR / MODELS["yunet"][0]
+    sf = MODEL_DIR / MODELS["sface"][0]
+    empty = np.array([], np.uint8)
+    try:
+        _yunet = cv2.FaceDetectorYN.create("onnx", np.frombuffer(yn.read_bytes(), np.uint8), empty,
+                                           (320, 320), 0.6, 0.3, 5000)
+        _sface = cv2.FaceRecognizerSF.create("onnx", np.frombuffer(sf.read_bytes(), np.uint8), empty)
+    except (cv2.error, TypeError):     # OpenCV cũ không có bản nạp từ bộ nhớ
+        _yunet = cv2.FaceDetectorYN.create(str(yn), "", (320, 320), 0.6, 0.3, 5000)
+        _sface = cv2.FaceRecognizerSF.create(str(sf), "")
     _pose = vision.PoseLandmarker.create_from_options(vision.PoseLandmarkerOptions(
         base_options=opts("pose"), num_poses=8, min_pose_detection_confidence=0.5))
     from transformers import AutoImageProcessor, AutoModel

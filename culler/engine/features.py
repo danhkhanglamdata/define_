@@ -11,6 +11,8 @@ from pathlib import Path
 import cv2
 import imagehash
 import numpy as np
+
+from ..imaging import to_8bit
 from PIL import Image, ImageOps
 
 from ..config import Settings
@@ -44,6 +46,7 @@ def load(path: str, max_side: int, shrink_to: int | None = None) -> tuple[Image.
         # giải nén JPEG ở 1/2, 1/4, 1/8 kích thước ngay từ đầu (nhanh gấp nhiều lần với ảnh 24MP+)
         im.draft("RGB", (max_side, max_side))
     im = ImageOps.exif_transpose(im)
+    im = to_8bit(im)
     if im.mode in ("RGBA", "LA", "P"):
         im = im.convert("RGBA")
         bg = Image.new("RGB", im.size, (255, 255, 255))

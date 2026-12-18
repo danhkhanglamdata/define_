@@ -217,6 +217,7 @@ def analyze(folder: Path, settings: Settings, out_dir: Optional[Path] = None,
     if not folder.is_dir():
         raise NotADirectoryError(f"Không tìm thấy thư mục: {folder}")
     out_dir = Path(out_dir).resolve() if out_dir else default_out_dir(folder)
+    check_out_dir(folder, out_dir)
     wd = work_dir(folder)
 
     if phase:
@@ -237,7 +238,7 @@ def analyze(folder: Path, settings: Settings, out_dir: Optional[Path] = None,
         idx = list(g["members"])
         members = [feats[i] for i in idx]
         paths_g = [m["path"] for m in members]
-        d = scoring.decide(members, settings, weights)
+        d = scoring.decide(members, settings, weights, kind=g.get("kind"))
         need = bool(d.get("need_review"))
         groups.append({
             "id": len(groups), "key": group_key(paths_g), "members": paths_g,
@@ -284,6 +285,13 @@ def _merge(old: Optional[dict], groups: list[dict]) -> int:
         g["status"] = "reviewed"
         n += 1
     return n
+
+
+def check_out_dir(folder: Path, out: Path) -> None:
+    """Đầu ra không được trùng, chứa, hay nằm TRONG thư mục ảnh gốc (ảnh gốc luôn tách biệt)."""
+    folder, out = Path(folder).resolve(), Path(out).resolve()
+    if out == folder or out in folder.parents or folder in out.parents:
+        raise ValueError("Thư mục đầu ra không được trùng, chứa, hoặc nằm bên trong thư mục ảnh gốc")
 
 
 def default_out_dir(folder: Path) -> Path:

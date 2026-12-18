@@ -115,7 +115,7 @@ async function confirmChoice() {
   if (cur.count > 1 && sel.length !== 1) { $("#msg").textContent = "Hãy chọn 1 ảnh trước."; return; }
   busy = true;
   try {
-    const r = await api("/api/choose", {group: cur.id, chosen: sel});
+    const r = await api("/api/choose", {group: cur.id, key: cur.key, chosen: sel});
     $("#msg").textContent = (r.agreed ? "✓ Giống đề xuất của máy" : "✎ Khác đề xuất, đã ghi nhớ") + (r.trained ? " · đã học lại từ lựa chọn của bạn" : "");
     stats(r.stats);
     if (only !== null) { location.href = "/groups"; return; }

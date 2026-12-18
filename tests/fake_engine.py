@@ -37,7 +37,7 @@ def install():
                 for m in by.values()]
     similarity.build_groups = build_groups
 
-    def decide(mf, settings, weights):
+    def decide(mf, settings, weights, kind=None):
         n = len(mf)
         order = sorted(range(n), key=lambda i: -mf[i]["w"] * mf[i]["h"])
         if n == 1:

@@ -57,7 +57,14 @@ FEATURES = {
 DEFAULT_WEIGHTS = {
     "scene": [1.5, 0.5, 2.0, -0.5, -0.3, 0.3, -3.0, AESTHETIC_W],
     # Hiệu chỉnh 2026-12-16 trên bộ ảnh cưới thật (142 cặp lựa chọn, kiểm tra chéo 74.6% -> ~82.6%)
+    # subject_sharp_z âm là CỐ Ý: ảnh có người mà vùng nét nhất lại là phông nền = lấy nét trượt
+    # khỏi mặt. Đã thử khoá về 0: chọn đúng giảm 77.5% -> 65% trên tập kiểm tra.
     "people": [-1.47, 0.19, -0.39, 1.5, 2.92, 1.86, 0.08, 0.1, AESTHETIC_W],
+}
+# Dấu bắt buộc của trọng số (khi học theo user cũng không được lật): +1 >= 0, -1 <= 0, 0 tự do
+SIGNS = {
+    "scene": [1, 1, 1, -1, -1, 1, -1, 0],
+    "people": [-1, 1, 0, 1, 1, 0, -1, 1, 0],
 }
 
 # ngưỡng tuyệt đối cho ảnh đơn (UC5) — sẽ tinh chỉnh với dữ liệu thật
@@ -151,7 +158,8 @@ def decide(members: list[dict], settings: Settings, weights: dict, kind: str | N
                 "reasons": (["Ảnh đơn có lỗi: " + ", ".join(f) + " — giữ hay bỏ?"] if f else [])}
 
     # ---------------- UC1: trùng y hệt -> giữ bản độ phân giải / dung lượng lớn nhất
-    if kind == "duplicate":
+    # chỉ khi các bản khác cỡ (bản resize / nén lại); cùng cỡ thì vẫn chấm lỗi như ảnh liên tiếp
+    if kind == "duplicate" and len({(m["width"], m["height"]) for m in members}) > 1:
         rank = sorted(range(n), key=lambda i: (-members[i]["width"] * members[i]["height"],
                                                -members[i]["file_size"]))
         return {"use_case": "UC1", "category": category, "rank": rank, "keep": rank[0],
@@ -171,7 +179,8 @@ def decide(members: list[dict], settings: Settings, weights: dict, kind: str | N
     X = vectors(members, category, fscore, pstats)
     w = np.asarray(weights.get(category, DEFAULT_WEIGHTS[category]), dtype=float)
     scores = X @ w
-    rank = [int(i) for i in np.argsort(-scores, kind="stable")]
+    # SPEC 4.2: ÍT LỖI NHẤT trước, điểm tổng chỉ phân định giữa các ảnh cùng mức lỗi
+    rank = sorted(range(n), key=lambda i: (round(float(fscore[i]), 3), -float(scores[i])))
     # An toàn (người dùng chọn "chấm lỗi là chính"): điểm "gu" chỉ được đổi ảnh giữ lại khi
     # ảnh mới KHÔNG nhiều lỗi hơn ảnh máy chọn nếu bỏ "gu" ra.
     k_aes = FEATURES[category].index("aesthetic")
@@ -195,6 +204,11 @@ def decide(members: list[dict], settings: Settings, weights: dict, kind: str | N
         if fscore[top] >= 1.0:  # còn lỗi chính (nhắm mắt, quay đi, mặt mờ)
             hard = True
             reasons.append("ảnh tốt nhất vẫn còn lỗi: " + ", ".join(labels[top]))
+        # lỗi có ở MỌI tấm (so tương đối không thấy): xét ảnh giữ lại như ảnh đơn
+        sf = _single_faults(members[top])
+        if sf:
+            hard = True
+            reasons.append("ảnh tốt nhất có lỗi (mọi tấm đều vậy): " + ", ".join(sf))
         # biểu cảm của CÙNG 1 người thay đổi rõ (cười tươi <-> nghiêm) giữa các tấm không lỗi chính
         # -> chọn theo gu, nhờ user. (Mắt nhắm / quay đi đã được tính ở phần lỗi.)
         clean = [i for i in range(n) if fscore[i] < 1.0]

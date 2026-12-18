@@ -33,7 +33,7 @@ def _clamp_size(raw, default=640) -> int:
 
 def _public_group(g: dict, detail: bool = True) -> dict:
     out = {k: g[k] for k in ("id", "status", "use_case", "category", "need_review", "reasons",
-                             "keep", "chosen", "kind", "similarity") if k in g}
+                             "keep", "chosen", "kind", "similarity", "key") if k in g}
     out["count"] = len(g["members"])
     out["names"] = [os.path.basename(m) for m in g["members"]]
     if detail:
@@ -107,8 +107,10 @@ def create_app(folder: Optional[Path] = None, out_dir: Optional[Path] = None) ->
         folder = folder.resolve()
         out_raw = str(data.get("out", "")).strip().strip('"')
         out = Path(out_raw).expanduser().resolve() if out_raw else pipeline.default_out_dir(folder)
-        if out == folder or out in folder.parents:
-            return jsonify(error="Thư mục đầu ra không được trùng hoặc chứa thư mục ảnh gốc."), 400
+        try:
+            pipeline.check_out_dir(folder, out)
+        except ValueError as e:
+            return jsonify(error=str(e) + "."), 400
         with state["lock"]:
             if state["job"]["state"] == "running":
                 return jsonify(error="Đang có một lượt phân tích chạy."), 409
@@ -173,6 +175,9 @@ def create_app(folder: Optional[Path] = None, out_dir: Optional[Path] = None) ->
         data = request.get_json(silent=True) or {}
         sess0, g0 = get_group(data.get("group"))
         gid = g0["id"]
+        # nhóm được nhận theo khoá (tập ảnh), không chỉ theo số thứ tự: phân tích lại thì số đổi
+        if data.get("key") is not None and data.get("key") != g0.get("key"):
+            return jsonify(error="Nhóm này đã thay đổi (vừa phân tích lại). Hãy tải lại trang."), 409
         try:
             chosen = sorted({int(i) for i in data.get("chosen", [])})
         except (TypeError, ValueError):
@@ -185,9 +190,14 @@ def create_app(folder: Optional[Path] = None, out_dir: Optional[Path] = None) ->
 
         def apply(sess):
             g = sess["groups"][gid]
+            if g.get("key") != g0.get("key"):
+                raise ValueError("Nhóm đã thay đổi")
             g["chosen"], g["status"] = chosen, "reviewed"
             return g
-        g = update_session(cur_folder(), apply)
+        try:
+            g = update_session(cur_folder(), apply)
+        except ValueError:
+            return jsonify(error="Nhóm này đã thay đổi (vừa phân tích lại). Hãy tải lại trang."), 409
         keep = g.get("keep")
         agreed = set(chosen) == (set() if keep is None else {keep})   # so sánh bằng set
         if n > 1 and chosen:
@@ -240,7 +250,8 @@ def create_app(folder: Optional[Path] = None, out_dir: Optional[Path] = None) ->
                 with Image.open(src) as im:
                     im = ImageOps.exif_transpose(im)
                     im.thumbnail((size, size))
-                    im = im.convert("RGB")
+                    from ..imaging import to_8bit
+                    im = to_8bit(im).convert("RGB")
                     im.save(tmp, "JPEG", quality=85)
             except Exception:
                 abort(404)
