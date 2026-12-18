@@ -20,8 +20,10 @@ from . import models
 
 # Khung xương: mũi, vai, khuỷu, cổ tay, hông, gối, cổ chân (chỉ số MediaPipe Pose)
 POSE_POINTS = [0, 11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28]
+# điểm phụ (lưu riêng "more"): mắt L/R, tai L/R, khoé miệng L/R, đầu ngón út/trỏ/cái L/R
+POSE_MORE = [2, 5, 7, 8, 9, 10, 17, 18, 19, 20, 21, 22]
 TINY = 64
-FEATURE_VERSION = 9   # tăng khi đổi cách trích đặc trưng -> cache cũ tự bị bỏ
+FEATURE_VERSION = 10  # tăng khi đổi cách trích đặc trưng -> cache cũ tự bị bỏ
 
 
 # ---------------------------------------------------------------- tiện ích mã hoá
@@ -266,7 +268,9 @@ def _pose_list(res, ox=0.0, oy=0.0, sx=1.0, sy=1.0) -> list[dict]:
         if len(vis) < 4:
             continue
         xs, ys = [p[0] for p in vis], [p[1] for p in vis]
-        out.append({"points": pts, "box": [min(xs), min(ys), max(xs), max(ys)]})
+        more = [[round(ox + lms[i].x * sx, 4), round(oy + lms[i].y * sy, 4), round(lms[i].visibility or 0.0, 3)]
+                for i in POSE_MORE]
+        out.append({"points": pts, "more": more, "box": [min(xs), min(ys), max(xs), max(ys)]})
     return out
 
 
@@ -305,12 +309,44 @@ def poses(rgb: np.ndarray, face_list: list[dict] | None = None) -> list[dict]:
     return out
 
 
-def embed(im: Image.Image) -> np.ndarray:
+_PCA = None
+
+
+def _pca():
+    """Phép chiếu 384 -> 64 chiều cho patch token DINOv2 (học 1 lần trên ảnh công khai UKBench)."""
+    global _PCA
+    if _PCA is None:
+        d = np.load(Path(__file__).resolve().parents[1] / "data" / "dino_pca64.npz")
+        _PCA = (d["mean"].astype(np.float32), d["proj"].astype(np.float32))
+    return _PCA
+
+
+def embed(im: Image.Image, tokens: bool = False):
+    """Vector toàn ảnh (CLS) và, nếu cần, 256 patch token 16x16 rút còn 64 chiều (float16)."""
     import torch
     proc, model = models.dino()
     with torch.no_grad():
-        v = model(**proc(images=im, return_tensors="pt")).pooler_output[0].numpy()
-    return v / (np.linalg.norm(v) + 1e-9)
+        out = model(**proc(images=im, return_tensors="pt"))
+    v = out.pooler_output[0].numpy()
+    v = v / (np.linalg.norm(v) + 1e-9)
+    if not tokens:
+        return v
+    mu, P = _pca()
+    return v, ((out.last_hidden_state[0, 1:].numpy() - mu) @ P).astype(np.float16)
+
+
+ORB_KP = 1000
+
+
+def keypoints(gray: np.ndarray):
+    """Điểm đặc trưng ORB (vị trí chia cạnh dài, float16) + mô tả 32 byte — để so khớp hình học
+    2 ảnh (cùng phông/chỗ đứng? zoom bao nhiêu?) khi gom nhóm."""
+    orb = cv2.ORB_create(ORB_KP, fastThreshold=10)
+    k, d = orb.detectAndCompute(gray, None)
+    if not k or d is None:
+        return np.zeros((0, 2), np.float16), np.zeros((0, 32), np.uint8)
+    xy = (np.float32([x.pt for x in k]) / max(gray.shape)).astype(np.float16)
+    return xy, d
 
 
 def _hires(path: str, meta: dict, face_size: int):
@@ -328,6 +364,8 @@ def extract(path: str, settings: Settings) -> dict:
     tiny = cv2.resize(gray, (TINY, TINY), interpolation=cv2.INTER_AREA)
     face_list = faces(rgb, np.ascontiguousarray(np.asarray(full)),
                       hires=lambda: _hires(path, meta, settings.face_size))
+    emb, tok = embed(im, tokens=True)
+    kxy, kd = keypoints(gray)
     return {
         "faces": face_list,
         "poses": poses(rgb, face_list),
@@ -342,5 +380,7 @@ def extract(path: str, settings: Settings) -> dict:
         "phash": str(imagehash.phash(im)),
         "dhash": str(imagehash.dhash(im)),
         "tiny": pack(tiny, np.uint8),
-        "emb": pack(embed(im), np.float16),
+        "emb": pack(emb, np.float16),
+        # dữ liệu lớn (patch token + điểm ORB): pipeline cất ra file riêng, không vào features.json
+        "_geo": {"tok": tok, "kxy": kxy, "kd": kd},
     }

@@ -298,3 +298,32 @@ def test_aesthetic_is_neutral_without_embeddings():
     """Thiếu vector ảnh (vd. dữ liệu giả) -> điểm "gu" = 0, không làm lệch kết quả."""
     from culler.engine import scoring
     assert list(scoring.aesthetic([{"emb": None}, {"emb": None}])) == [0.0, 0.0]
+
+
+# ---------------------------------------------------------------- mô hình cặp + dữ liệu hình học
+def test_tree_model_runner_follows_splits():
+    from culler.engine import pairmodel
+    m = {"baseline": -1.0, "trees": [
+        {"feat": [0, 0, 0], "thr": [0.5, 0, 0], "left": [1, 0, 0], "right": [2, 0, 0],
+         "leaf": [0, 1, 1], "value": [0, -2.0, 3.0]}]}
+    assert pairmodel._tree_score(m, np.array([0.2])) == -3.0
+    assert pairmodel._tree_score(m, np.array([0.9])) == 2.0
+
+
+def test_geo_sidecar_roundtrip_and_features(tmp_path):
+    from culler.app import pipeline
+    from culler.engine import pairmodel
+    rng = np.random.default_rng(0)
+    tok = rng.normal(size=(256, 64)).astype(np.float16)
+    xy = rng.random((300, 2)).astype(np.float16)
+    kd = rng.integers(0, 256, (300, 32), dtype=np.uint8)
+    name = pipeline._save_geo(tmp_path, "k1", {"tok": tok, "kxy": xy, "kd": kd})
+    f = {"geo": name}
+    pipeline._attach_geo(f, tmp_path)
+    g = pairmodel.geo_features(f, dict(f))
+    assert g[-1] == 1.0                       # có dữ liệu
+    assert g[0] == pytest.approx(1.0)         # chính nó: mọi mảnh khớp 2 chiều
+    assert g[6] == pytest.approx(0.0, abs=1e-3)  # không zoom
+    pipeline._prune_geo(tmp_path, set())
+    assert not list(tmp_path.iterdir())
+    assert pairmodel.geo_features({}, {}) == pairmodel.GEO_NEUTRAL

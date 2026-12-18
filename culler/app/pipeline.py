@@ -196,6 +196,38 @@ def _run_pool(todo: list[str], settings: Settings, workers: int, record) -> None
             workers = max(1, workers - 1)
 
 
+# ---- dữ liệu hình học lớn (patch token DINOv2 + điểm ORB): mỗi ảnh 1 file .npz cạnh cache
+def _save_geo(geo_dir: Path, key: str, geo: dict) -> str:
+    import numpy as np
+    geo_dir.mkdir(parents=True, exist_ok=True)
+    name = hashlib.sha1(key.encode("utf-8")).hexdigest()[:20] + ".npz"
+    tmp = geo_dir / (name + ".part")
+    with open(tmp, "wb") as fh:
+        np.savez(fh, **geo)
+    os.replace(tmp, geo_dir / name)
+    return name
+
+
+def _attach_geo(feat: dict, geo_dir: Path) -> None:
+    """Gắn đường dẫn tuyệt đối (không lưu vào cache, vì thư mục có thể bị chuyển chỗ)."""
+    name = feat.get("geo")
+    if name and (geo_dir / name).is_file():
+        feat["_geo_path"] = str(geo_dir / name)
+    else:
+        feat.pop("_geo_path", None)
+
+
+def _prune_geo(geo_dir: Path, live: set) -> None:
+    if not geo_dir.is_dir():
+        return
+    for f in geo_dir.iterdir():
+        if f.name not in live:
+            try:
+                f.unlink()
+            except OSError:
+                pass
+
+
 def extract_all(paths: list[Path], settings: Settings, cache_file: Path,
                 workers: Optional[int] = None,
                 progress: Optional[Callable[[int, int], None]] = None,
@@ -203,6 +235,7 @@ def extract_all(paths: list[Path], settings: Settings, cache_file: Path,
     """Trả (feats {path: dict}, errors {path: msg}). Lỗi không được cache."""
     from ..engine import models
     cache = _load_cache(cache_file)
+    geo_dir = cache_file.parent / "geo"
     total = len(paths)
     feats, errors, todo, keys = {}, {}, [], {}
     for p in paths:
@@ -215,6 +248,7 @@ def extract_all(paths: list[Path], settings: Settings, cache_file: Path,
         if k in cache:
             f = dict(cache[k])
             f["path"] = str(p)
+            _attach_geo(f, geo_dir)
             feats[str(p)] = f
         else:
             todo.append(str(p))
@@ -231,9 +265,13 @@ def extract_all(paths: list[Path], settings: Settings, cache_file: Path,
             errors[path] = err
         else:
             feat = dict(feat)
+            geo = feat.pop("_geo", None)
+            if geo is not None:
+                feat["geo"] = _save_geo(geo_dir, keys[path], geo)
             feat["path"] = path
+            _attach_geo(feat, geo_dir)
             feats[path] = feat
-            cache[keys[path]] = feat
+            cache[keys[path]] = {k: v for k, v in feat.items() if k != "_geo_path"}
             pending_flush += 1
             if pending_flush >= FLUSH_EVERY:
                 atomic_write_text(cache_file, json.dumps(cache))
@@ -259,6 +297,7 @@ def extract_all(paths: list[Path], settings: Settings, cache_file: Path,
     # lưu cache cuối, bỏ các mục không còn dùng
     live = set(keys.values())
     cache = {k: v for k, v in cache.items() if k in live}
+    _prune_geo(geo_dir, {v.get("geo") for v in cache.values()})
     if todo or len(cache) != len(live):
         atomic_write_text(cache_file, json.dumps(cache))
     return feats, errors

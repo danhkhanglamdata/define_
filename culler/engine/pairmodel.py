@@ -6,6 +6,11 @@ Khác: người chính khác / thêm bớt, đổi cử chỉ (thả tim, che mi
 đổi chỗ/phông, ngang <-> dọc, cảnh rộng <-> cận.
 
 Mọi số đo đều ĐỐI XỨNG (xét cả 2 chiều) và chỉ dựa vào nội dung ảnh.
+Thêm 2 nhóm số đo "hình học" (đợt 1 của lộ trình nghiên cứu):
+  - so khớp 256 mảnh ảnh (patch token DINOv2): tỉ lệ mảnh khớp 2 chiều, độ giống trung bình, độ
+    giống từng ô 4x4 tại CÙNG vị trí, độ dịch chỗ của mảnh khớp -> bắt cảnh rộng/cận, đổi phông;
+  - điểm ORB + RANSAC (dịch/xoay/co giãn): số điểm khớp, số điểm khớp hình học, mức zoom |log s|.
+Mô hình: cây tăng cường (gradient boosting) xuất ra JSON, chạy bằng numpy (không cần sklearn).
 Trọng số: culler/data/pair_model.json (huấn luyện bằng tools/train_pairs.py).
 """
 from __future__ import annotations
@@ -16,11 +21,81 @@ from pathlib import Path
 
 import numpy as np
 
+import cv2
+
 from . import similarity as S
 
 MODEL_FILE = Path(__file__).resolve().parents[1] / "data" / "pair_model.json"
 FEATURES = ["sim", "pose", "hdy", "hface", "helb", "idall", "idc", "people", "region", "logscale",
-            "aspect", "subj", "subj_id", "subj_wr", "nf"]
+            "aspect", "subj", "subj_id", "subj_wr", "nf",
+            "t_mnn", "t_best", "t_cell", "t_disp", "o_good", "o_inl", "o_scale", "o_ratio", "geo_ok",
+            "h_mouth", "h_hands", "h_bow"]
+GEO_NEUTRAL = [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0]   # không có dữ liệu hình học
+
+
+@lru_cache(maxsize=3000)
+def _geo(path: str):
+    d = np.load(path)
+    t = d["tok"].astype(np.float32)
+    t /= np.linalg.norm(t, axis=1, keepdims=True) + 1e-6
+    g = t.reshape(4, 4, 4, 4, -1).mean((1, 3))
+    g /= np.linalg.norm(g, axis=-1, keepdims=True) + 1e-6
+    return t, g, d["kxy"].astype(np.float32), d["kd"]
+
+
+_YX = np.divmod(np.arange(256), 16)
+
+
+def _tokens(ta, ga, tb, gb) -> list[float]:
+    """So 256 mảnh ảnh hai chiều (ma trận giống nhau tính 1 lần, đối xứng)."""
+    M = ta @ tb.T
+    ab, ba = M.argmax(1), M.argmax(0)
+    ya, xa = _YX
+    mnn, disp = [], []
+    for fwd, bwd in ((ab, ba), (ba, ab)):
+        keep = bwd[fwd] == np.arange(256)
+        yb, xb = np.divmod(fwd, 16)
+        mnn.append(float(keep.mean()))
+        disp.append(float(np.hypot(xa[keep] - xb[keep], ya[keep] - yb[keep]).mean() / 16) if keep.any() else 1.0)
+    best = float((M.max(1).mean() + M.max(0).mean()) / 2)
+    return [sum(mnn) / 2, best, float((ga * gb).sum(-1).mean()), sum(disp) / 2]
+
+
+_BF = cv2.BFMatcher(cv2.NORM_HAMMING)
+
+
+def _orb(xa, da, xb, db) -> list[float]:
+    if len(da) < 10 or len(db) < 10:
+        return [0.0, 0.0, 0.0, 0.0]
+    m = _BF.knnMatch(da, db, k=2)
+    good = [x[0] for x in m if len(x) == 2 and x[0].distance < 0.8 * x[1].distance]
+    if len(good) < 8:
+        return [len(good) / 1000, 0.0, 0.0, 0.0]
+    A = xa[[g.queryIdx for g in good]]
+    B = xb[[g.trainIdx for g in good]]
+    cv2.setRNGSeed(0)   # RANSAC lặp lại được: cùng ảnh -> cùng kết quả
+    T, inl = cv2.estimateAffinePartial2D(A, B, method=cv2.RANSAC, ransacReprojThreshold=0.01,
+                                         maxIters=3000)
+    if T is None:
+        return [len(good) / 1000, 0.0, 0.0, 0.0]
+    n = int(inl.sum())
+    sc = float(np.hypot(T[0, 0], T[1, 0]))
+    return [len(good) / 1000, n / 1000, float(abs(np.log(max(sc, 1e-3)))), n / max(1, len(good))]
+
+
+def geo_features(a: dict, b: dict) -> list[float]:
+    pa, pb = a.get("_geo_path"), b.get("_geo_path")
+    if not pa or not pb:
+        return list(GEO_NEUTRAL)
+    try:
+        (ta, ga, xa, da), (tb, gb, xb, db) = _geo(pa), _geo(pb)
+    except (OSError, ValueError, KeyError):
+        return list(GEO_NEUTRAL)
+    # ORB không đối xứng (A->B khác B->A): luôn so theo 1 chiều cố định (đường dẫn nhỏ trước)
+    # để kết quả không phụ thuộc thứ tự truyền vào; 1 chiều = nửa thời gian so với 2 chiều.
+    o = _orb(xa, da, xb, db) if pa <= pb else _orb(xb, db, xa, da)
+    t = _tokens(ta, ga, tb, gb)
+    return [*t, *o, 1.0]
 
 
 def _bodies(f: dict):
@@ -56,6 +131,48 @@ def _hands(a: dict, b: dict) -> tuple[float, float, float]:
             if P[e, 2] > 0.6 and Q[e, 2] > 0.6:
                 elb = max(elb, abs((P[e, 1] - sh[1]) - (Q[e, 1] - sh2[1])) / s)
     return float(dy), float(dface), float(elb)
+
+
+# chỉ số trong "more" (features.POSE_MORE): 2,3 tai; 4,5 khoé miệng; 6..11 đầu ngón tay
+def _fine(a: dict, b: dict) -> tuple[float, float, float]:
+    """Cử chỉ tinh từ điểm phụ của từng người (ghép theo vai), đơn vị = bề rộng vai:
+    đổi khoảng cách tay gần miệng nhất (che miệng/hôn tay), đổi khoảng cách 2 ngón trỏ (chắp tay,
+    thả tim), đổi độ cao tai so với vai (cúi chào/cúi lạy)."""
+    def bodies(f):
+        out = []
+        for p in f.get("poses", []):
+            P = np.asarray(p.get("points", []), float)
+            Q = np.asarray(p.get("more", []), float)
+            if len(P) < 13 or len(Q) < 12 or min(P[1, 2], P[2, 2]) < 0.7:
+                continue
+            sw = float(np.linalg.norm(P[1, :2] - P[2, :2]))
+            if sw >= 0.03:
+                out.append((P, Q, P[[1, 2], :2].mean(0), sw))
+        return out
+
+    def stats(P, Q, sh, sw):
+        hands = [x for x in (*Q[6:12], P[5], P[6]) if x[2] > 0.5]
+        mouth = Q[4:6] if min(Q[4, 2], Q[5, 2]) > 0.5 else None
+        hm = (min(float(np.linalg.norm(h[:2] - mouth[:, :2].mean(0))) for h in hands) / sw
+              if hands and mouth is not None else None)
+        hh = float(np.linalg.norm(Q[8, :2] - Q[9, :2])) / sw if min(Q[8, 2], Q[9, 2]) > 0.5 else None
+        ears = [e for e in Q[2:4] if e[2] > 0.5]
+        bow = (float(np.mean([e[1] for e in ears])) - sh[1]) / sw if ears else None
+        return hm, hh, bow
+
+    A, B = bodies(a), bodies(b)
+    out = [0.0, 0.0, 0.0]
+    for P, Q, sh, sw in A:
+        if not B:
+            break
+        P2, Q2, sh2, sw2 = min(B, key=lambda t: float(np.linalg.norm(t[2] - sh)))
+        if np.linalg.norm(sh2 - sh) > 1.5 * max(sw, sw2):
+            continue
+        s1, s2 = stats(P, Q, sh, sw), stats(P2, Q2, sh2, sw2)
+        for k in range(3):
+            if s1[k] is not None and s2[k] is not None:
+                out[k] = max(out[k], min(abs(s1[k] - s2[k]), 3.0))
+    return out[0], out[1], out[2]
 
 
 def _id_all(a: dict, b: dict):
@@ -123,6 +240,8 @@ def pair_features(a: dict, b: dict, sim: float | None = None) -> list[float]:
         min(s1[0], s2[0]) if s1 and s2 else 0.0,
         min(max(s1[1], s2[1]), 3) if s1 and s2 else 0.0,
         min(max(len(a["faces"]), len(b["faces"])), 10) / 10,
+        *geo_features(a, b),
+        *np.maximum(_fine(a, b), _fine(b, a)).tolist(),
     ]
 
 
@@ -137,10 +256,23 @@ def load() -> dict | None:
     return m
 
 
+def _tree_score(m: dict, x: np.ndarray) -> float:
+    z = m["baseline"]
+    for t in m["trees"]:
+        i = 0
+        while not t["leaf"][i]:
+            i = t["left"][i] if x[t["feat"][i]] <= t["thr"][i] else t["right"][i]
+        z += t["value"][i]
+    return z
+
+
 def prob_same(a: dict, b: dict, sim: float | None = None) -> float | None:
     m = load()
     if m is None:
         return None
     x = np.asarray(pair_features(a, b, sim))
-    z = float(x @ np.asarray(m["coef"]) + m["intercept"])
+    if m.get("kind") == "gbt":
+        z = _tree_score(m, x)
+    else:
+        z = float(x @ np.asarray(m["coef"]) + m["intercept"])
     return 1.0 / (1.0 + np.exp(-z))

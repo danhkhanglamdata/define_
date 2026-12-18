@@ -3364,5 +3364,4055 @@
   "same": "no",
   "keep": null,
   "why": "Couple holding gift vs gift display only"
+ },
+ {
+  "id": "nia_n000",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9885.jpg",
+  "b": "Thắng Bồ/SEE_9890.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Singer gesture differs: fist at chest vs open hand extended"
+ },
+ {
+  "id": "nia_n001",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1629.jpg",
+  "b": "Thắng Bồ/SEE_1658.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different audience framing and people"
+ },
+ {
+  "id": "nia_n002",
+  "set": "nia",
+  "a": "Chính/A-73.jpg",
+  "b": "Chính/A-8.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different couples posing"
+ },
+ {
+  "id": "nia_n003",
+  "set": "nia",
+  "a": "Chính/A-24.jpg",
+  "b": "Chính/A-79.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different women posing"
+ },
+ {
+  "id": "nia_n004",
+  "set": "nia",
+  "a": "Chính/A-749.jpg",
+  "b": "Chính/A-748.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Dance formation and poses changed"
+ },
+ {
+  "id": "nia_n005",
+  "set": "nia",
+  "a": "Chính/A-985.jpg",
+  "b": "Chính/A-987.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Close-up vs wide shot of same group"
+ },
+ {
+  "id": "nia_n006",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9471.jpg",
+  "b": "Thắng Bồ/SEE_9477.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Empty stage, slight zoom shift; A brighter"
+ },
+ {
+  "id": "nia_n007",
+  "set": "nia",
+  "a": "Chính/A-23.jpg",
+  "b": "Chính/A-35.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different women posing"
+ },
+ {
+  "id": "nia_n008",
+  "set": "nia",
+  "a": "Chính/A-75.jpg",
+  "b": "Chính/A-23.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different women posing"
+ },
+ {
+  "id": "nia_n009",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1704.jpg",
+  "b": "Thắng Bồ/SEE_1701.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different audience framing"
+ },
+ {
+  "id": "nia_n010",
+  "set": "nia",
+  "a": "Chính/A-52.jpg",
+  "b": "Chính/A-50.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Second person added in B"
+ },
+ {
+  "id": "nia_n011",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0595.jpg",
+  "b": "Thắng Bồ/SEE_0594.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same palanquin pose; sparkler blocks bearers in A"
+ },
+ {
+  "id": "nia_n012",
+  "set": "nia",
+  "a": "Chính/A-168.jpg",
+  "b": "Chính/A-165.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same singer and pose, slight framing shift"
+ },
+ {
+  "id": "nia_n013",
+  "set": "nia",
+  "a": "Chính/A-405.jpg",
+  "b": "Chính/A-404.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same duet holding hands, lighting differs only"
+ },
+ {
+  "id": "nia_n014",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9769.jpg",
+  "b": "Thắng Bồ/SEE_9767.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different audience people"
+ },
+ {
+  "id": "nia_n015",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0213.jpg",
+  "b": "Thắng Bồ/SEE_0228.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Full-body vs close-up shot"
+ },
+ {
+  "id": "nia_n016",
+  "set": "nia",
+  "a": "Ảnh Visual các đội thi/OMD_8699.jpg",
+  "b": "Chính/A-739.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Wide vs tighter shot, formation changed"
+ },
+ {
+  "id": "nia_n017",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9860.jpg",
+  "b": "Thắng Bồ/SEE_9885.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Gesture differs: open hand vs fist"
+ },
+ {
+  "id": "nia_n018",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9895.jpg",
+  "b": "Thắng Bồ/SEE_9931.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different shot size and hand gesture"
+ },
+ {
+  "id": "nia_n019",
+  "set": "nia",
+  "a": "Chính/A-209.jpg",
+  "b": "Chính/A-211.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same five hosts and pose; A tighter, faces larger"
+ },
+ {
+  "id": "nia_n020",
+  "set": "nia",
+  "a": "Chính/A-358.jpg",
+  "b": "Chính/A-357.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Tighter vs much wider shot, dancer poses differ"
+ },
+ {
+  "id": "nia_n021",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9636.jpg",
+  "b": "Thắng Bồ/SEE_9638.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Empty stage, nearly identical framing"
+ },
+ {
+  "id": "nia_n022",
+  "set": "nia",
+  "a": "Chính/A-35.jpg",
+  "b": "Chính/A-33.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Second person added in B"
+ },
+ {
+  "id": "nia_n023",
+  "set": "nia",
+  "a": "Chính/A-78.jpg",
+  "b": "Chính/A-45.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people posing"
+ },
+ {
+  "id": "nia_n024",
+  "set": "nia",
+  "a": "Chính/A-121.jpg",
+  "b": "Chính/A-197.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different audience people"
+ },
+ {
+  "id": "nia_n025",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1807.jpg",
+  "b": "Thắng Bồ/SEE_1692.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different audience sections"
+ },
+ {
+  "id": "nia_n026",
+  "set": "nia",
+  "a": "Chính/A-884.jpg",
+  "b": "Chính/A-882.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same singer and pose, lighting differs"
+ },
+ {
+  "id": "nia_n027",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1051.jpg",
+  "b": "Thắng Bồ/SEE_1050.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same pose; A eyes closed"
+ },
+ {
+  "id": "nia_n028",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1703.jpg",
+  "b": "Thắng Bồ/SEE_1701.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different audience framing"
+ },
+ {
+  "id": "nia_n029",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1204.jpg",
+  "b": "Thắng Bồ/SEE_1207.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Medium shot vs wide shot of guitarist"
+ },
+ {
+  "id": "nia_n030",
+  "set": "nia",
+  "a": "Chính/A-8.jpg",
+  "b": "Chính/A-71.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different couples posing"
+ },
+ {
+  "id": "nia_n031",
+  "set": "nia",
+  "a": "Chính/A-885.jpg",
+  "b": "Chính/A-884.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same singer and pose, lighting differs"
+ },
+ {
+  "id": "nia_n032",
+  "set": "nia",
+  "a": "Chính/A-202.jpg",
+  "b": "Chính/A-83.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different set of seated guests"
+ },
+ {
+  "id": "nia_n033",
+  "set": "nia",
+  "a": "Chính/A-952.jpg",
+  "b": "Chính/A-960.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same three hosts, minor mic adjustments"
+ },
+ {
+  "id": "nia_n034",
+  "set": "nia",
+  "a": "Chính/A-1049.jpg",
+  "b": "Chính/A-1054.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Group pose changes to waving, different angle"
+ },
+ {
+  "id": "nia_n035",
+  "set": "nia",
+  "a": "Chính/A-999.jpg",
+  "b": "Chính/A-1001.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same award trio and pose"
+ },
+ {
+  "id": "nia_n036",
+  "set": "nia",
+  "a": "Chính/A-823.jpg",
+  "b": "Chính/A-824.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same three judges seated, slight zoom"
+ },
+ {
+  "id": "nia_n037",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1623.jpg",
+  "b": "Thắng Bồ/SEE_1624.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same trio walking; B faces more forward"
+ },
+ {
+  "id": "nia_n038",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9512.jpg",
+  "b": "Thắng Bồ/SEE_9501.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Empty stage, clearly wider shot in B"
+ },
+ {
+  "id": "nia_n039",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9907.jpg",
+  "b": "Thắng Bồ/SEE_9891.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same pose; B eyes closed"
+ },
+ {
+  "id": "nia_n040",
+  "set": "nia",
+  "a": "Chính/A-645.jpg",
+  "b": "Chính/A-642.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same dancers and pose, lighting differs"
+ },
+ {
+  "id": "nia_n041",
+  "set": "nia",
+  "a": "Chính/A-883.jpg",
+  "b": "Chính/A-884.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same singer and pose; A has flare wash"
+ },
+ {
+  "id": "nia_n042",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1005.jpg",
+  "b": "Thắng Bồ/SEE_1003.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different angle and poses of duet"
+ },
+ {
+  "id": "nia_n043",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1620.jpg",
+  "b": "Thắng Bồ/SEE_1617.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Camera angle and backdrop clearly changed"
+ },
+ {
+  "id": "nia_n044",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1643.jpg",
+  "b": "Thắng Bồ/SEE_1632.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different speaker and poses"
+ },
+ {
+  "id": "nia_n045",
+  "set": "nia",
+  "a": "Chính/A-1060.jpg",
+  "b": "Chính/A-1057.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same group photo pose"
+ },
+ {
+  "id": "nia_n046",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1669.jpg",
+  "b": "Thắng Bồ/SEE_1670.jpg",
+  "same": "unsure",
+  "keep": null,
+  "why": "Same cheering audience, gestures vary"
+ },
+ {
+  "id": "nia_n047",
+  "set": "nia",
+  "a": "Chính/A-665.jpg",
+  "b": "Chính/A-666.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Dancers' arm poses differ"
+ },
+ {
+  "id": "nia_n048",
+  "set": "nia",
+  "a": "Chính/A-474.jpg",
+  "b": "Chính/A-473.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same seated performance; B darker"
+ },
+ {
+  "id": "nia_n049",
+  "set": "nia",
+  "a": "Chính/A-961.jpg",
+  "b": "Chính/A-952.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same three hosts, slight zoom and mic change"
+ },
+ {
+  "id": "nia_n050",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1629.jpg",
+  "b": "Thắng Bồ/SEE_1692.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different audience framing and people"
+ },
+ {
+  "id": "nia_n051",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1143.jpg",
+  "b": "Thắng Bồ/SEE_1142.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same dancer and pose; B face clearer"
+ },
+ {
+  "id": "nia_n052",
+  "set": "nia",
+  "a": "Chính/A-39.jpg",
+  "b": "Chính/A-37.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Hand gestures vs hands down"
+ },
+ {
+  "id": "nia_n053",
+  "set": "nia",
+  "a": "Chính/A-648.jpg",
+  "b": "Chính/A-644.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different zoom and dance poses"
+ },
+ {
+  "id": "nia_n054",
+  "set": "nia",
+  "a": "Chính/A-642.jpg",
+  "b": "Chính/A-641.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same wide stage shot, same dance pose"
+ },
+ {
+  "id": "nia_n055",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9520.jpg",
+  "b": "Thắng Bồ/SEE_9527.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same empty stage view"
+ },
+ {
+  "id": "nia_n056",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1012.jpg",
+  "b": "Thắng Bồ/SEE_1013.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same singer, same pose, slight reframe"
+ },
+ {
+  "id": "nia_n057",
+  "set": "nia",
+  "a": "Chính/A-36.jpg",
+  "b": "Chính/A-32.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Person added"
+ },
+ {
+  "id": "nia_n058",
+  "set": "nia",
+  "a": "Chính/A-72.jpg",
+  "b": "Chính/A-73.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different partner"
+ },
+ {
+  "id": "nia_n059",
+  "set": "nia",
+  "a": "Chính/A-1091.jpg",
+  "b": "Chính/A-1089.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Landscape vs portrait"
+ },
+ {
+  "id": "nia_n060",
+  "set": "nia",
+  "a": "Chính/A-78.jpg",
+  "b": "Chính/A-34.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different person"
+ },
+ {
+  "id": "nia_n061",
+  "set": "nia",
+  "a": "Chính/A-629.jpg",
+  "b": "Chính/A-630.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different dance pose"
+ },
+ {
+  "id": "nia_n062",
+  "set": "nia",
+  "a": "Chính/A-951.jpg",
+  "b": "Chính/A-961.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same three MCs standing, slight reframe"
+ },
+ {
+  "id": "nia_n063",
+  "set": "nia",
+  "a": "Chính/A-941.jpg",
+  "b": "Chính/A-946.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same MCs; A left man faces sideways"
+ },
+ {
+  "id": "nia_n064",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9931.jpg",
+  "b": "Thắng Bồ/SEE_9906.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Palm out vs hand on chest"
+ },
+ {
+  "id": "nia_n065",
+  "set": "nia",
+  "a": "Chính/A-129.jpg",
+  "b": "Chính/A-131.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different dance pose"
+ },
+ {
+  "id": "nia_n066",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1692.jpg",
+  "b": "Thắng Bồ/SEE_1628.jpg",
+  "same": "unsure",
+  "keep": null,
+  "why": "Mostly same audience, but framing and clapping differ"
+ },
+ {
+  "id": "nia_n067",
+  "set": "nia",
+  "a": "Chính/A-541.jpg",
+  "b": "Chính/A-545.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different shot and poses"
+ },
+ {
+  "id": "nia_n068",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1807.jpg",
+  "b": "Thắng Bồ/SEE_1601.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different shot and people"
+ },
+ {
+  "id": "nia_n069",
+  "set": "nia",
+  "a": "Chính/A-1006.jpg",
+  "b": "Chính/A-1009.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "People added at left"
+ },
+ {
+  "id": "nia_n070",
+  "set": "nia",
+  "a": "Chính/A-754.jpg",
+  "b": "Chính/A-759.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different formation and lighting"
+ },
+ {
+  "id": "nia_n071",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1552.jpg",
+  "b": "Thắng Bồ/SEE_1550.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same singer, same pose"
+ },
+ {
+  "id": "nia_n072",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1160.jpg",
+  "b": "Thắng Bồ/SEE_1161.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same dancer pose; A face more turned away"
+ },
+ {
+  "id": "nia_n073",
+  "set": "nia",
+  "a": "Chính/A-1025.jpg",
+  "b": "Chính/A-1019.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same award group, same pose"
+ },
+ {
+  "id": "nia_n074",
+  "set": "nia",
+  "a": "Chính/A-54.jpg",
+  "b": "Chính/A-52.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Waving vs not waving"
+ },
+ {
+  "id": "nia_n075",
+  "set": "nia",
+  "a": "Chính/A-755.jpg",
+  "b": "Chính/A-759.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different formation and lighting"
+ },
+ {
+  "id": "nia_n076",
+  "set": "nia",
+  "a": "Chính/A-154.jpg",
+  "b": "Chính/A-166.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Close vs wider, different gesture"
+ },
+ {
+  "id": "nia_n077",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1452.jpg",
+  "b": "Thắng Bồ/SEE_1430.jpg",
+  "same": "unsure",
+  "keep": null,
+  "why": "Same judges, framing and hand poses partly differ"
+ },
+ {
+  "id": "nia_n078",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1225.jpg",
+  "b": "Thắng Bồ/SEE_1217.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same singer at mic stand, slight zoom"
+ },
+ {
+  "id": "nia_n079",
+  "set": "nia",
+  "a": "Chính/A-877.jpg",
+  "b": "Chính/A-883.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same singer pose; B has blown light flare"
+ },
+ {
+  "id": "nia_n080",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1106.jpg",
+  "b": "Chính/A-629.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different pose and zoom"
+ },
+ {
+  "id": "nia_n081",
+  "set": "nia",
+  "a": "Chính/A-773.jpg",
+  "b": "Chính/A-774.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same duet wide shot"
+ },
+ {
+  "id": "nia_n082",
+  "set": "nia",
+  "a": "Chính/A-93.jpg",
+  "b": "Chính/A-119.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people in frame"
+ },
+ {
+  "id": "nia_n083",
+  "set": "nia",
+  "a": "Chính/A-988.jpg",
+  "b": "Chính/A-989.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same group interaction, slight changes"
+ },
+ {
+  "id": "nia_n084",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1703.jpg",
+  "b": "Thắng Bồ/SEE_1704.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same cheering audience, slight reframe"
+ },
+ {
+  "id": "nia_n085",
+  "set": "nia",
+  "a": "Chính/A-460.jpg",
+  "b": "Chính/A-459.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Backup dancers vs solo wide shot"
+ },
+ {
+  "id": "nia_n086",
+  "set": "nia",
+  "a": "Chính/A-96.jpg",
+  "b": "Chính/A-95.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Person added"
+ },
+ {
+  "id": "nia_n087",
+  "set": "nia",
+  "a": "Chính/A-162.jpg",
+  "b": "Chính/A-161.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same wide shot, same pose"
+ },
+ {
+  "id": "nia_n088",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9906.jpg",
+  "b": "Thắng Bồ/SEE_9907.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same singer, same hand-on-chest pose"
+ },
+ {
+  "id": "nia_n089",
+  "set": "nia",
+  "a": "Chính/A-24.jpg",
+  "b": "Chính/A-75.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different person"
+ },
+ {
+  "id": "nia_n090",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0004.jpg",
+  "b": "Thắng Bồ/SEE_9764.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different audience section"
+ },
+ {
+  "id": "nia_n091",
+  "set": "nia",
+  "a": "Chính/A-52.jpg",
+  "b": "Chính/A-78.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different person"
+ },
+ {
+  "id": "nia_n092",
+  "set": "nia",
+  "a": "Chính/A-94.jpg",
+  "b": "Chính/A-96.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Three people vs two"
+ },
+ {
+  "id": "nia_n093",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0067.jpg",
+  "b": "Thắng Bồ/SEE_9763.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different audience section"
+ },
+ {
+  "id": "nia_n094",
+  "set": "nia",
+  "a": "Chính/A-687.jpg",
+  "b": "Chính/A-678.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different formation and zoom"
+ },
+ {
+  "id": "nia_n095",
+  "set": "nia",
+  "a": "Chính/A-66.jpg",
+  "b": "Chính/A-63.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Hand on head vs hands down"
+ },
+ {
+  "id": "nia_n096",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9828.jpg",
+  "b": "Thắng Bồ/SEE_9825.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Thumbs-up vs no gesture"
+ },
+ {
+  "id": "nia_n097",
+  "set": "nia",
+  "a": "Chính/A-946.jpg",
+  "b": "Chính/A-953.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same three MCs standing, slight changes"
+ },
+ {
+  "id": "nia_n098",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9876.jpg",
+  "b": "Thắng Bồ/SEE_9860.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different gesture and framing"
+ },
+ {
+  "id": "nia_n099",
+  "set": "nia",
+  "a": "Chính/A-1038.jpg",
+  "b": "Chính/A-1040.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same award group with trophies"
+ },
+ {
+  "id": "nia_n100",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1090.jpg",
+  "b": "Thắng Bồ/SEE_1096.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different gesture: arm outstretched with fan vs hands together"
+ },
+ {
+  "id": "nia_n101",
+  "set": "nia",
+  "a": "Chính/A-96.jpg",
+  "b": "Chính/A-93.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Extra main person (woman in black) added in B"
+ },
+ {
+  "id": "nia_n102",
+  "set": "nia",
+  "a": "Chính/A-1038.jpg",
+  "b": "Chính/A-1037.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same award lineup, same pose, slight framing shift"
+ },
+ {
+  "id": "nia_n103",
+  "set": "nia",
+  "a": "Chính/A-245.jpg",
+  "b": "Chính/A-246.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same two performers, same poses, small head changes"
+ },
+ {
+  "id": "nia_n104",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1367.jpg",
+  "b": "Thắng Bồ/SEE_1351.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different backdrop angle and framing of the duet"
+ },
+ {
+  "id": "nia_n105",
+  "set": "nia",
+  "a": "Chính/A-632.jpg",
+  "b": "Chính/A-633.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different pose: embrace/lean vs hand raised to forehead"
+ },
+ {
+  "id": "nia_n106",
+  "set": "nia",
+  "a": "Chính/A-625.jpg",
+  "b": "Chính/A-626.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same dancer, arms-out pose, slight framing shift"
+ },
+ {
+  "id": "nia_n107",
+  "set": "nia",
+  "a": "Chính/A-1052.jpg",
+  "b": "Chính/A-1048.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same group photo, same pose"
+ },
+ {
+  "id": "nia_n108",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9994.jpg",
+  "b": "Thắng Bồ/SEE_9993.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same audience section cheering, slight framing shift"
+ },
+ {
+  "id": "nia_n109",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0228.jpg",
+  "b": "Thắng Bồ/SEE_0211.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same MC, same pose, slight zoom difference"
+ },
+ {
+  "id": "nia_n110",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0502.jpg",
+  "b": "Thắng Bồ/SEE_0503.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same MC duo, same pose"
+ },
+ {
+  "id": "nia_n111",
+  "set": "nia",
+  "a": "Chính/A-708.jpg",
+  "b": "Chính/A-703.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Landscape vs portrait orientation"
+ },
+ {
+  "id": "nia_n112",
+  "set": "nia",
+  "a": "Chính/A-153.jpg",
+  "b": "Chính/A-150.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same singer, same pose, slight zoom"
+ },
+ {
+  "id": "nia_n113",
+  "set": "nia",
+  "a": "Chính/A-643.jpg",
+  "b": "Chính/A-642.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same dance formation and poses, lighting differs"
+ },
+ {
+  "id": "nia_n114",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0057.jpg",
+  "b": "Thắng Bồ/SEE_0062.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same MC pose; A face more toward camera"
+ },
+ {
+  "id": "nia_n115",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1700.jpg",
+  "b": "Thắng Bồ/SEE_1701.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same audience group cheering, framing shift"
+ },
+ {
+  "id": "nia_n116",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0288.jpg",
+  "b": "Thắng Bồ/SEE_0948.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same MC duo pose; A faces clearer, slight zoom"
+ },
+ {
+  "id": "nia_n117",
+  "set": "nia",
+  "a": "Chính/A-295.jpg",
+  "b": "Chính/A-949.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different main people on stage"
+ },
+ {
+  "id": "nia_n118",
+  "set": "nia",
+  "a": "Chính/A-228.jpg",
+  "b": "Chính/A-232.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same MC, same pose, slight zoom"
+ },
+ {
+  "id": "nia_n119",
+  "set": "nia",
+  "a": "Chính/A-182.jpg",
+  "b": "Chính/A-181.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different gesture: profile singing vs arm outstretched"
+ },
+ {
+  "id": "nia_n120",
+  "set": "nia",
+  "a": "Chính/A-939.jpg",
+  "b": "Chính/A-962.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different person singing, different gestures"
+ },
+ {
+  "id": "nia_n121",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0241.jpg",
+  "b": "Thắng Bồ/SEE_0242.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same MC, same pose, booklet slightly moved"
+ },
+ {
+  "id": "nia_n122",
+  "set": "nia",
+  "a": "Chính/A-12.jpg",
+  "b": "Chính/A-11.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Third person added in B"
+ },
+ {
+  "id": "nia_n123",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0067.jpg",
+  "b": "Thắng Bồ/SEE_9764.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different audience members in frame"
+ },
+ {
+  "id": "nia_n124",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9764.jpg",
+  "b": "Thắng Bồ/SEE_9772.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different audience section framed"
+ },
+ {
+  "id": "nia_n125",
+  "set": "nia",
+  "a": "Ảnh Visual các đội thi/OMD_7518.jpg",
+  "b": "Chính/A-414.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same duo same pose; A better exposure"
+ },
+ {
+  "id": "nia_n126",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1613.jpg",
+  "b": "Thắng Bồ/SEE_1610.jpg",
+  "same": "unsure",
+  "keep": null,
+  "why": "Same trio but gestures shift between walking and clapping"
+ },
+ {
+  "id": "nia_n127",
+  "set": "nia",
+  "a": "Chính/A-146.jpg",
+  "b": "Chính/A-152.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same singer, same pose, slight zoom"
+ },
+ {
+  "id": "nia_n128",
+  "set": "nia",
+  "a": "Chính/A-54.jpg",
+  "b": "Chính/A-75.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different person posing"
+ },
+ {
+  "id": "nia_n129",
+  "set": "nia",
+  "a": "Chính/A-485.jpg",
+  "b": "Chính/A-487.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same dance formation, similar poses"
+ },
+ {
+  "id": "nia_n130",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1881.jpg",
+  "b": "Thắng Bồ/SEE_1880.jpg",
+  "same": "unsure",
+  "keep": null,
+  "why": "Same handshake but very different angle, presenter turned away"
+ },
+ {
+  "id": "nia_n131",
+  "set": "nia",
+  "a": "Chính/A-903.jpg",
+  "b": "Chính/A-897.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different gesture: hand on hip vs arm outstretched"
+ },
+ {
+  "id": "nia_n132",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9830.jpg",
+  "b": "Thắng Bồ/SEE_9828.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different backdrop, closer shot, thumbs-up gesture"
+ },
+ {
+  "id": "nia_n133",
+  "set": "nia",
+  "a": "Chính/A-649.jpg",
+  "b": "Chính/A-650.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different dance pose: arms up vs arms out"
+ },
+ {
+  "id": "nia_n134",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1874.jpg",
+  "b": "Thắng Bồ/SEE_1873.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same cheering group; B bouquet blocks a face"
+ },
+ {
+  "id": "nia_n135",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1217.jpg",
+  "b": "Thắng Bồ/SEE_1236.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Wide vs close-up, different backdrop and pose"
+ },
+ {
+  "id": "nia_n136",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1704.jpg",
+  "b": "Thắng Bồ/SEE_1808.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different audience sections"
+ },
+ {
+  "id": "nia_n137",
+  "set": "nia",
+  "a": "Chính/A-152.jpg",
+  "b": "Chính/A-153.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same singer, same stance, slight hand change"
+ },
+ {
+  "id": "nia_n138",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9770.jpg",
+  "b": "Thắng Bồ/SEE_9994.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Close-up vs wide audience shot"
+ },
+ {
+  "id": "nia_n139",
+  "set": "nia",
+  "a": "Chính/A-36.jpg",
+  "b": "Chính/A-75.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different person posing"
+ },
+ {
+  "id": "nia_n140",
+  "set": "nia",
+  "a": "Chính/A-146.jpg",
+  "b": "Chính/A-150.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same singer, same pose, slight zoom"
+ },
+ {
+  "id": "nia_n141",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1505.jpg",
+  "b": "Thắng Bồ/SEE_1506.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same trio pose; left man in B turned away"
+ },
+ {
+  "id": "nia_n142",
+  "set": "nia",
+  "a": "Chính/A-23.jpg",
+  "b": "Chính/A-79.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different person posing"
+ },
+ {
+  "id": "nia_n143",
+  "set": "nia",
+  "a": "Chính/A-948.jpg",
+  "b": "Chính/A-955.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different speaker and gesture"
+ },
+ {
+  "id": "nia_n144",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0653.jpg",
+  "b": "Thắng Bồ/SEE_0640.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different zoom and arm gesture"
+ },
+ {
+  "id": "nia_n145",
+  "set": "nia",
+  "a": "Chính/A-132.jpg",
+  "b": "Chính/A-131.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different pose: arms out vs arms raised overhead"
+ },
+ {
+  "id": "nia_n146",
+  "set": "nia",
+  "a": "Chính/A-703.jpg",
+  "b": "Chính/A-705.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different backdrop and shot type"
+ },
+ {
+  "id": "nia_n147",
+  "set": "nia",
+  "a": "Chính/A-8.jpg",
+  "b": "Chính/A-72.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different couple posing"
+ },
+ {
+  "id": "nia_n148",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9772.jpg",
+  "b": "Thắng Bồ/SEE_9763.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different audience sections"
+ },
+ {
+  "id": "nia_n149",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9959.jpg",
+  "b": "Thắng Bồ/SEE_9958.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same bouquet handover; A woman's face hidden"
+ },
+ {
+  "id": "nia_m000",
+  "set": "nia",
+  "a": "Chính/A-793.jpg",
+  "b": "Chính/A-787.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different formation and shot"
+ },
+ {
+  "id": "nia_m001",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1132.jpg",
+  "b": "Thắng Bồ/SEE_1154.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different main people and pose"
+ },
+ {
+  "id": "nia_m002",
+  "set": "nia",
+  "a": "Chính/A-522.jpg",
+  "b": "Chính/A-521.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same singer, same pose, slight zoom"
+ },
+ {
+  "id": "nia_m003",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0185.jpg",
+  "b": "Thắng Bồ/SEE_0184.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "close-up vs full-length shot"
+ },
+ {
+  "id": "nia_m004",
+  "set": "nia",
+  "a": "Chính/A-35.jpg",
+  "b": "Chính/A-64.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different person"
+ },
+ {
+  "id": "nia_m005",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1198.jpg",
+  "b": "Thắng Bồ/SEE_1207.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "landscape vs portrait"
+ },
+ {
+  "id": "nia_m006",
+  "set": "nia",
+  "a": "Chính/A-651.jpg",
+  "b": "Chính/A-652.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "dancers arms down vs arms raised"
+ },
+ {
+  "id": "nia_m007",
+  "set": "nia",
+  "a": "Chính/A-592.jpg",
+  "b": "Chính/A-596.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "solo vs duet"
+ },
+ {
+  "id": "nia_m008",
+  "set": "nia",
+  "a": "Chính/A-200.jpg",
+  "b": "Chính/A-201.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same audience row clapping, slight reframe"
+ },
+ {
+  "id": "nia_m009",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1559.jpg",
+  "b": "Chính/A-234.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different person"
+ },
+ {
+  "id": "nia_m010",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0096.jpg",
+  "b": "Thắng Bồ/SEE_0093.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "landscape vs portrait, different action"
+ },
+ {
+  "id": "nia_m011",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1554.jpg",
+  "b": "Chính/A-234.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different person"
+ },
+ {
+  "id": "nia_m012",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0756.jpg",
+  "b": "Thắng Bồ/SEE_0759.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different dance pose"
+ },
+ {
+  "id": "nia_m013",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0001.jpg",
+  "b": "Thắng Bồ/SEE_9999.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same audience cheering, slight reframe"
+ },
+ {
+  "id": "nia_m014",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0386.jpg",
+  "b": "Thắng Bồ/SEE_0378.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different performers and action"
+ },
+ {
+  "id": "nia_m015",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1621.jpg",
+  "b": "Thắng Bồ/SEE_1892.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different people and place"
+ },
+ {
+  "id": "nia_m016",
+  "set": "nia",
+  "a": "Chính/A-568.jpg",
+  "b": "Chính/A-571.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "same pianist pose; A eyes look closed downward"
+ },
+ {
+  "id": "nia_m017",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9925.jpg",
+  "b": "Thắng Bồ/SEE_9880.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "arm down vs arm raised"
+ },
+ {
+  "id": "nia_m018",
+  "set": "nia",
+  "a": "Chính/A-149.jpg",
+  "b": "Chính/A-148.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same speaker, same pose, slight zoom"
+ },
+ {
+  "id": "nia_m019",
+  "set": "nia",
+  "a": "Ảnh Visual các đội thi/OMD_8093.jpg",
+  "b": "Thắng Bồ/SEE_9516.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "dancers vs empty stage"
+ },
+ {
+  "id": "nia_m020",
+  "set": "nia",
+  "a": "Chính/A-305.jpg",
+  "b": "Chính/A-300.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "same MC pose; B faces camera speaking"
+ },
+ {
+  "id": "nia_m021",
+  "set": "nia",
+  "a": "Chính/A-247.jpg",
+  "b": "Thắng Bồ/SEE_0085.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "landscape vs portrait"
+ },
+ {
+  "id": "nia_m022",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1631.jpg",
+  "b": "Thắng Bồ/SEE_1628.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different audience members"
+ },
+ {
+  "id": "nia_m023",
+  "set": "nia",
+  "a": "Chính/A-687.jpg",
+  "b": "Chính/A-686.jpg",
+  "same": "unsure",
+  "keep": null,
+  "why": "same wide stage; dancers' arm gestures differ slightly"
+ },
+ {
+  "id": "nia_m024",
+  "set": "nia",
+  "a": "Chính/A-1041.jpg",
+  "b": "Chính/A-1064.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different groups"
+ },
+ {
+  "id": "nia_m025",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9714.jpg",
+  "b": "Thắng Bồ/SEE_0067.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different audience members"
+ },
+ {
+  "id": "nia_m026",
+  "set": "nia",
+  "a": "Chính/A-187.jpg",
+  "b": "Chính/A-182.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "arm outstretched vs both hands at mic"
+ },
+ {
+  "id": "nia_m027",
+  "set": "nia",
+  "a": "Chính/A-994.jpg",
+  "b": "Chính/A-1041.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different groups"
+ },
+ {
+  "id": "nia_m028",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0883.jpg",
+  "b": "Chính/A-428.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different dancers"
+ },
+ {
+  "id": "nia_m029",
+  "set": "nia",
+  "a": "Chính/A-525.jpg",
+  "b": "Chính/A-531.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "arm raised waving vs not"
+ },
+ {
+  "id": "nia_m030",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1412.jpg",
+  "b": "Thắng Bồ/SEE_1438.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "looking down vs clapping, different framing"
+ },
+ {
+  "id": "nia_m031",
+  "set": "nia",
+  "a": "Chính/A-585.jpg",
+  "b": "Chính/A-586.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same duet holding hands, same pose"
+ },
+ {
+  "id": "nia_m032",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9848.jpg",
+  "b": "Thắng Bồ/SEE_9858.jpg",
+  "same": "unsure",
+  "keep": null,
+  "why": "same singer; B adds open-hand gesture"
+ },
+ {
+  "id": "nia_m033",
+  "set": "nia",
+  "a": "Chính/A-341.jpg",
+  "b": "Thắng Bồ/SEE_0328.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different drummer and pose"
+ },
+ {
+  "id": "nia_m034",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1676.jpg",
+  "b": "Thắng Bồ/SEE_1794.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different audience group"
+ },
+ {
+  "id": "nia_m035",
+  "set": "nia",
+  "a": "Chính/A-787.jpg",
+  "b": "Chính/A-791.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different dancer formation and positions"
+ },
+ {
+  "id": "nia_m036",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1824.jpg",
+  "b": "Chính/A-490.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different place and pose"
+ },
+ {
+  "id": "nia_m037",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0508.jpg",
+  "b": "Thắng Bồ/SEE_0273.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "same MC pair; B man looking down at script"
+ },
+ {
+  "id": "nia_m038",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9613.jpg",
+  "b": "Thắng Bồ/SEE_9620.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same empty stage"
+ },
+ {
+  "id": "nia_m039",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0890.jpg",
+  "b": "Thắng Bồ/SEE_0862.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different pose: standing vs kneeling arms up"
+ },
+ {
+  "id": "nia_m040",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9799.jpg",
+  "b": "Thắng Bồ/SEE_9794.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different dance pose"
+ },
+ {
+  "id": "nia_m041",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0652.jpg",
+  "b": "Thắng Bồ/SEE_0637.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "fist raised vs not, different shot size"
+ },
+ {
+  "id": "nia_m042",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0442.jpg",
+  "b": "Thắng Bồ/SEE_0400.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different pose and shot"
+ },
+ {
+  "id": "nia_m043",
+  "set": "nia",
+  "a": "Chính/A-227.jpg",
+  "b": "Chính/A-274.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different MC and backdrop"
+ },
+ {
+  "id": "nia_m044",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1752.jpg",
+  "b": "Thắng Bồ/SEE_1894.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different people and place"
+ },
+ {
+  "id": "nia_m045",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0890.jpg",
+  "b": "Thắng Bồ/SEE_1895.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different people and place"
+ },
+ {
+  "id": "nia_m046",
+  "set": "nia",
+  "a": "Chính/A-1056.jpg",
+  "b": "Chính/A-1061.jpg",
+  "same": "unsure",
+  "keep": null,
+  "why": "same group; some may switch to thumbs-up"
+ },
+ {
+  "id": "nia_m047",
+  "set": "nia",
+  "a": "Chính/A-1003.jpg",
+  "b": "Chính/A-951.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different people on stage"
+ },
+ {
+  "id": "nia_m048",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1669.jpg",
+  "b": "Thắng Bồ/SEE_1673.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different framing and audience members"
+ },
+ {
+  "id": "nia_m049",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9613.jpg",
+  "b": "Ảnh Visual các đội thi/OMD_9239.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "empty stage vs singer"
+ },
+ {
+  "id": "nia_m050",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0443.jpg",
+  "b": "Thắng Bồ/SEE_0442.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different dance pose with flower props"
+ },
+ {
+  "id": "nia_m051",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9542.jpg",
+  "b": "Thắng Bồ/SEE_9543.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Empty stage: far wide vs closer shot"
+ },
+ {
+  "id": "nia_m052",
+  "set": "nia",
+  "a": "Chính/A-294.jpg",
+  "b": "Chính/A-908.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different MCs"
+ },
+ {
+  "id": "nia_m053",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9669.jpg",
+  "b": "Thắng Bồ/SEE_9681.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Three women vs five women"
+ },
+ {
+  "id": "nia_m054",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0401.jpg",
+  "b": "Thắng Bồ/SEE_0617.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Solo dancer vs duo, different people"
+ },
+ {
+  "id": "nia_m055",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1529.jpg",
+  "b": "Thắng Bồ/SEE_1526.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Hand gesture changed: hands out vs hand on chest"
+ },
+ {
+  "id": "nia_m056",
+  "set": "nia",
+  "a": "Chính/A-414.jpg",
+  "b": "Chính/A-401.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same duo on stage, same pose; only lighting colour differs"
+ },
+ {
+  "id": "nia_m057",
+  "set": "nia",
+  "a": "Chính/A-611.jpg",
+  "b": "Chính/A-606.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Wide stage shot vs closer shot of singers"
+ },
+ {
+  "id": "nia_m058",
+  "set": "nia",
+  "a": "Chính/A-503.jpg",
+  "b": "Chính/A-499.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different dance pose with fabric prop"
+ },
+ {
+  "id": "nia_m059",
+  "set": "nia",
+  "a": "Chính/A-552.jpg",
+  "b": "Thắng Bồ/SEE_0937.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Portrait close vs landscape wide"
+ },
+ {
+  "id": "nia_m060",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9892.jpg",
+  "b": "Thắng Bồ/SEE_9872.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different gesture: hand on chest vs arm outstretched"
+ },
+ {
+  "id": "nia_m061",
+  "set": "nia",
+  "a": "Chính/A-567.jpg",
+  "b": "Thắng Bồ/SEE_0977.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different angle and backdrop"
+ },
+ {
+  "id": "nia_m062",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0822.jpg",
+  "b": "Thắng Bồ/SEE_0823.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different dance moment and poses"
+ },
+ {
+  "id": "nia_m063",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0116.jpg",
+  "b": "Thắng Bồ/SEE_0094.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people"
+ },
+ {
+  "id": "nia_m064",
+  "set": "nia",
+  "a": "Chính/A-984.jpg",
+  "b": "Chính/A-987.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same award group, same pose; faces equally fine"
+ },
+ {
+  "id": "nia_m065",
+  "set": "nia",
+  "a": "Chính/A-30.jpg",
+  "b": "Chính/A-54.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different person posing"
+ },
+ {
+  "id": "nia_m066",
+  "set": "nia",
+  "a": "Chính/A-1031.jpg",
+  "b": "Chính/A-1020.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and shot size"
+ },
+ {
+  "id": "nia_m067",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1613.jpg",
+  "b": "Thắng Bồ/SEE_1615.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different pose (waving) and framing"
+ },
+ {
+  "id": "nia_m068",
+  "set": "nia",
+  "a": "Chính/A-350.jpg",
+  "b": "Chính/A-344.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different shot size and poses"
+ },
+ {
+  "id": "nia_m069",
+  "set": "nia",
+  "a": "Chính/A-575.jpg",
+  "b": "Chính/A-268.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different performers"
+ },
+ {
+  "id": "nia_m070",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0479.jpg",
+  "b": "Thắng Bồ/SEE_0490.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Pair close/touching vs standing apart"
+ },
+ {
+  "id": "nia_m071",
+  "set": "nia",
+  "a": "Chính/A-327.jpg",
+  "b": "Chính/A-328.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same MC reading, same stage setup; slight framing shift"
+ },
+ {
+  "id": "nia_m072",
+  "set": "nia",
+  "a": "Ảnh Visual các đội thi/OMD_7149.jpg",
+  "b": "Chính/A-254.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people on stage"
+ },
+ {
+  "id": "nia_m073",
+  "set": "nia",
+  "a": "Ảnh Visual các đội thi/OMD_8477.jpg",
+  "b": "Ảnh Visual các đội thi/OMD_8314.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different performers and poses"
+ },
+ {
+  "id": "nia_m074",
+  "set": "nia",
+  "a": "Chính/A-675.jpg",
+  "b": "Chính/A-674.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Lead dancer arms out vs arms raised"
+ },
+ {
+  "id": "nia_m075",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9588.jpg",
+  "b": "Thắng Bồ/SEE_9419.jpg",
+  "same": "unsure",
+  "keep": null,
+  "why": "Empty stage wide shots; different distance, piano added in B"
+ },
+ {
+  "id": "nia_m076",
+  "set": "nia",
+  "a": "Chính/A-376.jpg",
+  "b": "Chính/A-383.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different backdrop and shot size"
+ },
+ {
+  "id": "nia_m077",
+  "set": "nia",
+  "a": "Chính/A-1045.jpg",
+  "b": "Chính/A-1051.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same large group photo; minor hand gestures differ"
+ },
+ {
+  "id": "nia_m078",
+  "set": "nia",
+  "a": "Chính/A-102.jpg",
+  "b": "Chính/A-98.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people"
+ },
+ {
+  "id": "nia_m079",
+  "set": "nia",
+  "a": "Chính/A-163.jpg",
+  "b": "Chính/A-161.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same singer, same pose, wide shot; slight position shift"
+ },
+ {
+  "id": "nia_m080",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0548.jpg",
+  "b": "Thắng Bồ/SEE_0590.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different dancers, orientation"
+ },
+ {
+  "id": "nia_m081",
+  "set": "nia",
+  "a": "Chính/A-38.jpg",
+  "b": "Chính/A-13.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Large group vs two men close-up"
+ },
+ {
+  "id": "nia_m082",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0221.jpg",
+  "b": "Thắng Bồ/SEE_0219.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same MC same pose; A mouth closed, B mid-speech"
+ },
+ {
+  "id": "nia_m083",
+  "set": "nia",
+  "a": "Chính/A-1065.jpg",
+  "b": "Chính/A-1081.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different group of people"
+ },
+ {
+  "id": "nia_m084",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0602.jpg",
+  "b": "Thắng Bồ/SEE_1319.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different singers"
+ },
+ {
+  "id": "nia_m085",
+  "set": "nia",
+  "a": "Chính/A-970.jpg",
+  "b": "Chính/A-973.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Winner raises trophy in B"
+ },
+ {
+  "id": "nia_m086",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1114.jpg",
+  "b": "Thắng Bồ/SEE_1116.jpg",
+  "same": "unsure",
+  "keep": null,
+  "why": "Same dancers and formation; dance poses only slightly shifted"
+ },
+ {
+  "id": "nia_m087",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0297.jpg",
+  "b": "Thắng Bồ/SEE_9745.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different speakers"
+ },
+ {
+  "id": "nia_m088",
+  "set": "nia",
+  "a": "Chính/A-57.jpg",
+  "b": "Chính/A-56.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different poses and one person missing"
+ },
+ {
+  "id": "nia_m089",
+  "set": "nia",
+  "a": "Chính/A-1040.jpg",
+  "b": "Chính/A-1037.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same award group, same pose; small trophy-hand adjustments"
+ },
+ {
+  "id": "nia_m090",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0400.jpg",
+  "b": "Thắng Bồ/SEE_1331.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different dancers"
+ },
+ {
+  "id": "nia_m091",
+  "set": "nia",
+  "a": "Chính/A-704.jpg",
+  "b": "Chính/A-706.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same guitarist same pose; screen image changed; A better lit"
+ },
+ {
+  "id": "nia_m092",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0688.jpg",
+  "b": "Thắng Bồ/SEE_0686.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different pose: arms raised vs pointing"
+ },
+ {
+  "id": "nia_m093",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1412.jpg",
+  "b": "Thắng Bồ/SEE_1411.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same seated people looking at phones; slight framing shift"
+ },
+ {
+  "id": "nia_m094",
+  "set": "nia",
+  "a": "Chính/A-944.jpg",
+  "b": "Chính/A-1010.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people"
+ },
+ {
+  "id": "nia_m095",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0977.jpg",
+  "b": "Chính/A-566.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different angle and backdrop"
+ },
+ {
+  "id": "nia_m096",
+  "set": "nia",
+  "a": "Chính/A-224.jpg",
+  "b": "Chính/A-222.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same MC same pose; A nicer smile, B mid-speech"
+ },
+ {
+  "id": "nia_m097",
+  "set": "nia",
+  "a": "Chính/A-1045.jpg",
+  "b": "Chính/A-1049.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same large group photo; minor hand gestures differ"
+ },
+ {
+  "id": "nia_m098",
+  "set": "nia",
+  "a": "Chính/A-838.jpg",
+  "b": "Thắng Bồ/SEE_1506.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Two singers vs three different singers"
+ },
+ {
+  "id": "nia_m099",
+  "set": "nia",
+  "a": "Chính/A-172.jpg",
+  "b": "Chính/A-548.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different performers"
+ },
+ {
+  "id": "nia_m100",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0299.jpg",
+  "b": "Thắng Bồ/SEE_0369.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different performers and shot"
+ },
+ {
+  "id": "nia_m101",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0478.jpg",
+  "b": "Thắng Bồ/SEE_0488.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same duo singing, slight reframe"
+ },
+ {
+  "id": "nia_m102",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1263.jpg",
+  "b": "Thắng Bồ/SEE_1189.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different singer and setting"
+ },
+ {
+  "id": "nia_m103",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0976.jpg",
+  "b": "Thắng Bồ/SEE_0961.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different shot size and orientation"
+ },
+ {
+  "id": "nia_m104",
+  "set": "nia",
+  "a": "Ảnh Visual các đội thi/OMD_7556.jpg",
+  "b": "Chính/A-547.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different performances"
+ },
+ {
+  "id": "nia_m105",
+  "set": "nia",
+  "a": "Chính/A-729.jpg",
+  "b": "Thắng Bồ/SEE_1263.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different backdrop and orientation"
+ },
+ {
+  "id": "nia_m106",
+  "set": "nia",
+  "a": "Chính/A-1048.jpg",
+  "b": "Chính/A-1046.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same group photo, same pose"
+ },
+ {
+  "id": "nia_m107",
+  "set": "nia",
+  "a": "Chính/A-193.jpg",
+  "b": "Chính/A-191.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same singer, same pose, slight reframe"
+ },
+ {
+  "id": "nia_m108",
+  "set": "nia",
+  "a": "Chính/A-830.jpg",
+  "b": "Chính/A-840.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "three vs two singers"
+ },
+ {
+  "id": "nia_m109",
+  "set": "nia",
+  "a": "Chính/A-301.jpg",
+  "b": "Chính/A-292.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "orientation and pose differ"
+ },
+ {
+  "id": "nia_m110",
+  "set": "nia",
+  "a": "Chính/A-369.jpg",
+  "b": "Chính/A-373.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different performers"
+ },
+ {
+  "id": "nia_m111",
+  "set": "nia",
+  "a": "Chính/A-469.jpg",
+  "b": "Chính/A-818.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different performances"
+ },
+ {
+  "id": "nia_m112",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9878.jpg",
+  "b": "Thắng Bồ/SEE_9890.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different arm gesture"
+ },
+ {
+  "id": "nia_m113",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9638.jpg",
+  "b": "Thắng Bồ/SEE_9606.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different stage screens, no people"
+ },
+ {
+  "id": "nia_m114",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9908.jpg",
+  "b": "Chính/A-177.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "orientation and backdrop differ"
+ },
+ {
+  "id": "nia_m115",
+  "set": "nia",
+  "a": "Chính/A-175.jpg",
+  "b": "Chính/A-177.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same singer same pose, slight zoom"
+ },
+ {
+  "id": "nia_m116",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1181.jpg",
+  "b": "Thắng Bồ/SEE_1182.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "female MC gesture differs clearly"
+ },
+ {
+  "id": "nia_m117",
+  "set": "nia",
+  "a": "Chính/A-159.jpg",
+  "b": "Chính/A-156.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same MC same pose"
+ },
+ {
+  "id": "nia_m118",
+  "set": "nia",
+  "a": "Chính/A-1007.jpg",
+  "b": "Chính/A-1009.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same group photo"
+ },
+ {
+  "id": "nia_m119",
+  "set": "nia",
+  "a": "Chính/A-298.jpg",
+  "b": "Chính/A-297.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same two MCs, same positions"
+ },
+ {
+  "id": "nia_m120",
+  "set": "nia",
+  "a": "Chính/A-331.jpg",
+  "b": "Chính/A-332.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same drum pose, only lighting differs"
+ },
+ {
+  "id": "nia_m121",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1370.jpg",
+  "b": "Thắng Bồ/SEE_1361.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "facing each other vs facing camera"
+ },
+ {
+  "id": "nia_m122",
+  "set": "nia",
+  "a": "Chính/A-220.jpg",
+  "b": "Chính/A-221.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same group lineup, same pose"
+ },
+ {
+  "id": "nia_m123",
+  "set": "nia",
+  "a": "Chính/A-565.jpg",
+  "b": "Thắng Bồ/SEE_0973.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different shot size and orientation"
+ },
+ {
+  "id": "nia_m124",
+  "set": "nia",
+  "a": "Chính/A-385.jpg",
+  "b": "Chính/A-262.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different performances"
+ },
+ {
+  "id": "nia_m125",
+  "set": "nia",
+  "a": "Chính/A-708.jpg",
+  "b": "Chính/A-689.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different guitar, backdrop"
+ },
+ {
+  "id": "nia_m126",
+  "set": "nia",
+  "a": "Chính/A-263.jpg",
+  "b": "Chính/A-761.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different women"
+ },
+ {
+  "id": "nia_m127",
+  "set": "nia",
+  "a": "Chính/A-44.jpg",
+  "b": "Chính/A-33.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different people posing"
+ },
+ {
+  "id": "nia_m128",
+  "set": "nia",
+  "a": "Chính/A-1067.jpg",
+  "b": "Chính/A-1068.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "standing vs thumbs-up, shot size"
+ },
+ {
+  "id": "nia_m129",
+  "set": "nia",
+  "a": "Chính/A-421.jpg",
+  "b": "Chính/A-546.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different performances"
+ },
+ {
+  "id": "nia_m130",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9888.jpg",
+  "b": "Thắng Bồ/SEE_0072.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different people"
+ },
+ {
+  "id": "nia_m131",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0363.jpg",
+  "b": "Thắng Bồ/SEE_0339.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different drummer framing and pose"
+ },
+ {
+  "id": "nia_m132",
+  "set": "nia",
+  "a": "Chính/A-93.jpg",
+  "b": "Chính/A-122.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different audience members"
+ },
+ {
+  "id": "nia_m133",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1843.jpg",
+  "b": "Thắng Bồ/SEE_1842.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same two men clapping, slight reframe"
+ },
+ {
+  "id": "nia_m134",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9767.jpg",
+  "b": "Thắng Bồ/SEE_9766.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "same audience, zoom shifted a bit"
+ },
+ {
+  "id": "nia_m135",
+  "set": "nia",
+  "a": "Chính/A-748.jpg",
+  "b": "Chính/A-750.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "close vs very wide shot"
+ },
+ {
+  "id": "nia_m136",
+  "set": "nia",
+  "a": "Chính/A-795.jpg",
+  "b": "Chính/A-261.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different performances"
+ },
+ {
+  "id": "nia_m137",
+  "set": "nia",
+  "a": "Chính/A-1041.jpg",
+  "b": "Chính/A-1044.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "standing vs waving arms"
+ },
+ {
+  "id": "nia_m138",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1748.jpg",
+  "b": "Chính/A-217.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different people and moments"
+ },
+ {
+  "id": "nia_m139",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1571.jpg",
+  "b": "Thắng Bồ/SEE_1574.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different arm gesture"
+ },
+ {
+  "id": "nia_m140",
+  "set": "nia",
+  "a": "Ảnh Visual các đội thi/OMD_9104.jpg",
+  "b": "Chính/A-136.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different scenes"
+ },
+ {
+  "id": "nia_m141",
+  "set": "nia",
+  "a": "Chính/A-583.jpg",
+  "b": "Chính/A-597.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different poses and positions"
+ },
+ {
+  "id": "nia_m142",
+  "set": "nia",
+  "a": "Chính/A-183.jpg",
+  "b": "Chính/A-280.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different people"
+ },
+ {
+  "id": "nia_m143",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9818.jpg",
+  "b": "Thắng Bồ/SEE_1650.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "one vs three people"
+ },
+ {
+  "id": "nia_m144",
+  "set": "nia",
+  "a": "Chính/A-113.jpg",
+  "b": "Chính/A-112.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "same speaker pose; B mouth open mid-word"
+ },
+ {
+  "id": "nia_m145",
+  "set": "nia",
+  "a": "Chính/A-1001.jpg",
+  "b": "Chính/A-970.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different award winners"
+ },
+ {
+  "id": "nia_m146",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9895.jpg",
+  "b": "Thắng Bồ/SEE_9908.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "fist vs hand on chest, shot size"
+ },
+ {
+  "id": "nia_m147",
+  "set": "nia",
+  "a": "Chính/A-48.jpg",
+  "b": "Chính/A-71.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different people"
+ },
+ {
+  "id": "nia_m148",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9729.jpg",
+  "b": "Thắng Bồ/SEE_0065.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different audience members"
+ },
+ {
+  "id": "nia_m149",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0184.jpg",
+  "b": "Chính/A-265.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "different MCs"
+ },
+ {
+  "id": "nia_m150",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0656.jpg",
+  "b": "Thắng Bồ/SEE_0614.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different performers and orientation"
+ },
+ {
+  "id": "nia_m151",
+  "set": "nia",
+  "a": "Chính/A-7.jpg",
+  "b": "Chính/A-4.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Hands gesturing in A vs standing hands down in B"
+ },
+ {
+  "id": "nia_m152",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1132.jpg",
+  "b": "Thắng Bồ/SEE_1096.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Duo vs single performer close-up"
+ },
+ {
+  "id": "nia_m153",
+  "set": "nia",
+  "a": "Chính/A-494.jpg",
+  "b": "Thắng Bồ/SEE_0740.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Group wide shot vs solo portrait dancer"
+ },
+ {
+  "id": "nia_m154",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9509.jpg",
+  "b": "Thắng Bồ/SEE_9493.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Closer stage shot vs wide hall shot"
+ },
+ {
+  "id": "nia_m155",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9766.jpg",
+  "b": "Thắng Bồ/SEE_9769.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different audience members and framing"
+ },
+ {
+  "id": "nia_m156",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9891.jpg",
+  "b": "Thắng Bồ/SEE_9885.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Half-body hand-on-chest vs full-body different pose"
+ },
+ {
+  "id": "nia_m157",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1687.jpg",
+  "b": "Thắng Bồ/SEE_1689.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same duo, same pose, slight zoom"
+ },
+ {
+  "id": "nia_m158",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1412.jpg",
+  "b": "Thắng Bồ/SEE_1413.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same judges at desk, same activity, slight shift"
+ },
+ {
+  "id": "nia_m159",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1088.jpg",
+  "b": "Thắng Bồ/SEE_1085.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different dance pose"
+ },
+ {
+  "id": "nia_m160",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0781.jpg",
+  "b": "Thắng Bồ/SEE_0790.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Full-body vs close-up, different arm gesture"
+ },
+ {
+  "id": "nia_m161",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9379.jpg",
+  "b": "Thắng Bồ/SEE_9405.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Piano spotlight close vs wide hall shot"
+ },
+ {
+  "id": "nia_m162",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9958.jpg",
+  "b": "Thắng Bồ/SEE_9960.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same bouquet handover; A woman's face more visible"
+ },
+ {
+  "id": "nia_m163",
+  "set": "nia",
+  "a": "Chính/A-230.jpg",
+  "b": "Chính/A-265.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different MC and backdrop"
+ },
+ {
+  "id": "nia_m164",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9563.jpg",
+  "b": "Thắng Bồ/SEE_9558.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Empty stage, same view, slight zoom change"
+ },
+ {
+  "id": "nia_m165",
+  "set": "nia",
+  "a": "Chính/A-1021.jpg",
+  "b": "Chính/A-1022.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same group; B sparkler covers right man's face"
+ },
+ {
+  "id": "nia_m166",
+  "set": "nia",
+  "a": "Chính/A-1066.jpg",
+  "b": "Chính/A-91.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Four people vs two MCs, different framing"
+ },
+ {
+  "id": "nia_m167",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0685.jpg",
+  "b": "Thắng Bồ/SEE_0675.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different main performer and pose"
+ },
+ {
+  "id": "nia_m168",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0094.jpg",
+  "b": "Thắng Bồ/SEE_0101.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same two men at toolbox; B faces clearer"
+ },
+ {
+  "id": "nia_m169",
+  "set": "nia",
+  "a": "Chính/A-950.jpg",
+  "b": "Chính/A-864.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different performances on stage"
+ },
+ {
+  "id": "nia_m170",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0653.jpg",
+  "b": "Thắng Bồ/SEE_0660.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Portrait solo vs landscape with dancer, different gesture"
+ },
+ {
+  "id": "nia_m171",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0563.jpg",
+  "b": "Chính/A-432.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different pose and backdrop, extra dancers"
+ },
+ {
+  "id": "nia_m172",
+  "set": "nia",
+  "a": "Chính/A-3.jpg",
+  "b": "Chính/A-1.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same woman same pose at backdrop"
+ },
+ {
+  "id": "nia_m173",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0410.jpg",
+  "b": "Thắng Bồ/SEE_0419.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same singer, same pose, slight framing shift"
+ },
+ {
+  "id": "nia_m174",
+  "set": "nia",
+  "a": "Chính/A-882.jpg",
+  "b": "Chính/A-877.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different arm gesture and camera position"
+ },
+ {
+  "id": "nia_m175",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9908.jpg",
+  "b": "Thắng Bồ/SEE_9906.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same pose; A face more pleasant, B mouth wide"
+ },
+ {
+  "id": "nia_m176",
+  "set": "nia",
+  "a": "Chính/A-133.jpg",
+  "b": "Chính/A-131.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different dance pose and position"
+ },
+ {
+  "id": "nia_m177",
+  "set": "nia",
+  "a": "Chính/A-641.jpg",
+  "b": "Chính/A-643.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same group formation and pose"
+ },
+ {
+  "id": "nia_m178",
+  "set": "nia",
+  "a": "Chính/A-377.jpg",
+  "b": "Ảnh Visual các đội thi/OMD_8281.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different performances"
+ },
+ {
+  "id": "nia_m179",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0732.jpg",
+  "b": "Thắng Bồ/SEE_0758.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different dance gesture"
+ },
+ {
+  "id": "nia_m180",
+  "set": "nia",
+  "a": "Chính/A-1049.jpg",
+  "b": "Chính/A-1046.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same group photo, near identical"
+ },
+ {
+  "id": "nia_m181",
+  "set": "nia",
+  "a": "Chính/A-423.jpg",
+  "b": "Chính/A-402.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different performance on stage"
+ },
+ {
+  "id": "nia_m182",
+  "set": "nia",
+  "a": "Chính/A-151.jpg",
+  "b": "Chính/A-150.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same singer, same pose, near identical"
+ },
+ {
+  "id": "nia_m183",
+  "set": "nia",
+  "a": "Chính/A-269.jpg",
+  "b": "Ảnh Visual các đội thi/OMD_7150.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same MC same pose; B better exposure"
+ },
+ {
+  "id": "nia_m184",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1895.jpg",
+  "b": "Thắng Bồ/SEE_0392.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and orientation"
+ },
+ {
+  "id": "nia_m185",
+  "set": "nia",
+  "a": "Chính/A-589.jpg",
+  "b": "Chính/A-457.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Duo vs solo singer, different scene"
+ },
+ {
+  "id": "nia_m186",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0494.jpg",
+  "b": "Thắng Bồ/SEE_0468.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Woman facing out vs turned toward man"
+ },
+ {
+  "id": "nia_m187",
+  "set": "nia",
+  "a": "Ảnh Visual các đội thi/OMD_7518.jpg",
+  "b": "Chính/A-400.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same duo wide shot, similar pose"
+ },
+ {
+  "id": "nia_m188",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1318.jpg",
+  "b": "Thắng Bồ/SEE_1325.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different main performers"
+ },
+ {
+  "id": "nia_m189",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0781.jpg",
+  "b": "Chính/A-511.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Portrait full-body vs landscape close-up, different pose"
+ },
+ {
+  "id": "nia_m190",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1246.jpg",
+  "b": "Thắng Bồ/SEE_1243.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Head down vs arm extended facing front"
+ },
+ {
+  "id": "nia_m191",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1078.jpg",
+  "b": "Thắng Bồ/SEE_9781.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different performers"
+ },
+ {
+  "id": "nia_m192",
+  "set": "nia",
+  "a": "Chính/A-938.jpg",
+  "b": "Chính/A-960.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same three MCs, same pose, slight zoom"
+ },
+ {
+  "id": "nia_m193",
+  "set": "nia",
+  "a": "Chính/A-938.jpg",
+  "b": "Chính/A-952.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same three MCs, same pose, slight zoom"
+ },
+ {
+  "id": "nia_m194",
+  "set": "nia",
+  "a": "Chính/A-590.jpg",
+  "b": "Chính/A-591.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same duo wide shot, similar pose"
+ },
+ {
+  "id": "nia_m195",
+  "set": "nia",
+  "a": "Chính/A-30.jpg",
+  "b": "Chính/A-29.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same woman same pose with sign"
+ },
+ {
+  "id": "nia_m196",
+  "set": "nia",
+  "a": "Chính/A-533.jpg",
+  "b": "Chính/A-530.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Wide shot vs close-up"
+ },
+ {
+  "id": "nia_m197",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1832.jpg",
+  "b": "Chính/A-989.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different groups of people"
+ },
+ {
+  "id": "nia_m198",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9443.jpg",
+  "b": "Thắng Bồ/SEE_9452.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Empty stage same view; A better exposure"
+ },
+ {
+  "id": "nia_m199",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1139.jpg",
+  "b": "Thắng Bồ/SEE_1153.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and shot size"
+ },
+ {
+  "id": "nia_m200",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9830.jpg",
+  "b": "Thắng Bồ/SEE_9831.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Singer's free hand low vs raised open palm"
+ },
+ {
+  "id": "nia_m201",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1644.jpg",
+  "b": "Thắng Bồ/SEE_1636.jpg",
+  "same": "unsure",
+  "keep": null,
+  "why": "Same trio and pose, but A much wider shot; woman speaking in A"
+ },
+ {
+  "id": "nia_m202",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0002.jpg",
+  "b": "Thắng Bồ/SEE_9999.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Audience clapping vs arms raised cheering"
+ },
+ {
+  "id": "nia_m203",
+  "set": "nia",
+  "a": "Chính/A-432.jpg",
+  "b": "Chính/A-438.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different dancers, pose and backdrop"
+ },
+ {
+  "id": "nia_m204",
+  "set": "nia",
+  "a": "Chính/A-427.jpg",
+  "b": "Ảnh Visual các đội thi/OMD_7590.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different performers on stage and scene moment"
+ },
+ {
+  "id": "nia_m205",
+  "set": "nia",
+  "a": "Chính/A-1085.jpg",
+  "b": "Thắng Bồ/SEE_9649.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Solo woman vs couple; orientation differs"
+ },
+ {
+  "id": "nia_m206",
+  "set": "nia",
+  "a": "Chính/A-679.jpg",
+  "b": "Ảnh Visual các đội thi/OMD_8089.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different performance, performers and backdrop"
+ },
+ {
+  "id": "nia_m207",
+  "set": "nia",
+  "a": "Chính/A-837.jpg",
+  "b": "Chính/A-838.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Three singers vs two; shot size differs"
+ },
+ {
+  "id": "nia_m208",
+  "set": "nia",
+  "a": "Chính/A-184.jpg",
+  "b": "Chính/A-114.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different speaker and view"
+ },
+ {
+  "id": "nia_m209",
+  "set": "nia",
+  "a": "Chính/A-599.jpg",
+  "b": "Chính/A-556.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different pianists"
+ },
+ {
+  "id": "nia_m210",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1621.jpg",
+  "b": "Thắng Bồ/SEE_1623.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Trio at different aisle position, different gestures"
+ },
+ {
+  "id": "nia_m211",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1828.jpg",
+  "b": "Thắng Bồ/SEE_1894.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and location"
+ },
+ {
+  "id": "nia_m212",
+  "set": "nia",
+  "a": "Ảnh Visual các đội thi/OMD_8033.jpg",
+  "b": "Thắng Bồ/SEE_0836.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Wide landscape vs closer portrait"
+ },
+ {
+  "id": "nia_m213",
+  "set": "nia",
+  "a": "Ảnh Visual các đội thi/OMD_8718.jpg",
+  "b": "Chính/A-741.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different dance moment, costumes and backdrop"
+ },
+ {
+  "id": "nia_m214",
+  "set": "nia",
+  "a": "Chính/A-269.jpg",
+  "b": "Ảnh Visual các đội thi/OMD_7128.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different presenter and stage"
+ },
+ {
+  "id": "nia_m215",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0038.jpg",
+  "b": "Thắng Bồ/SEE_0167.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different MCs"
+ },
+ {
+  "id": "nia_m216",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0101.jpg",
+  "b": "Thắng Bồ/SEE_0118.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different performers"
+ },
+ {
+  "id": "nia_m217",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0495.jpg",
+  "b": "Thắng Bồ/SEE_0500.jpg",
+  "same": "yes",
+  "keep": "B",
+  "why": "Same duo and pose; man eyes closed in A"
+ },
+ {
+  "id": "nia_m218",
+  "set": "nia",
+  "a": "Chính/A-828.jpg",
+  "b": "Chính/A-259.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different groups"
+ },
+ {
+  "id": "nia_m219",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9729.jpg",
+  "b": "Thắng Bồ/SEE_9726.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same front row clapping, slight reframe"
+ },
+ {
+  "id": "nia_m220",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9764.jpg",
+  "b": "Thắng Bồ/SEE_9773.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Audience framing shifted, different main people"
+ },
+ {
+  "id": "nia_m221",
+  "set": "nia",
+  "a": "Chính/A-229.jpg",
+  "b": "Chính/A-227.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Near-identical MC wide shots"
+ },
+ {
+  "id": "nia_m222",
+  "set": "nia",
+  "a": "Chính/A-1047.jpg",
+  "b": "Chính/A-1048.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same group photo, tiny differences"
+ },
+ {
+  "id": "nia_m223",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0347.jpg",
+  "b": "Thắng Bồ/SEE_0363.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different drummer and gesture"
+ },
+ {
+  "id": "nia_m224",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0823.jpg",
+  "b": "Chính/A-515.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different performers and action"
+ },
+ {
+  "id": "nia_m225",
+  "set": "nia",
+  "a": "Chính/A-1041.jpg",
+  "b": "Chính/A-1043.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Group standing vs many waving arms raised"
+ },
+ {
+  "id": "nia_m226",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1824.jpg",
+  "b": "Thắng Bồ/SEE_1823.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same walk down aisle; B looking down, A smiling"
+ },
+ {
+  "id": "nia_m227",
+  "set": "nia",
+  "a": "Chính/A-994.jpg",
+  "b": "Chính/A-995.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same group pose, slight reframe"
+ },
+ {
+  "id": "nia_m228",
+  "set": "nia",
+  "a": "Chính/A-566.jpg",
+  "b": "Chính/A-568.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Side view vs front view of pianist"
+ },
+ {
+  "id": "nia_m229",
+  "set": "nia",
+  "a": "Ảnh Visual các đội thi/OMD_7690.jpg",
+  "b": "Ảnh Visual các đội thi/OMD_7796.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different backdrop and framing"
+ },
+ {
+  "id": "nia_m230",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9763.jpg",
+  "b": "Thắng Bồ/SEE_9767.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different audience members"
+ },
+ {
+  "id": "nia_m231",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0417.jpg",
+  "b": "Thắng Bồ/SEE_0416.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different dancer pose"
+ },
+ {
+  "id": "nia_m232",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0625.jpg",
+  "b": "Thắng Bồ/SEE_0656.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different pose and orientation"
+ },
+ {
+  "id": "nia_m233",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0844.jpg",
+  "b": "Thắng Bồ/SEE_0500.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different performers"
+ },
+ {
+  "id": "nia_m234",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1621.jpg",
+  "b": "Chính/A-934.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different location and gestures"
+ },
+ {
+  "id": "nia_m235",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0025.jpg",
+  "b": "Thắng Bồ/SEE_0021.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same MC pose; A nicer smile, B mouth open"
+ },
+ {
+  "id": "nia_m236",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0079.jpg",
+  "b": "Thắng Bồ/SEE_0077.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same speaker pose; B mouth more awkward"
+ },
+ {
+  "id": "nia_m237",
+  "set": "nia",
+  "a": "Chính/A-641.jpg",
+  "b": "Chính/A-640.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Dancers' gestures differ"
+ },
+ {
+  "id": "nia_m238",
+  "set": "nia",
+  "a": "Chính/A-8.jpg",
+  "b": "Chính/A-74.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different couples"
+ },
+ {
+  "id": "nia_m239",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9722.jpg",
+  "b": "Thắng Bồ/SEE_9717.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different front-row people in frame"
+ },
+ {
+  "id": "nia_m240",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1705.jpg",
+  "b": "Thắng Bồ/SEE_1704.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different audience framing and gestures"
+ },
+ {
+  "id": "nia_m241",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9377.jpg",
+  "b": "Thắng Bồ/SEE_9370.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same empty backdrop"
+ },
+ {
+  "id": "nia_m242",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1352.jpg",
+  "b": "Thắng Bồ/SEE_1355.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same duo pose; man squinting in B"
+ },
+ {
+  "id": "nia_m243",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0918.jpg",
+  "b": "Thắng Bồ/SEE_0917.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same pianist pose, slightly tighter crop"
+ },
+ {
+  "id": "nia_m244",
+  "set": "nia",
+  "a": "Chính/A-644.jpg",
+  "b": "Chính/A-645.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same formation and gestures"
+ },
+ {
+  "id": "nia_m245",
+  "set": "nia",
+  "a": "Chính/A-1029.jpg",
+  "b": "Chính/A-1026.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Handshake vs MC added, waving"
+ },
+ {
+  "id": "nia_m246",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1050.jpg",
+  "b": "Thắng Bồ/SEE_0407.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different performers"
+ },
+ {
+  "id": "nia_m247",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1678.jpg",
+  "b": "Thắng Bồ/SEE_1675.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different audience moment and people"
+ },
+ {
+  "id": "nia_m248",
+  "set": "nia",
+  "a": "Chính/A-254.jpg",
+  "b": "Ảnh Visual các đội thi/OMD_7128.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different screen and performer positions"
+ },
+ {
+  "id": "nia_m249",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0357.jpg",
+  "b": "Thắng Bồ/SEE_0342.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different drummers"
+ },
+ {
+  "id": "nia_m250",
+  "set": "nia",
+  "a": "Chính/A-133.jpg",
+  "b": "Chính/A-130.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Same dancer, different arm pose and framing"
+ },
+ {
+  "id": "nia_m251",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1303.jpg",
+  "b": "Thắng Bồ/SEE_1332.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different main performers"
+ },
+ {
+  "id": "nia_m252",
+  "set": "nia",
+  "a": "Chính/A-716.jpg",
+  "b": "Chính/A-715.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same singer, same pose, near-identical frames"
+ },
+ {
+  "id": "nia_m253",
+  "set": "nia",
+  "a": "Chính/A-867.jpg",
+  "b": "Chính/A-901.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different singers"
+ },
+ {
+  "id": "nia_m254",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1061.jpg",
+  "b": "Chính/A-626.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different performers"
+ },
+ {
+  "id": "nia_m255",
+  "set": "nia",
+  "a": "Chính/A-297.jpg",
+  "b": "Chính/A-273.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different MCs and backdrop"
+ },
+ {
+  "id": "nia_m256",
+  "set": "nia",
+  "a": "Chính/A-999.jpg",
+  "b": "Thắng Bồ/SEE_0005.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people: award trio vs MC pair"
+ },
+ {
+  "id": "nia_m257",
+  "set": "nia",
+  "a": "Chính/A-338.jpg",
+  "b": "Chính/A-337.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same wide drum performance, only lighting differs"
+ },
+ {
+  "id": "nia_m258",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0952.jpg",
+  "b": "Thắng Bồ/SEE_0010.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Same MCs, close-up vs wide shot"
+ },
+ {
+  "id": "nia_m259",
+  "set": "nia",
+  "a": "Chính/A-758.jpg",
+  "b": "Chính/A-760.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same wide flag dance formation, lighting differs"
+ },
+ {
+  "id": "nia_m260",
+  "set": "nia",
+  "a": "Chính/A-936.jpg",
+  "b": "Chính/A-950.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Same trio, closer shot vs wide with audience"
+ },
+ {
+  "id": "nia_m261",
+  "set": "nia",
+  "a": "Chính/A-869.jpg",
+  "b": "Chính/A-228.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different singers"
+ },
+ {
+  "id": "nia_m262",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0015.jpg",
+  "b": "Thắng Bồ/SEE_0010.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Same MCs, closer vs wide, different gestures"
+ },
+ {
+  "id": "nia_m263",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9382.jpg",
+  "b": "Thắng Bồ/SEE_9381.jpg",
+  "same": "yes",
+  "keep": "A",
+  "why": "Same empty venue view; B darker exposure"
+ },
+ {
+  "id": "nia_m264",
+  "set": "nia",
+  "a": "Chính/A-186.jpg",
+  "b": "Chính/A-178.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different pose and orientation"
+ },
+ {
+  "id": "nia_m265",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9396.jpg",
+  "b": "Thắng Bồ/SEE_9405.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Empty stage, closer vs much wider shot"
+ },
+ {
+  "id": "nia_m266",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9921.jpg",
+  "b": "Chính/A-186.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different angle and singing pose"
+ },
+ {
+  "id": "nia_m267",
+  "set": "nia",
+  "a": "Chính/A-542.jpg",
+  "b": "Chính/A-546.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different formation and shot size"
+ },
+ {
+  "id": "nia_m268",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1809.jpg",
+  "b": "Thắng Bồ/SEE_1769.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different audience people"
+ },
+ {
+  "id": "nia_m269",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0334.jpg",
+  "b": "Thắng Bồ/SEE_0311.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different drummers"
+ },
+ {
+  "id": "nia_m270",
+  "set": "nia",
+  "a": "Chính/A-982.jpg",
+  "b": "Chính/A-987.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same award group pose, minor framing shift"
+ },
+ {
+  "id": "nia_m271",
+  "set": "nia",
+  "a": "Chính/A-627.jpg",
+  "b": "Chính/A-628.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Solo vs duo, different people"
+ },
+ {
+  "id": "nia_m272",
+  "set": "nia",
+  "a": "Chính/A-826.jpg",
+  "b": "Chính/A-851.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Judges seated vs hands pressed together bowing"
+ },
+ {
+  "id": "nia_m273",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_9563.jpg",
+  "b": "Thắng Bồ/SEE_9561.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same empty stage view, slight framing shift"
+ },
+ {
+  "id": "nia_m274",
+  "set": "nia",
+  "a": "Chính/A-520.jpg",
+  "b": "Chính/A-519.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same singer wide shot, near-identical"
+ },
+ {
+  "id": "nia_m275",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1204.jpg",
+  "b": "Thắng Bồ/SEE_1206.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same guitarist pose, slight zoom difference"
+ },
+ {
+  "id": "nia_m276",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1673.jpg",
+  "b": "Thắng Bồ/SEE_1797.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different audience groups"
+ },
+ {
+  "id": "nia_m277",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0840.jpg",
+  "b": "Chính/A-419.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different performers"
+ },
+ {
+  "id": "nia_m278",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1066.jpg",
+  "b": "Thắng Bồ/SEE_1069.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different singing pose and angle"
+ },
+ {
+  "id": "nia_m279",
+  "set": "nia",
+  "a": "Chính/A-489.jpg",
+  "b": "Thắng Bồ/SEE_1132.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different performers"
+ },
+ {
+  "id": "nia_m280",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1367.jpg",
+  "b": "Thắng Bồ/SEE_1035.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Duo wide vs solo close-up"
+ },
+ {
+  "id": "nia_m281",
+  "set": "nia",
+  "a": "Chính/A-526.jpg",
+  "b": "Ảnh Visual các đội thi/OMD_8089.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Close vs wide, arm raised in B"
+ },
+ {
+  "id": "nia_m282",
+  "set": "nia",
+  "a": "Chính/A-543.jpg",
+  "b": "Thắng Bồ/SEE_0909.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Wide group vs close-up dancer, orientation"
+ },
+ {
+  "id": "nia_m283",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0001.jpg",
+  "b": "Thắng Bồ/SEE_0065.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different audience people and gestures"
+ },
+ {
+  "id": "nia_m284",
+  "set": "nia",
+  "a": "Chính/A-986.jpg",
+  "b": "Chính/A-985.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same award group pose, expressions fine in both"
+ },
+ {
+  "id": "nia_m285",
+  "set": "nia",
+  "a": "Chính/A-320.jpg",
+  "b": "Chính/A-317.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Portrait vs landscape orientation"
+ },
+ {
+  "id": "nia_m286",
+  "set": "nia",
+  "a": "Chính/A-316.jpg",
+  "b": "Chính/A-319.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Landscape vs portrait orientation"
+ },
+ {
+  "id": "nia_m287",
+  "set": "nia",
+  "a": "Chính/A-804.jpg",
+  "b": "Chính/A-803.jpg",
+  "same": "unsure",
+  "keep": null,
+  "why": "Same performers, fan dancers moved; choreography change unclear"
+ },
+ {
+  "id": "nia_m288",
+  "set": "nia",
+  "a": "Chính/A-992.jpg",
+  "b": "Chính/A-990.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and moment"
+ },
+ {
+  "id": "nia_m289",
+  "set": "nia",
+  "a": "Chính/A-438.jpg",
+  "b": "Chính/A-444.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different performers"
+ },
+ {
+  "id": "nia_m290",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_1566.jpg",
+  "b": "Thắng Bồ/SEE_1556.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different gesture and angle"
+ },
+ {
+  "id": "nia_m291",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0816.jpg",
+  "b": "Chính/A-515.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different people and place"
+ },
+ {
+  "id": "nia_m292",
+  "set": "nia",
+  "a": "Thắng Bồ/SEE_0707.jpg",
+  "b": "Thắng Bồ/SEE_1305.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different performers"
+ },
+ {
+  "id": "nia_m293",
+  "set": "nia",
+  "a": "Ảnh Visual các đội thi/OMD_8052.jpg",
+  "b": "Chính/A-524.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same singer same pose, framing and lighting shift"
+ },
+ {
+  "id": "nia_m294",
+  "set": "nia",
+  "a": "Chính/A-128.jpg",
+  "b": "Chính/A-129.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Arms overhead vs arms spread"
+ },
+ {
+  "id": "nia_m295",
+  "set": "nia",
+  "a": "Chính/A-974.jpg",
+  "b": "Chính/A-979.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different award moment and people"
+ },
+ {
+  "id": "nia_m296",
+  "set": "nia",
+  "a": "Chính/A-736.jpg",
+  "b": "Chính/A-734.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different formation, backdrop and shot size"
+ },
+ {
+  "id": "nia_m297",
+  "set": "nia",
+  "a": "Chính/A-49.jpg",
+  "b": "Chính/A-40.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different posing people"
+ },
+ {
+  "id": "nia_m298",
+  "set": "nia",
+  "a": "Chính/A-642.jpg",
+  "b": "Thắng Bồ/SEE_1116.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "Different formation and angle"
+ },
+ {
+  "id": "nia_m299",
+  "set": "nia",
+  "a": "Chính/A-952.jpg",
+  "b": "Chính/A-951.jpg",
+  "same": "yes",
+  "keep": "either",
+  "why": "Same three people same pose, near-identical"
  }
 ]

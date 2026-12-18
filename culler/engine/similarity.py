@@ -340,6 +340,16 @@ def _sim_matrix(feats: list[dict]) -> np.ndarray:
 
 
 def build_groups(feats: list[dict], s: Settings) -> list[dict]:
+    """(bọc) Ma trận nhỏ (256x64) chạy 1 luồng BLAS nhanh hơn ~40 lần so với để BLAS tự chia luồng."""
+    try:
+        from threadpoolctl import threadpool_limits
+    except ImportError:
+        return _build_groups(feats, s)
+    with threadpool_limits(1):
+        return _build_groups(feats, s)
+
+
+def _build_groups(feats: list[dict], s: Settings) -> list[dict]:
     """Gom ảnh cùng cảnh trên toàn thư mục, CHỈ theo nội dung (không giờ chụp, tên hay thứ tự file).
 
     Hai ảnh "cùng cảnh" (pair_ok) khi không có khác biệt chắc chắn (đổi khung, người khác,
