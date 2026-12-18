@@ -315,9 +315,12 @@ def same_subjects(a: dict, b: dict) -> bool:
 
 
 NEIGHBORS = 40
-LINKAGE = "complete"      # "complete": mọi cặp chéo cùng cảnh; "average": xác suất trung bình + phủ quyết
-AVG_PROB = 0.6
-VETO_PROB = 0.2
+# Ghép 2 nhóm: cặp nối phải "cùng cảnh"; xác suất TRUNG BÌNH mọi cặp chéo >= AVG_PROB và không cặp
+# nào < VETO_PROB (chắc chắn khác: người khác, đổi cử chỉ). Chọn trên 374 cặp duyệt bằng mắt:
+# khớp 89.6% ở phần giữ riêng (complete linkage: 84-88%, chuỗi dài như khay lễ bị chặt vụn).
+LINKAGE = "average"
+AVG_PROB = 0.5
+VETO_PROB = 0.3
 
 
 from . import pairmodel  # noqa: E402  (pairmodel dùng các hàm ở trên)
@@ -420,12 +423,12 @@ def build_groups(feats: list[dict], s: Settings) -> list[dict]:
             if ok and tot / len(cross) < AVG_PROB:
                 ok = False
         else:
-          for a, b in cross:
-            same, d = pair_ok(a, b)
-            if not same:
-                ok = False
-                break
-            dup = dup and d
+            for a, b in cross:
+                same, d = pair_ok(a, b)
+                if not same:
+                    ok = False
+                    break
+                dup = dup and d
         if not ok:
             failed.add(sig)
             continue

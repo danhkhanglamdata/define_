@@ -34,7 +34,7 @@
   2.56382
  ],
  "intercept": -14.74179,
- "threshold": 0.7,
+ "threshold": 0.5,
  "pairs": 368,
  "C": 10.0
 }

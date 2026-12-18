@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from culler.engine import pairmodel  # noqa: E402
 
 C = 10.0
-THRESHOLD = 0.7      # ưu tiên ít gộp nhầm (mất ảnh) hơn tách nhầm (thừa ảnh)
+THRESHOLD = 0.5      # ngưỡng cặp nối; cả nhóm còn qua bước trung bình + phủ quyết (similarity.py)
 
 
 def fit(X, y):
