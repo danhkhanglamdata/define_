@@ -189,7 +189,7 @@ def _hard_diff(a: dict, b: dict) -> str:
 
 
 def _soft_diff(a: dict, b: dict) -> str:
-    """Khác biệt có thể chỉ là người phía sau / vật cầm trên tay / máy xê dịch."""
+    """Khác biệt có thể chỉ là người phía sau / máy xê dịch."""
     if people_changed(a, b):
         return "số người khác nhau"
     for x, y in ((a, b), (b, a)):
@@ -212,14 +212,15 @@ def compare(a: dict, b: dict) -> dict:
 # Gom nhóm CHỈ theo nội dung ảnh, trên toàn bộ thư mục. KHÔNG dùng thời gian chụp
 # (user: tên file / giờ chụp / thứ tự không được quyết định 2 ảnh có cùng cảnh hay không).
 # ngưỡng giống tổng thể: Settings.similar_threshold (0.85)
-# Cùng nhân vật chính, cùng chỗ đứng, chỉ đổi đồ trên tay / người phía sau (vd. bố mẹ đỡ lần lượt
-# từng khay lễ): user coi là CÙNG cảnh, giữ 1 ảnh. Nhận theo mặt người chính thay vì cả khung hình.
+# Đường dự phòng khi không có mô hình cặp: cùng nhân vật chính, cùng chỗ đứng, chỉ đổi người phía sau.
+# (Đổi vật cầm trên tay, vd. bê lần lượt từng lẵng/mâm lễ = KHÁC cảnh: mô hình cặp học điều này.)
+# Nhận theo mặt người chính thay vì cả khung hình.
 SUBJECT_SIM = 0.70        # cặp nối 2 nhóm (đường 'cùng nhân vật') phải cùng bối cảnh rõ
 SUBJECT_FLOOR = 0.55      # mọi cặp chéo trong nhóm gộp cũng không được khác bối cảnh hẳn
 SUBJECT_PX = 0.75         # nhân vật chính = mặt >= 75% mặt lớn nhất
 SUBJECT_ID = ID_SAME      # SFace: cùng một người
 SUBJECT_LIMBS = [3, 4, 9, 10, 11, 12]   # khuỷu, gối, cổ chân (đơn vị: bề rộng vai)
-SUBJECT_WRISTS = [5, 6]   # cổ tay: cho lệch nhiều hơn (đỡ khay to/nhỏ) nhưng giơ ngón cái / tạo dáng tay = khác
+SUBJECT_WRISTS = [5, 6]   # cổ tay: cho lệch nhiều hơn (máy xê dịch) nhưng giơ ngón cái / tạo dáng tay = khác
 WRIST_DIFF = 1.2
 SUBJECT_SCALE = 1.3       # cỡ mặt (khoảng cách máy) gần như không đổi
 
@@ -307,8 +308,8 @@ def _same_subjects_dir(a: dict, b: dict) -> bool:
 
 def same_subjects(a: dict, b: dict) -> bool:
     """Cùng (các) nhân vật chính — nhận theo khuôn mặt — cùng tư thế, cỡ gần như nhau.
-    Vị trí trong khung được phép đổi (máy xê dịch / người bước sang), vật cầm trên tay và
-    người nhỏ phía sau được bỏ qua. Xét cả 2 chiều; không chắc thì False (tách)."""
+    Vị trí trong khung được phép đổi (máy xê dịch / người bước sang), người nhỏ phía sau được
+    bỏ qua. (Đường dự phòng; mô hình cặp còn tách khi đổi vật cầm trên tay.) Xét cả 2 chiều; không chắc thì False (tách)."""
     if (a.get("aspect", 1.0) > 1.05) != (b.get("aspect", 1.0) > 1.05):
         return False
     return _same_subjects_dir(a, b) and _same_subjects_dir(b, a)
@@ -316,8 +317,8 @@ def same_subjects(a: dict, b: dict) -> bool:
 
 NEIGHBORS = 40
 # Ghép 2 nhóm: cặp nối phải "cùng cảnh"; xác suất TRUNG BÌNH mọi cặp chéo >= AVG_PROB và không cặp
-# nào < VETO_PROB (chắc chắn khác: người khác, đổi cử chỉ). Chọn trên 806 cặp duyệt bằng mắt
-# (3 album: cưới, điện thoại, sự kiện sân khấu), 5 cách chia: khớp 90.0% +- 0.8 ở phần giữ riêng.
+# nào < VETO_PROB (chắc chắn khác: người khác, đổi cử chỉ, đổi vật cầm). Chọn trên 901 cặp duyệt bằng mắt
+# (3 album: cưới, điện thoại, sự kiện sân khấu), 5 cách chia: khớp 91.1% +- 0.9 ở phần giữ riêng.
 LINKAGE = "average"
 AVG_PROB = 0.5
 VETO_PROB = 0.2
@@ -355,7 +356,7 @@ def _build_groups(feats: list[dict], s: Settings) -> list[dict]:
     Hai ảnh "cùng cảnh" (pair_ok) khi không có khác biệt chắc chắn (đổi khung, người khác,
     đổi tư thế) và:
       - giống tổng thể >= similar_threshold và không khác nội dung chi tiết, hoặc
-      - cùng nhân vật chính, cùng tư thế (bỏ qua vật cầm tay / người phía sau / máy xê dịch).
+      - cùng nhân vật chính, cùng tư thế, cùng vật cầm tay (bỏ qua người phía sau / máy xê dịch).
     Ghép nhóm theo cặp giống nhất trước; hai nhóm chỉ được ghép khi MỌI cặp chéo đều cùng cảnh
     (complete linkage) -> không nối dây A~B~C khi A khác C. Phân vân thì tách."""
     n = len(feats)

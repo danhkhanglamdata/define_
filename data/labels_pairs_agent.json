@@ -751,9 +751,9 @@
   "set": "psc",
   "a": "DSC03426.jpg",
   "b": "DSC03417.jpg",
-  "same": "yes",
-  "keep": "either",
-  "why": "same parents and pose, different tray; both fine"
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene (relabeled)"
  },
  {
   "id": "p084",
@@ -904,9 +904,9 @@
   "set": "psc",
   "a": "DSC03409.jpg",
   "b": "DSC03417.jpg",
-  "same": "yes",
-  "keep": "either",
-  "why": "same parents gift-tray pose, different tray; both fine"
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene (relabeled)"
  },
  {
   "id": "p101",
@@ -958,9 +958,9 @@
   "set": "psc",
   "a": "DSC03402.jpg",
   "b": "DSC03425.jpg",
-  "same": "yes",
-  "keep": "either",
-  "why": "same parents gift-tray pose, different tray"
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene (relabeled)"
  },
  {
   "id": "p107",
@@ -1021,9 +1021,9 @@
   "set": "psc",
   "a": "DSC03402.jpg",
   "b": "DSC03422.jpg",
-  "same": "yes",
-  "keep": "either",
-  "why": "same parents gift-tray pose, different tray"
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene (relabeled)"
  },
  {
   "id": "p114",
@@ -1120,9 +1120,9 @@
   "set": "psc",
   "a": "DSC03407.jpg",
   "b": "DSC03406.jpg",
-  "same": "yes",
-  "keep": "A",
-  "why": "B father eyes looking down; A both at camera"
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene (relabeled)"
  },
  {
   "id": "p125",
@@ -1219,9 +1219,9 @@
   "set": "psc",
   "a": "DSC03412.jpg",
   "b": "DSC03404.jpg",
-  "same": "yes",
-  "keep": "B",
-  "why": "same parents tray pose; A father looks off to side"
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene (relabeled)"
  },
  {
   "id": "p136",
@@ -2695,9 +2695,9 @@
   "set": "psc",
   "a": "DSC03413.jpg",
   "b": "DSC03405.jpg",
-  "same": "yes",
-  "keep": "B",
-  "why": "Same parents with different gift tray; B woman faces camera, A both look away"
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene (relabeled)"
  },
  {
   "id": "p300",
@@ -7414,5 +7414,860 @@
   "same": "yes",
   "keep": "either",
   "why": "Same three people same pose, near-identical"
+ },
+ {
+  "id": "tray000",
+  "set": "psc",
+  "a": "DSC03401.jpg",
+  "b": "DSC03402.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray001",
+  "set": "psc",
+  "a": "DSC03401.jpg",
+  "b": "DSC03403.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray002",
+  "set": "psc",
+  "a": "DSC03401.jpg",
+  "b": "DSC03404.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray003",
+  "set": "psc",
+  "a": "DSC03401.jpg",
+  "b": "DSC03405.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray004",
+  "set": "psc",
+  "a": "DSC03401.jpg",
+  "b": "DSC03406.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray005",
+  "set": "psc",
+  "a": "DSC03402.jpg",
+  "b": "DSC03403.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray006",
+  "set": "psc",
+  "a": "DSC03402.jpg",
+  "b": "DSC03405.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray007",
+  "set": "psc",
+  "a": "DSC03403.jpg",
+  "b": "DSC03404.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray008",
+  "set": "psc",
+  "a": "DSC03403.jpg",
+  "b": "DSC03405.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray009",
+  "set": "psc",
+  "a": "DSC03403.jpg",
+  "b": "DSC03406.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray010",
+  "set": "psc",
+  "a": "DSC03403.jpg",
+  "b": "DSC03407.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray011",
+  "set": "psc",
+  "a": "DSC03403.jpg",
+  "b": "DSC03408.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray012",
+  "set": "psc",
+  "a": "DSC03403.jpg",
+  "b": "DSC03409.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray013",
+  "set": "psc",
+  "a": "DSC03403.jpg",
+  "b": "DSC03410.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray014",
+  "set": "psc",
+  "a": "DSC03404.jpg",
+  "b": "DSC03405.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray015",
+  "set": "psc",
+  "a": "DSC03404.jpg",
+  "b": "DSC03406.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray016",
+  "set": "psc",
+  "a": "DSC03404.jpg",
+  "b": "DSC03408.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray017",
+  "set": "psc",
+  "a": "DSC03405.jpg",
+  "b": "DSC03406.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray018",
+  "set": "psc",
+  "a": "DSC03405.jpg",
+  "b": "DSC03407.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray019",
+  "set": "psc",
+  "a": "DSC03406.jpg",
+  "b": "DSC03408.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray020",
+  "set": "psc",
+  "a": "DSC03406.jpg",
+  "b": "DSC03409.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray021",
+  "set": "psc",
+  "a": "DSC03407.jpg",
+  "b": "DSC03408.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray022",
+  "set": "psc",
+  "a": "DSC03407.jpg",
+  "b": "DSC03409.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray023",
+  "set": "psc",
+  "a": "DSC03407.jpg",
+  "b": "DSC03410.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray024",
+  "set": "psc",
+  "a": "DSC03407.jpg",
+  "b": "DSC03411.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray025",
+  "set": "psc",
+  "a": "DSC03407.jpg",
+  "b": "DSC03412.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray026",
+  "set": "psc",
+  "a": "DSC03407.jpg",
+  "b": "DSC03413.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray027",
+  "set": "psc",
+  "a": "DSC03407.jpg",
+  "b": "DSC03414.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray028",
+  "set": "psc",
+  "a": "DSC03408.jpg",
+  "b": "DSC03409.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray029",
+  "set": "psc",
+  "a": "DSC03408.jpg",
+  "b": "DSC03410.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray030",
+  "set": "psc",
+  "a": "DSC03408.jpg",
+  "b": "DSC03412.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray031",
+  "set": "psc",
+  "a": "DSC03408.jpg",
+  "b": "DSC03413.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray032",
+  "set": "psc",
+  "a": "DSC03409.jpg",
+  "b": "DSC03410.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray033",
+  "set": "psc",
+  "a": "DSC03409.jpg",
+  "b": "DSC03412.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray034",
+  "set": "psc",
+  "a": "DSC03409.jpg",
+  "b": "DSC03413.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray035",
+  "set": "psc",
+  "a": "DSC03410.jpg",
+  "b": "DSC03414.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray036",
+  "set": "psc",
+  "a": "DSC03411.jpg",
+  "b": "DSC03412.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray037",
+  "set": "psc",
+  "a": "DSC03411.jpg",
+  "b": "DSC03413.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray038",
+  "set": "psc",
+  "a": "DSC03411.jpg",
+  "b": "DSC03414.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray039",
+  "set": "psc",
+  "a": "DSC03411.jpg",
+  "b": "DSC03415.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray040",
+  "set": "psc",
+  "a": "DSC03411.jpg",
+  "b": "DSC03416.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray041",
+  "set": "psc",
+  "a": "DSC03411.jpg",
+  "b": "DSC03417.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray042",
+  "set": "psc",
+  "a": "DSC03411.jpg",
+  "b": "DSC03418.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray043",
+  "set": "psc",
+  "a": "DSC03412.jpg",
+  "b": "DSC03414.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray044",
+  "set": "psc",
+  "a": "DSC03412.jpg",
+  "b": "DSC03417.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray045",
+  "set": "psc",
+  "a": "DSC03413.jpg",
+  "b": "DSC03414.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray046",
+  "set": "psc",
+  "a": "DSC03413.jpg",
+  "b": "DSC03415.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray047",
+  "set": "psc",
+  "a": "DSC03413.jpg",
+  "b": "DSC03417.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray048",
+  "set": "psc",
+  "a": "DSC03414.jpg",
+  "b": "DSC03415.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray049",
+  "set": "psc",
+  "a": "DSC03414.jpg",
+  "b": "DSC03417.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray050",
+  "set": "psc",
+  "a": "DSC03414.jpg",
+  "b": "DSC03418.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray051",
+  "set": "psc",
+  "a": "DSC03415.jpg",
+  "b": "DSC03416.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray052",
+  "set": "psc",
+  "a": "DSC03415.jpg",
+  "b": "DSC03417.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray053",
+  "set": "psc",
+  "a": "DSC03415.jpg",
+  "b": "DSC03418.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray054",
+  "set": "psc",
+  "a": "DSC03415.jpg",
+  "b": "DSC03419.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray055",
+  "set": "psc",
+  "a": "DSC03415.jpg",
+  "b": "DSC03420.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray056",
+  "set": "psc",
+  "a": "DSC03415.jpg",
+  "b": "DSC03421.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray057",
+  "set": "psc",
+  "a": "DSC03415.jpg",
+  "b": "DSC03422.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray058",
+  "set": "psc",
+  "a": "DSC03416.jpg",
+  "b": "DSC03417.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray059",
+  "set": "psc",
+  "a": "DSC03416.jpg",
+  "b": "DSC03418.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray060",
+  "set": "psc",
+  "a": "DSC03416.jpg",
+  "b": "DSC03420.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray061",
+  "set": "psc",
+  "a": "DSC03416.jpg",
+  "b": "DSC03421.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray062",
+  "set": "psc",
+  "a": "DSC03417.jpg",
+  "b": "DSC03418.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray063",
+  "set": "psc",
+  "a": "DSC03417.jpg",
+  "b": "DSC03422.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray064",
+  "set": "psc",
+  "a": "DSC03417.jpg",
+  "b": "DSC03423.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray065",
+  "set": "psc",
+  "a": "DSC03418.jpg",
+  "b": "DSC03419.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray066",
+  "set": "psc",
+  "a": "DSC03418.jpg",
+  "b": "DSC03420.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray067",
+  "set": "psc",
+  "a": "DSC03418.jpg",
+  "b": "DSC03421.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray068",
+  "set": "psc",
+  "a": "DSC03419.jpg",
+  "b": "DSC03420.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray069",
+  "set": "psc",
+  "a": "DSC03419.jpg",
+  "b": "DSC03422.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray070",
+  "set": "psc",
+  "a": "DSC03419.jpg",
+  "b": "DSC03423.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray071",
+  "set": "psc",
+  "a": "DSC03419.jpg",
+  "b": "DSC03424.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray072",
+  "set": "psc",
+  "a": "DSC03420.jpg",
+  "b": "DSC03421.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray073",
+  "set": "psc",
+  "a": "DSC03420.jpg",
+  "b": "DSC03422.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray074",
+  "set": "psc",
+  "a": "DSC03420.jpg",
+  "b": "DSC03423.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray075",
+  "set": "psc",
+  "a": "DSC03420.jpg",
+  "b": "DSC03424.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray076",
+  "set": "psc",
+  "a": "DSC03420.jpg",
+  "b": "DSC03426.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray077",
+  "set": "psc",
+  "a": "DSC03420.jpg",
+  "b": "DSC03427.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray078",
+  "set": "psc",
+  "a": "DSC03421.jpg",
+  "b": "DSC03422.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray079",
+  "set": "psc",
+  "a": "DSC03421.jpg",
+  "b": "DSC03423.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray080",
+  "set": "psc",
+  "a": "DSC03421.jpg",
+  "b": "DSC03424.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray081",
+  "set": "psc",
+  "a": "DSC03421.jpg",
+  "b": "DSC03427.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray082",
+  "set": "psc",
+  "a": "DSC03422.jpg",
+  "b": "DSC03423.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray083",
+  "set": "psc",
+  "a": "DSC03422.jpg",
+  "b": "DSC03424.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray084",
+  "set": "psc",
+  "a": "DSC03422.jpg",
+  "b": "DSC03425.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray085",
+  "set": "psc",
+  "a": "DSC03422.jpg",
+  "b": "DSC03426.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray086",
+  "set": "psc",
+  "a": "DSC03422.jpg",
+  "b": "DSC03427.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray087",
+  "set": "psc",
+  "a": "DSC03423.jpg",
+  "b": "DSC03425.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray088",
+  "set": "psc",
+  "a": "DSC03423.jpg",
+  "b": "DSC03426.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray089",
+  "set": "psc",
+  "a": "DSC03423.jpg",
+  "b": "DSC03427.jpg",
+  "same": "no",
+  "keep": null,
+  "why": "same parents and pose but holding a different gift basket/tray = different scene"
+ },
+ {
+  "id": "tray090",
+  "set": "psc",
+  "a": "DSC03424.jpg",
+  "b": "DSC03425.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray091",
+  "set": "psc",
+  "a": "DSC03424.jpg",
+  "b": "DSC03426.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray092",
+  "set": "psc",
+  "a": "DSC03425.jpg",
+  "b": "DSC03426.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray093",
+  "set": "psc",
+  "a": "DSC03425.jpg",
+  "b": "DSC03427.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
+ },
+ {
+  "id": "tray094",
+  "set": "psc",
+  "a": "DSC03426.jpg",
+  "b": "DSC03427.jpg",
+  "same": "yes",
+  "keep": null,
+  "why": "same parents, same pose, same gift basket"
  }
 ]

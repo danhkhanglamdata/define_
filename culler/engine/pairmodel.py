@@ -1,8 +1,9 @@
 """Mô hình "2 ảnh có cùng cảnh không" học từ các cặp ảnh đã được duyệt bằng mắt.
 
-Định nghĩa của user: CÙNG người chính, CÙNG chỗ, CÙNG tư thế -> chỉ giữ 1 ảnh. Bỏ qua: máy xê dịch,
-người bước lệch trong khung, vật cầm tay đổi (khay lễ), người phía sau, nét mặt (chớp/cười).
+Định nghĩa của user: CÙNG người chính, CÙNG chỗ, CÙNG tư thế, CÙNG vật đang cầm -> chỉ giữ 1 ảnh.
+Bỏ qua: máy xê dịch, người bước lệch trong khung, người phía sau, nét mặt (chớp/cười).
 Khác: người chính khác / thêm bớt, đổi cử chỉ (thả tim, che miệng, giơ ngón cái, cúi lạy...),
+đổi vật cầm trên tay (bố mẹ bê lần lượt từng lẵng/mâm lễ: mỗi lẵng là 1 cảnh),
 đổi chỗ/phông, ngang <-> dọc, cảnh rộng <-> cận.
 
 Mọi số đo đều ĐỐI XỨNG (xét cả 2 chiều) và chỉ dựa vào nội dung ảnh.
