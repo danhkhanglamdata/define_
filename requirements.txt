@@ -2,6 +2,7 @@ mediapipe
 opencv-python-headless
 numpy
 threadpoolctl
+psutil
 pillow
 imagehash
 scikit-image
