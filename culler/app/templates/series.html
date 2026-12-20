@@ -1,0 +1,276 @@
+{% extends "base.html" %}
+{% block title %}Photo Culler – Lọc thêm theo chuỗi{% endblock %}
+{% block head %}
+<style>
+  .bar { position:sticky; top:49px; z-index:1; display:flex; gap:12px; align-items:center; flex-wrap:wrap; background:#111; padding:8px 0 10px; border-bottom:1px solid var(--line); margin-bottom:12px; }
+  .bar .count { font-size:18px; font-weight:700; color:#fff; }
+  .seg button.on { background:var(--acc); color:#000; border-color:var(--acc); }
+  .warnbox { background:var(--warn); color:#000; padding:8px 12px; border-radius:8px; margin-bottom:12px; }
+  .srow { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:10px; }
+  .srow h4 { margin:0 0 6px; font-weight:600; color:#bbb; font-size:13px; }
+  .srow h4 .w { color:var(--warn); }
+  .strip { display:flex; gap:6px; align-items:flex-start; overflow-x:auto; padding-bottom:4px; }
+  .sg { display:flex; gap:4px; }
+  .sep { width:3px; align-self:stretch; background:#555; border-radius:2px; margin:0 4px; flex:none; }
+  .sep.weak { background:none; border-left:3px dashed var(--warn); width:0; position:relative; }
+  .sep.weak::after { content:"⚠"; position:absolute; top:-4px; left:-9px; color:var(--warn); font-size:13px; }
+  .ph { position:relative; flex:none; width:150px; }
+  .ph img { width:150px; height:112px; object-fit:cover; border-radius:5px; border:3px solid transparent; background:#000; display:block; cursor:pointer; }
+  .ph.keep img { border-color:var(--ok); }
+  .ph.drop img { opacity:.33; }
+  .ph .rk { position:absolute; top:4px; left:4px; background:var(--ok); color:#000; font-weight:700; font-size:11px; padding:0 6px; border-radius:8px; }
+  .ph .pin { position:absolute; top:4px; right:4px; font-size:13px; }
+  .ph .nt { font-size:11px; color:#999; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ph .nt a { color:var(--acc); cursor:pointer; }
+  .ph .bad { color:var(--bad); }
+  .ph .acts { display:none; position:absolute; bottom:22px; left:3px; right:3px; gap:3px; justify-content:center; }
+  .ph:hover .acts { display:flex; }
+  .acts button { padding:2px 6px; font-size:11px; background:rgba(0,0,0,.8); }
+  .ph.hl img { outline:3px solid var(--acc); }
+  #tip { position:fixed; z-index:10; display:none; background:#000; border:1px solid var(--line); border-radius:8px; padding:8px 10px; width:300px; font-size:12px; pointer-events:none; }
+  #tip .cr { display:flex; align-items:center; gap:6px; margin:1px 0; }
+  #tip .cr span:first-child { width:90px; color:#aaa; }
+  #tip .cr i { display:block; height:8px; border-radius:2px; }
+  #tip .pos { background:var(--ok); } #tip .neg { background:var(--bad); }
+  .queue { background:var(--card); border:1px solid var(--warn); border-radius:8px; padding:10px; margin-bottom:12px; }
+  .qp { display:flex; gap:10px; align-items:center; margin:6px 0; }
+  .qp img { width:180px; height:135px; object-fit:cover; border-radius:5px; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:20; display:none; align-items:center; justify-content:center; }
+  .modal > div { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; max-width:900px; max-height:85vh; overflow:auto; }
+  .cand { display:flex; gap:10px; align-items:center; border-bottom:1px solid var(--line); padding:6px 0; }
+  .cand img { width:140px; height:105px; object-fit:cover; border-radius:5px; }
+  .up { color:var(--ok); } .dn { color:var(--bad); }
+</style>
+{% endblock %}
+{% block body %}
+<main>
+  <div class="bar">
+    <span class="seg"><button id="v-filter">Lọc mạnh hơn</button><button id="v-topn">Chọn N ảnh đẹp</button></span>
+    <span class="count" id="count"></span>
+    <span id="nbox" style="display:none">N = <b id="nval"></b> <input type="range" id="nslider" min="1" max="1" style="width:220px; vertical-align:middle"></span>
+    <select id="show">
+      <option value="all">Hiện tất cả</option>
+      <option value="keep">Chỉ ảnh giữ</option>
+      <option value="missing">Chuỗi/người không có ảnh</option>
+      <option value="faults">Ảnh lỗi</option>
+      <option value="close">Khó chọn</option>
+    </select>
+    <button class="ghost" id="reset">Khôi phục tất cả</button>
+    <a href="/"><button class="ghost">Về trang chủ</button></a>
+    <span class="stats" id="msg"></span>
+  </div>
+  <div id="stale" class="warnbox" style="display:none">⚠ Kết quả tầng 1 đã thay đổi nên kết quả dưới đây đã cũ. Hãy về trang chủ bấm “Lọc lại” / “Chọn” lại. Các ảnh bạn đã ghim/giữ/bỏ vẫn được giữ.</div>
+  <div id="l3" class="warnbox" style="display:none">⚠ Mức Rất mạnh: mỗi chuỗi chỉ giữ 1 ảnh, có thể bỏ sót người.</div>
+  <p class="stats" id="sumline"></p>
+  <div id="queue"></div>
+  <div id="missing"></div>
+  <div id="rows"><p class="stats">Đang tải…</p></div>
+</main>
+<div id="tip"></div>
+<div class="modal" id="swap"><div><h3 style="margin-top:0">⇄ Đổi ảnh</h3><div id="swaplist"></div><p><button class="ghost" id="swapclose">Đóng</button></p></div></div>
+{% endblock %}
+{% block script %}
+<script>
+const CRIT = {size:"chủ thể to", face:"mặt rõ", expr:"biểu cảm", gest:"động tác", group:"cả nhóm", pcov:"đủ người",
+  sharp:"nét", expo:"phơi sáng", aes:"thẩm mỹ", cut:"bị cắt", intr:"người chen", occl:"bị che"};
+const crit = k => CRIT[k] || (k.startsWith("kind_") ? "loại: " + k.slice(5) : k);
+let D = null, view = new URLSearchParams(location.search).get("view") || "filter", N = 0;
+const show0 = new URLSearchParams(location.search).get("show");
+if (show0) $("#show").value = show0;
+const img = (id, s=240) => `/img?p=${encodeURIComponent(D.items[id].file)}&s=${s}`;
+const nm = id => id && D.items[id] ? D.items[id].name : "";
+
+function sel(id) {
+  const it = D.items[id];
+  if (view === "topn") return it.rank != null && it.rank <= N;
+  return !!it.keep;
+}
+async function load() {
+  try { D = await api("/api/series?view=" + view); }
+  catch (e) { $("#rows").innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+  if (view === "topn" && !D.topn) { $("#rows").innerHTML = `<p class="stats">Chưa chạy “Chọn N ảnh đẹp”. Hãy về trang chủ.</p>`; return; }
+  if (view === "filter" && !D.filter) { $("#rows").innerHTML = `<p class="stats">Chưa chạy “Lọc mạnh hơn”. Hãy về trang chủ.</p>`; return; }
+  if (view === "topn") {
+    N = D.topn.n;
+    $("#nslider").max = Math.max(1, D.topn.order.length); $("#nslider").value = N;
+  }
+  render();
+}
+function counts() {
+  const ids = Object.keys(D.items);
+  const k = ids.filter(sel).length;
+  $("#count").textContent = `Đang giữ ${k} ảnh` + ` / ${ids.length}`;
+  if (view === "topn") $("#nval").textContent = N;
+}
+function render() {
+  $("#v-filter").classList.toggle("on", view === "filter"); $("#v-topn").classList.toggle("on", view === "topn");
+  $("#nbox").style.display = view === "topn" ? "inline" : "none";
+  $("#stale").style.display = D.stale ? "block" : "none";
+  $("#l3").style.display = view === "filter" && D.filter && D.filter.level === 3 ? "block" : "none";
+  counts();
+  const show = $("#show").value;
+  if (view === "filter") {
+    const f = D.filter;
+    $("#sumline").textContent = `Mức ${f.level} (${D.level_names[f.level]}): còn ${f.kept} / ${f.total} ảnh` + (f.drop_rejects ? " · đã bỏ ảnh lỗi" : "");
+  } else {
+    $("#sumline").textContent = sumTopn();
+  }
+  renderQueue();
+  renderMissing(show);
+  const out = [];
+  for (const s of D.series) {
+    const all = s.subgroups.flatMap(g => g.members);
+    const has = all.some(sel);
+    if (show === "missing" && has) continue;
+    if (show === "keep" && !has) continue;
+    const weak = new Set((s.weak_links || []).map(w => w[0] + "|" + w[1]));
+    let html = "", prev = null, nshown = 0;
+    for (const g of s.subgroups) {
+      const ms = g.members.filter(id => {
+        const it = D.items[id];
+        if (show === "keep") return sel(id);
+        if (show === "faults") return (it.faults && it.faults.length) || it.reject;
+        if (show === "close") return it.close;
+        return true;
+      });
+      if (!ms.length) { prev = g.id; continue; }
+      if (nshown) html += `<div class="sep ${prev && (weak.has(prev + "|" + g.id) || weak.has(g.id + "|" + prev)) ? "weak" : ""}" title="${prev && (weak.has(prev + "|" + g.id) || weak.has(g.id + "|" + prev)) ? "Nối yếu: có thể là hai chuỗi khác nhau" : "Nhóm nhỏ khác"}"></div>`;
+      html += `<div class="sg">${ms.map(card).join("")}</div>`;
+      prev = g.id; nshown++;
+    }
+    if (!nshown) continue;
+    const k = all.filter(sel).length;
+    const w = (s.weak_links || []).length ? ` <span class="w" title="Chuỗi có chỗ nối yếu (vạch đứt): máy không chắc đây là một chuỗi">⚠ nối yếu</span>` : "";
+    out.push(`<div class="srow"><h4>Chuỗi ${esc(s.id)} · ${s.subgroups.length} nhóm nhỏ · ${all.length} ảnh · giữ ${k}${s.persons.length ? ` · ${s.persons.length} người chính` : ""}${w}${k ? "" : ' · <span class="bad" style="color:var(--bad)">không có ảnh nào</span>'}</h4><div class="strip">${html}</div></div>`);
+  }
+  $("#rows").innerHTML = out.join("") || `<p class="stats">Không có ảnh nào khớp bộ lọc.</p>`;
+}
+function sumTopn() {
+  const ids = D.topn.order.slice(0, N);
+  const ser = new Set(ids.map(i => D.items[i].series)), per = new Set(ids.flatMap(i => D.items[i].persons));
+  const allP = Object.keys(D.persons).length, miss = allP - per.size;
+  return `Đã chọn ${ids.length}/${Object.keys(D.items).length} ảnh · có ảnh ở ${ser.size}/${D.series.length} chuỗi (ước tính) · ${per.size}/${allP} người chính` + (miss ? ` · ${miss} người chưa có ảnh ▸` : "");
+}
+function card(id) {
+  const it = D.items[id], s = sel(id);
+  let note = "";
+  if (view === "filter") {
+    if (!s && it.replaced_by) note = `→ <a data-go="${it.replaced_by}">${esc(nm(it.replaced_by))}</a>`;
+    else if (!s) note = esc(it.reason || "bỏ");
+    else note = esc(it.name);
+  } else {
+    if (!s && it.represented_by) note = `→ <a data-go="${it.represented_by}">${esc(nm(it.represented_by))}</a>`;
+    else note = esc(it.name);
+  }
+  const bad = (it.faults && it.faults.length) || it.reject ? ` <span class="bad">●</span>` : "";
+  let acts = "";
+  if (view === "filter") {
+    acts = s ? `<button data-a="drop">Bỏ</button>` : `<button data-a="keep">Giữ</button>`;
+    const best = D.items[id].subgroup && Object.keys(D.items).find(o => o !== id && D.items[o].subgroup === it.subgroup && sel(o));
+    if (!s && best) acts += `<button data-a="best" data-old="${best}">Làm đại diện</button>`;
+  } else {
+    acts = (it.pinned ? `<button data-a="unpin">Bỏ ghim</button>` : `<button data-a="pin">⭐ Ghim</button>`)
+         + (it.banned ? `<button data-a="unban">Lấy lại</button>` : `<button data-a="ban">✕ Không lấy</button>`)
+         + (s ? `<button data-a="swap">⇄ Đổi</button>` : "");
+  }
+  return `<div class="ph ${s ? "keep" : "drop"}" id="ph-${id}" data-id="${id}">
+    <img loading="lazy" src="${img(id)}" alt="">
+    ${view === "topn" && it.rank != null && s ? `<span class="rk">${it.rank}</span>` : ""}
+    ${it.pinned ? `<span class="pin">⭐</span>` : it.banned ? `<span class="pin">✕</span>` : it.manual ? `<span class="pin" title="Ảnh bạn đã chọn tay ở tầng 1">✋</span>` : ""}
+    <div class="acts">${acts}</div>
+    <div class="nt">${note}${bad}</div></div>`;
+}
+function renderQueue() {
+  if (view !== "filter" || !D.queue.length || $("#show").value !== "all" && $("#show").value !== "close") { $("#queue").innerHTML = ""; return; }
+  $("#queue").innerHTML = `<div class="queue"><b>Cần bạn xem: có phải cùng người/cùng lúc?</b> <span class="stats">(${D.queue.length} cặp; máy không chắc nên đang giữ cả hai)</span>` +
+    D.queue.slice(0, 5).map(q => `<div class="qp" data-a="${q.a}" data-b="${q.b}"><img src="${img(q.a, 320)}"><img src="${img(q.b, 320)}">
+      <div><div class="stats">Máy đoán: ${Math.round(q.p * 100)}% cùng</div>
+      <button data-ans="same">Cùng, bỏ bớt</button> <button data-ans="diff">Khác, giữ cả hai</button> <button data-ans="skip" class="ghost">Bỏ qua</button></div></div>`).join("") + `</div>`;
+}
+function renderMissing(show) {
+  if (view !== "topn" || show !== "missing") { $("#missing").innerHTML = ""; return; }
+  const ids = D.topn.order.slice(0, N), per = new Set(ids.flatMap(i => D.items[i].persons));
+  const miss = Object.keys(D.persons).filter(p => !per.has(p));
+  if (!miss.length) { $("#missing").innerHTML = `<p class="stats">Mọi người chính đều đã có ảnh.</p>`; return; }
+  $("#missing").innerHTML = `<div class="queue"><b>Người chưa có ảnh: ${miss.length}</b><div class="strip" style="margin-top:6px">` +
+    miss.map(p => { const best = D.persons[p].slice().sort((a, b) => (D.items[b].q01 || 0) - (D.items[a].q01 || 0))[0];
+      return best ? `<div class="ph drop" data-id="${best}"><img src="${img(best)}"><div class="acts"><button data-a="pin">⭐ Ghim</button></div><div class="nt">${esc(nm(best))}</div></div>` : ""; }).join("") + `</div></div>`;
+}
+function tip(id, ev) {
+  const it = D.items[id], t = $("#tip");
+  const parts = Object.entries(it.parts || {}).filter(([k, v]) => v != null && Math.abs(v) > 1e-3).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 8);
+  const mx = Math.max(0.01, ...parts.map(p => Math.abs(p[1])));
+  let h = `<b>${esc(it.name)}</b> · điểm ${it.q01 == null ? "–" : Math.round(it.q01 * 100)}/100` + (it.kind ? ` · ${esc(it.kind)}` : "");
+  h += parts.map(([k, v]) => `<div class="cr"><span>${esc(crit(k))}</span><i class="${v >= 0 ? "pos" : "neg"}" style="width:${Math.round(Math.abs(v) / mx * 170)}px"></i></div>`).join("");
+  const why = view === "filter" ? it.reason : it.topn_reason;
+  if (why) h += `<div style="margin-top:4px">${esc(why)}</div>`;
+  if (it.faults && it.faults.length) h += `<div class="dn">${esc(it.faults.join("; "))}</div>`;
+  if (it.reject) h += `<div class="dn">Ảnh lỗi: ${esc(it.reject)}</div>`;
+  const rep = view === "filter" ? (!sel(id) && it.replaced_by) : (!sel(id) && it.represented_by);
+  if (rep) h += `<div>Đã có ảnh đại diện: ${esc(nm(rep))}` + (it.p_same != null && view === "filter" ? ` (giống ${Math.round(it.p_same * 100)}%)` : "") + `</div>`;
+  if (it.close) h += `<div class="s2warn" style="color:var(--warn)">Khó chọn: điểm sát ảnh khác cùng nhóm</div>`;
+  if (it.manual) h += `<div>Bạn đã chọn tay ảnh này ở tầng 1</div>`;
+  t.innerHTML = h; t.style.display = "block";
+  const x = Math.min(ev.clientX + 14, innerWidth - 320), y = Math.min(ev.clientY + 14, innerHeight - t.offsetHeight - 10);
+  t.style.left = x + "px"; t.style.top = y + "px";
+}
+async function act(url, body) {
+  $("#msg").textContent = "…";
+  try { const r = await api(url, body); $("#msg").textContent = r.msg || ""; await load(); }
+  catch (e) { $("#msg").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+}
+function openSwap(id) {
+  const it = D.items[id];
+  const same = Object.keys(D.items).filter(o => o !== id && !sel(o) && !D.items[o].banned && D.items[o].subgroup === it.subgroup);
+  const ser = Object.keys(D.items).filter(o => o !== id && !sel(o) && !D.items[o].banned && D.items[o].series === it.series && D.items[o].subgroup !== it.subgroup);
+  const diff = o => Object.keys({...it.parts, ...D.items[o].parts}).map(k => [k, (D.items[o].parts[k] || 0) - (it.parts[k] || 0)])
+      .filter(([k, d]) => Math.abs(d) > 0.02).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 4)
+      .map(([k, d]) => `<span class="${d > 0 ? "up" : "dn"}">${d > 0 ? "+" : "−"} ${esc(crit(k))}</span>`).join(" · ");
+  const row = o => `<div class="cand"><img src="${img(o)}"><div style="flex:1"><b>${esc(nm(o))}</b> · điểm ${Math.round((D.items[o].q01 || 0) * 100)}<br>${diff(o) || '<span class="stats">gần như tương đương</span>'}</div><button data-swapin="${o}" data-out="${id}">Đổi sang ảnh này</button></div>`;
+  $("#swaplist").innerHTML = `<p class="stats">Đổi “${esc(nm(id))}” lấy một ảnh khác (giữ nguyên N).</p>` +
+    (same.length ? `<h4>Cùng nhóm nhỏ</h4>` + same.map(row).join("") : "") +
+    (ser.length ? `<h4>Cùng chuỗi</h4>` + ser.map(row).join("") : "") + (!same.length && !ser.length ? `<p>Không có ảnh nào khác để đổi.</p>` : "");
+  $("#swap").style.display = "flex";
+}
+document.addEventListener("click", ev => {
+  const go = ev.target.closest("[data-go]");
+  if (go) { const el = document.getElementById("ph-" + go.dataset.go); if (el) { el.scrollIntoView({block:"center", inline:"center"}); el.classList.add("hl"); setTimeout(() => el.classList.remove("hl"), 1500); } return; }
+  const si = ev.target.closest("[data-swapin]");
+  if (si) { $("#swap").style.display = "none"; return act("/api/topn/edit", {swap: [si.dataset.out, si.dataset.swapin]}); }
+  const qa = ev.target.closest("[data-ans]");
+  if (qa) { const q = qa.closest(".qp"); return act("/api/refine/pair", {a: q.dataset.a, b: q.dataset.b, answer: qa.dataset.ans}); }
+  const b = ev.target.closest("[data-a]");
+  const ph = ev.target.closest(".ph");
+  if (b && ph) {
+    const id = ph.dataset.id, a = b.dataset.a;
+    if (view === "filter") {
+      if (a === "best") return act("/api/refine/edit", {swap_best: [b.dataset.old, id]});
+      return act("/api/refine/edit", {[a]: id});
+    }
+    if (a === "swap") return openSwap(id);
+    return act("/api/topn/edit", {[a]: id});
+  }
+  if (ev.target.tagName === "IMG" && ph && view === "filter") {   // bấm ảnh: giữ <-> bỏ
+    const id = ph.dataset.id;
+    return act("/api/refine/edit", {[sel(id) ? "drop" : "keep"]: id});
+  }
+});
+document.addEventListener("mousemove", ev => {
+  const ph = ev.target.closest && ev.target.closest(".ph");
+  if (ph && D && D.items[ph.dataset.id]) tip(ph.dataset.id, ev); else $("#tip").style.display = "none";
+});
+$("#swapclose").onclick = () => $("#swap").style.display = "none";
+$("#show").onchange = render;
+$("#v-filter").onclick = () => { view = "filter"; history.replaceState(null, "", "?view=filter"); load(); };
+$("#v-topn").onclick = () => { view = "topn"; history.replaceState(null, "", "?view=topn"); load(); };
+$("#nslider").oninput = () => { N = +$("#nslider").value; render(); };   // lồng nhau: chỉ cắt thứ tự
+$("#nslider").onchange = async () => {   // lưu N (máy chủ chỉ cắt thứ tự, không chạy lại)
+  try { await api("/api/topn", {n: N}); $("#msg").textContent = `Đã lưu N = ${N}`; } catch (e) { $("#msg").textContent = e.message; }
+};
+$("#reset").onclick = () => {
+  if (!confirm("Khôi phục tất cả về đề xuất của máy? (bỏ mọi giữ/bỏ/ghim/không lấy/đổi bạn đã làm)")) return;
+  act(view === "filter" ? "/api/refine/edit" : "/api/topn/edit", {reset: true});
+};
+load();
+</script>
+{% endblock %}

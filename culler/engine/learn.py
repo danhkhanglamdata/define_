@@ -118,3 +118,39 @@ def train() -> dict:
     tmp.write_text(json.dumps({"ts": time.time(), "categories": saved}, ensure_ascii=False, indent=2))
     tmp.replace(_weights_file())
     return result
+
+
+# ------------------------------------------------------------------ tầng 2 (SPEC §11)
+# Bảng riêng, không trộn với category tầng 1 (people/scene). Chỉ ghi, chưa huấn luyện ở M5.
+STAGE2_CATEGORIES = ("s2_pair", "s2_pick", "s2_global", "s2_set")
+
+
+def _conn_s2():
+    c = _conn()
+    c.execute("""CREATE TABLE IF NOT EXISTS s2_pairs(
+        id INTEGER PRIMARY KEY, ts REAL, session TEXT, category TEXT, key TEXT,
+        a TEXT, b TEXT, xa TEXT, xb TEXT, label REAL)""")
+    return c
+
+
+def record_stage2(category: str, session_id: str, key: str, a: str, b: str,
+                  xa=None, xb=None, label: float | None = None) -> int:
+    """Ghi một nhãn tầng 2. a, b là id NỘI DUNG (không đường dẫn/tên file).
+
+    s2_pair: xa = [p_sub, p_seq], label 1 (cùng) / 0 (khác).
+    s2_pick / s2_global: a thắng b; xa, xb = vector `parts` (dict mã -> đóng góp).
+    Cùng (session, category, key) ghi lại thì thay bản cũ."""
+    if category not in STAGE2_CATEGORIES:
+        raise ValueError(f"category tầng 2 không hợp lệ: {category}")
+    with closing(_conn_s2()) as c, c:
+        c.execute("DELETE FROM s2_pairs WHERE session=? AND category=? AND key=?",
+                  (session_id, category, key))
+        c.execute("INSERT INTO s2_pairs(ts,session,category,key,a,b,xa,xb,label) VALUES(?,?,?,?,?,?,?,?,?)",
+                  (time.time(), session_id, category, key, a, b, json.dumps(xa), json.dumps(xb), label))
+    return 1
+
+
+def stage2_counts() -> dict:
+    with closing(_conn_s2()) as c:
+        rows = c.execute("SELECT category, COUNT(*) FROM s2_pairs GROUP BY category").fetchall()
+    return {k: int(n) for k, n in rows}

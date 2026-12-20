@@ -267,12 +267,21 @@ def create_app(folder: Optional[Path] = None, out_dir: Optional[Path] = None) ->
     def do_export():
         data = request.get_json(silent=True) or {}
         out = str(data.get("out", "")).strip().strip('"') or None
+        stage = str(data.get("stage") or "1")
         try:
-            res = export_mod.export(cur_folder(), Path(out).expanduser() if out else None)
+            if stage == "1":
+                res = export_mod.export(cur_folder(), Path(out).expanduser() if out else None)
+            else:   # tầng 2 (M5): thư mục riêng; trùng thư mục tầng 1 -> hỏi lại (409)
+                res = export_mod.export(cur_folder(), Path(out).expanduser() if out else None,
+                                        stage=stage, force=bool(data.get("force")))
+        except export_mod.SameAsStage1Error as e:
+            return jsonify(error=str(e), need_confirm=True), 409
         except (FileNotFoundError, ValueError) as e:
             return jsonify(error=str(e)), 400
         return jsonify(res)
 
+    _register_label_routes(app, state, set_folder)  # gắn nhãn tầng 2 (M6), xem cuối file
+    _register_stage2_routes(app, state, cur_folder)  # tầng 2 (M5), xem cuối file
     if folder is not None:
         set_folder(folder)
     return app
@@ -306,3 +315,225 @@ def run_in_colab(port: int = 8765, folder: Optional[Path] = None):
         pass
     output.serve_kernel_port_as_window(port)
     return t
+
+
+# ---- gắn nhãn tầng 2 (M6) ------------------------------------------------------------
+# Trang gắn nhãn L1–L5 cho đánh giá (SPEC §12.2). Chỉ thêm route, không đổi route cũ.
+# Không hiện điểm hay nhóm của máy. Nhãn chỉ chứa tên file, lưu ở ~/.photo-culler/eval/.
+def _register_label_routes(app: Flask, state: dict, set_folder) -> None:
+    from . import stage2_labels as SL
+
+    class _NotOpen(Exception):
+        pass
+
+    def label_folder() -> Path:
+        """Chỉ đọc theo thư mục ĐANG MỞ; không bao giờ đổi thư mục của server qua GET/tham số URL
+        (đổi bằng POST JSON /api/label/open)."""
+        raw = request.args.get("folder", "").strip().strip('"')
+        if raw and (state["folder"] is None or Path(raw).expanduser().resolve() != state["folder"]):
+            raise _NotOpen()
+        if state["folder"] is None:
+            raise _NotOpen()
+        return state["folder"]
+
+    @app.errorhandler(_NotOpen)
+    def _not_open(e):
+        return jsonify(error="Thư mục này chưa được mở. Hãy bấm “Mở” để chuyển sang thư mục đó.",
+                       need_open=True), 409
+
+    @app.get("/label")
+    def label_page():
+        raw = request.args.get("folder", "").strip().strip('"')
+        cur = str(state["folder"] or "")
+        return render_template("label.html", folder=cur if not raw or cur == raw else raw,
+                               reasons=list(SL.REASONS))
+
+    @app.post("/api/label/open")
+    def label_open():
+        if not request.is_json:
+            return jsonify(error="Yêu cầu không hợp lệ."), 400
+        data = request.get_json(silent=True) or {}
+        raw = str(data.get("folder", "")).strip().strip('"')
+        f = Path(raw).expanduser()
+        if not raw or not f.is_dir():
+            return jsonify(error="Không tìm thấy thư mục."), 404
+        f = f.resolve()
+        if pipeline.load_session(f) is None:
+            return jsonify(error="Thư mục này chưa chạy tầng 1."), 404
+        if state["job"]["state"] == "running" and state["folder"] != f:
+            return jsonify(error="Đang có một lượt phân tích chạy; thử lại sau."), 409
+        set_folder(f)
+        return jsonify(ok=True, folder=str(f))
+
+    @app.get("/api/label")
+    def label_get():
+        folder = label_folder()
+        try:
+            idx = SL.album_index(folder)
+        except FileNotFoundError as e:
+            return jsonify(error=str(e)), 404
+        ids = idx["ids"]
+        name = idx["name"]
+        sim = SL.similarity_order(ids, idx["emb"])
+        tim = SL.time_order(ids, idx["time"], name)
+        shuf = SL.shuffled(ids, idx["hash"])
+        lab = SL.load_labels(SL.label_file(idx["hash"])) or SL.empty_labels()
+        reg = SL.find_album(idx["hash"], ids)
+        if reg:
+            lab["album"], lab["role"] = reg.get("code", ""), reg.get("role", "dev")
+        return jsonify(hash=idx["hash"], file=str(SL.label_file(idx["hash"])),
+                       files=[{"n": name[i], "p": idx["path"][i]} for i in ids],
+                       sim=[name[i] for i in sim], time=[name[i] for i in tim],
+                       has_time=any(v is not None for v in idx["time"].values()),
+                       shuf=[name[i] for i in shuf], labels=lab,
+                       registered=bool(reg), reasons=list(SL.REASONS))
+
+    @app.post("/api/label")
+    def label_post():
+        folder = label_folder()
+        data = request.get_json(silent=True) or {}
+        try:
+            idx = SL.album_index(folder, with_feats=False)
+            if data.get("hash") and data["hash"] != idx["hash"]:
+                return jsonify(error="Album đã thay đổi; hãy tải lại trang"), 409
+            lab = SL.clean_labels(data.get("labels"), set(idx["by_name"]))
+        except FileNotFoundError as e:
+            return jsonify(error=str(e)), 404
+        except (ValueError, TypeError, AttributeError) as e:
+            return jsonify(error=f"Nhãn không hợp lệ: {e}"), 400
+        p = SL.save_labels(idx["hash"], lab)
+        return jsonify(ok=True, file=str(p), n_stars=len(lab["stars"]),
+                       n_series=len(lab["series"]))
+
+
+# ---- tầng 2 (M5) -----------------------------------------------------------------------
+# Lọc mạnh hơn / Chọn N ảnh đẹp (SPEC §9). Bước nặng chạy nền bằng cơ chế job + /api/status;
+# đổi mức / đổi N / sửa tay chạy đồng bộ (chỉ bước 9, < 1 s).
+def _register_stage2_routes(app: Flask, state: dict, cur_folder) -> None:
+    from . import stage2_pipeline as S2
+
+    def start_job(target, label: str):
+        with state["lock"]:
+            if state["job"]["state"] == "running":
+                return jsonify(error="Đang có một lượt phân tích chạy."), 409
+            job = {"state": "running", "done": 0, "total": 0, "phase": label, "error": None,
+                   "kind": "stage2"}
+            state["job"] = job
+
+        def run():
+            try:
+                def prog(d, t):
+                    job["done"], job["total"] = d, t
+
+                def phase(s):
+                    job["phase"] = s
+                target(prog, phase)
+                job["state"] = "done"
+            except S2.Stage2Error as e:
+                job["error"] = str(e)
+                job["state"] = "error"
+            except Exception as e:
+                job["error"] = f"{type(e).__name__}: {e}"
+                job["state"] = "error"
+        threading.Thread(target=run, daemon=True).start()
+        return jsonify(ok=True, background=True)
+
+    def core_ready(folder) -> bool:
+        """Bước 1–8 đã có sẵn trong bộ nhớ/cache và tầng 1 không đổi -> chạy đồng bộ được."""
+        sess = load_session(folder)
+        st = (sess or {}).get("stage2")
+        if not st:
+            return False
+        mem = S2._MEM.get(str(Path(folder).resolve()), {}).get("core")
+        return (mem is not None and mem.get("quick") == S2.quick_fingerprint(sess)
+                and st.get("stage1_quick") == mem.get("quick"))
+
+    def run_or_job(fn, label):
+        folder = cur_folder()
+        if core_ready(folder):
+            try:
+                fn(None, lambda s: None)
+            except S2.Stage2Error as e:
+                return jsonify(error=str(e)), 400
+            return jsonify(ok=True, background=False, status=S2.status(folder))
+        return start_job(fn, label)
+
+    @app.get("/series")
+    def series_page():
+        return render_template("series.html", view=request.args.get("view", "filter"))
+
+    @app.get("/api/stage2/status")
+    def stage2_status():
+        return jsonify(S2.status(state["folder"]))
+
+    @app.post("/api/refine")
+    def api_refine():
+        data = request.get_json(silent=True) or {}
+        try:
+            level = int(data.get("level", 2))
+        except (TypeError, ValueError):
+            level = 0
+        if level not in S2.LEVEL_NAMES:
+            return jsonify(error="Mức lọc phải là 1, 2 hoặc 3."), 400
+        drop = bool(data.get("drop_rejects", False))
+        force = bool(data.get("recompute", False))
+        folder = cur_folder()
+
+        def fn(prog, phase):
+            S2.refine(folder, level, drop, progress=prog, phase=phase, force=force)
+        if force:
+            return start_job(fn, "Đang lọc thêm")
+        return run_or_job(fn, "Đang lọc thêm")
+
+    @app.post("/api/topn")
+    def api_topn():
+        data = request.get_json(silent=True) or {}
+        opts = dict(data.get("options") or {})
+        if data.get("balance") is not None:
+            opts["balance"] = data["balance"]
+        n, pct = data.get("n"), data.get("pct")
+        folder = cur_folder()
+        try:
+            if n is not None and str(n).strip() != "":
+                int(n)
+            elif pct is not None:
+                float(pct)
+        except (TypeError, ValueError):
+            return jsonify(error="Số ảnh N không hợp lệ."), 400
+
+        def fn(prog, phase):
+            S2.topn(folder, n, pct, opts, progress=prog, phase=phase)
+        return run_or_job(fn, "Đang chọn ảnh đẹp")
+
+    @app.get("/api/series")
+    def api_series():
+        view = request.args.get("view", "filter")
+        if view not in ("filter", "topn"):
+            return jsonify(error="Chế độ xem không hợp lệ."), 400
+        try:
+            return jsonify(S2.series_view(cur_folder(), view))
+        except S2.Stage2Error as e:
+            return jsonify(error=str(e)), 404
+
+    def edit(fn):
+        try:
+            blk = fn()
+        except S2.Stage2Error as e:
+            return jsonify(error=str(e)), 400
+        return jsonify(ok=True, msg=(blk.get("_extra") or {}).get("msg"))
+
+    @app.post("/api/refine/edit")
+    def api_refine_edit():
+        data = request.get_json(silent=True) or {}
+        return edit(lambda: S2.refine_edit(cur_folder(), data))
+
+    @app.post("/api/refine/pair")
+    def api_refine_pair():
+        data = request.get_json(silent=True) or {}
+        return edit(lambda: S2.refine_pair(cur_folder(), str(data.get("a", "")), str(data.get("b", "")),
+                                           str(data.get("answer", ""))))
+
+    @app.post("/api/topn/edit")
+    def api_topn_edit():
+        data = request.get_json(silent=True) or {}
+        return edit(lambda: S2.topn_edit(cur_folder(), data))

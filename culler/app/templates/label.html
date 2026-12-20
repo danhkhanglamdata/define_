@@ -1,0 +1,304 @@
+{% extends "base.html" %}
+{% block title %}Photo Culler – Gắn nhãn đánh giá{% endblock %}
+{% block head %}
+<style>
+  .bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+  .tabs button.cur { background:var(--acc); color:#000; border-color:var(--acc); font-weight:600; }
+  .hint { color:#999; font-size:13px; margin:6px 0 10px; }
+  .hint kbd { background:#2a2a2a; border:1px solid #444; border-radius:4px; padding:0 5px; color:#eee; }
+  #saved { color:#888; margin-left:auto; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:6px; }
+  .tile { position:relative; background:#000; border:3px solid transparent; border-radius:6px; overflow:hidden; cursor:pointer; aspect-ratio:1; }
+  .tile img { width:100%; height:100%; object-fit:contain; display:block; }
+  .tile.sel { border-color:var(--acc); }
+  .tile.act { box-shadow:0 0 0 2px var(--warn) inset; }
+  .tile .b { position:absolute; left:3px; top:3px; background:rgba(0,0,0,.75); color:#fff; font-size:12px; padding:1px 5px; border-radius:4px; }
+  .tile .b2 { left:auto; right:3px; }
+  .tile.done { opacity:.55; }
+  .two { display:grid; grid-template-columns:1fr 340px; gap:12px; align-items:start; }
+  .side { position:sticky; top:60px; max-height:calc(100vh - 80px); overflow:auto; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px; }
+  .ser { border:1px solid var(--line); border-radius:6px; padding:6px; margin-bottom:6px; cursor:pointer; }
+  .ser.act { border-color:var(--warn); }
+  .ser .sg { display:flex; gap:2px; flex-wrap:wrap; padding:2px; border-radius:4px; margin-top:3px; }
+  .ser .sg.act { background:#3a2f12; }
+  .ser .sg img { width:38px; height:38px; object-fit:cover; }
+  .imp button { padding:1px 7px; }
+  .imp button.on { background:var(--warn); color:#000; }
+  .big1 { display:flex; flex-direction:column; align-items:center; }
+  .big1 img { max-width:100%; max-height:72vh; object-fit:contain; background:#000; }
+  .stars { font-size:28px; margin:8px 0; letter-spacing:4px; }
+  .l4 { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:8px; }
+  .l4 .tile { aspect-ratio:4/3; }
+  .l4 .tile.best { border-color:var(--ok); }
+  .reasons label { display:inline-block; margin:4px 10px 4px 0; color:#ddd; }
+</style>
+{% endblock %}
+{% block body %}
+<main>
+  <div class="panel" id="pick" {{ 'style=display:none' if folder }}>
+    <label for="fold">Thư mục album (đã chạy tầng 1)</label>
+    <input type="text" id="fold" value="{{ folder }}">
+    <p><button class="primary" id="open">Mở</button> <span class="err" id="ferr"></span></p>
+  </div>
+  <div id="app" style="display:none">
+    <div class="bar tabs" id="tabs">
+      <button data-s="L1">1 · Chấm sao</button>
+      <button data-s="L2">2 · Chuỗi &amp; nhóm nhỏ</button>
+      <button data-s="L3">3 · Người chính</button>
+      <button data-s="L4">4 · Ảnh tốt nhất</button>
+      <button data-s="L5">5 · Bộ 100 ảnh (tuỳ chọn)</button>
+      <span id="saved"></span>
+    </div>
+    <div class="bar">
+      <span>Người gắn:</span><input type="text" id="labeler" style="width:120px">
+      <span id="sortbox">Xếp ảnh: <select id="sort"><option value="sim">theo độ giống</option><option value="time">theo giờ chụp</option></select></span>
+      <label id="hidebox" style="margin:0"><input type="checkbox" id="hide"> Ẩn ảnh đã gắn</label>
+      <span class="stats" id="prog"></span>
+    </div>
+    <div class="hint" id="hint"></div>
+    <div id="view"></div>
+  </div>
+</main>
+{% endblock %}
+{% block script %}
+<script>
+const REASONS = {{ reasons|tojson }};
+const RKEYS = ["q","w","e","r","t","y","u"];
+let FOLDER = {{ folder|tojson }};
+let D = null, LAB = null, STEP = "L1", SORT = "sim", HIDE = false;
+let sel = new Set(), anchor = null, act = {s:-1, g:-1}, cur = 0, l4i = 0, MAP = {}, saveT = null;
+const q = () => FOLDER ? "?folder=" + encodeURIComponent(FOLDER) : "";
+const img = (n, s) => "/img?p=" + encodeURIComponent(PATH[n]) + "&s=" + (s || 256);
+let PATH = {};
+
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function seeded(arr, key) {
+  let h = 2166136261; for (const c of key) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  const r = mulberry(h), a = arr.slice().sort();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+async function load() {
+  try { D = await api("/api/label" + q()); }
+  catch (e) { $("#pick").style.display = ""; $("#ferr").textContent = e.message; return; }
+  $("#pick").style.display = "none"; $("#app").style.display = "";
+  LAB = D.labels; PATH = {}; D.files.forEach(f => PATH[f.n] = f.p);
+  ["stars","persons"].forEach(k => LAB[k] = LAB[k] || {});
+  ["series","far","conflict_pairs","l5_pick"].forEach(k => LAB[k] = LAB[k] || []);
+  $("#labeler").value = LAB.labeler || "user";
+  if (!D.has_time) $("#sort").querySelector("[value=time]").disabled = true;
+  remap(); go(["L1","L2","L3","L4","L5"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "L1");
+}
+$("#open").onclick = async () => {
+  FOLDER = $("#fold").value.trim(); $("#ferr").textContent = "";
+  try { await api("/api/label/open", {folder: FOLDER}); }   // đổi thư mục chỉ qua POST JSON
+  catch (e) { $("#ferr").textContent = e.message; return; }
+  history.replaceState(null, "", "/label" + q()); load();
+};
+
+// ------------------------------------------------------------ lưu tự động
+function touch() { remap(); $("#saved").textContent = "Đang lưu…"; clearTimeout(saveT); saveT = setTimeout(save, 600); }
+async function save() {
+  saveT = null; LAB.labeler = $("#labeler").value.trim() || "user";
+  try { await api("/api/label" + q(), {hash: D.hash, labels: LAB}); $("#saved").textContent = "Đã lưu " + new Date().toLocaleTimeString("vi-VN") + " · " + D.file; }
+  catch (e) { $("#saved").innerHTML = '<span class="err">Chưa lưu được: ' + esc(e.message) + "</span>"; }
+}
+window.addEventListener("beforeunload", () => { if (saveT) { clearTimeout(saveT); navigator.sendBeacon("/api/label" + q(), new Blob([JSON.stringify({hash: D.hash, labels: LAB})], {type: "application/json"})); } });
+$("#labeler").onchange = touch;
+
+function remap() {
+  LAB.series.forEach(s => { s.subgroups = s.subgroups.filter(g => g.files.length); });
+  LAB.series = LAB.series.filter(s => s.subgroups.length);
+  MAP = {};
+  LAB.series.forEach((s, si) => s.subgroups.forEach((g, gi) => g.files.forEach(f => MAP[f] = [si, gi])));
+  if (act.s >= LAB.series.length) act = {s: -1, g: -1};
+  if (act.s >= 0 && act.g >= LAB.series[act.s].subgroups.length) act.g = LAB.series[act.s].subgroups.length - 1;
+}
+function order() { return SORT === "time" ? D.time : D.sim; }
+function sgLabel(f) { const m = MAP[f]; return m ? LAB.series[m[0]].id + "·" + String.fromCharCode(97 + m[1] % 26) : ""; }
+
+// ------------------------------------------------------------ chuyển bước
+const HINTS = {
+  L1: "Ảnh xáo ngẫu nhiên. <kbd>3</kbd> phải có khi giao khách · <kbd>2</kbd> nên có · <kbd>1</kbd> được · <kbd>0</kbd>/<kbd>X</kbd> loại. Chấm xong tự sang ảnh sau. <kbd>←</kbd><kbd>→</kbd> lùi/tiến · <kbd>Space</kbd> tới ảnh chưa chấm.",
+  L2: "Chuỗi = cùng (các) người chính trong một hoạt động liên tục; nhóm nhỏ = cùng chỗ, cùng khoảng cách, cùng hướng ảnh, cùng động tác (chỉ cần 1 ảnh). Bấm chọn ảnh (<kbd>Shift</kbd>+bấm chọn dải, bấm đúp chọn cả nhóm nhỏ). <kbd>N</kbd> chuỗi mới · <kbd>G</kbd> nhóm nhỏ mới trong chuỗi đang chọn · <kbd>A</kbd> thêm vào nhóm nhỏ đang chọn · <kbd>Del</kbd> bỏ gán · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> mức quan trọng của chuỗi · <kbd>Esc</kbd> bỏ chọn.",
+  L3: "Gõ chữ cái <kbd>A</kbd>…<kbd>Z</kbd> để gắn/bỏ mã người chính cho các ảnh đang chọn (không ghi tên). <kbd>-</kbd> đánh dấu/bỏ \"người chính ở xa\" (mặt rất nhỏ). <kbd>Del</kbd> xoá mã · bấm đúp chọn cả nhóm nhỏ · <kbd>Esc</kbd> bỏ chọn.",
+  L4: "Mỗi nhóm nhỏ ≥ 2 ảnh (ảnh xáo): bấm hoặc gõ <kbd>1</kbd>…<kbd>9</kbd> chọn ảnh tốt nhất; lý do: " + REASONS.map((r, i) => "<kbd>" + RKEYS[i].toUpperCase() + "</kbd> " + r).join(" · ") + ". <kbd>Enter</kbd>/<kbd>→</kbd> nhóm sau · <kbd>←</kbd> nhóm trước.",
+  L5: "Tuỳ chọn: tự chọn bộ 100 ảnh bạn sẽ giao khách. Bấm để chọn/bỏ.",
+};
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => go(b.dataset.s));
+$("#sort").onchange = e => { SORT = e.target.value; render(); };
+$("#hide").onchange = e => { HIDE = e.target.checked; render(); };
+function go(s) {
+  STEP = s; sel.clear(); anchor = null;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("cur", b.dataset.s === s));
+  $("#hint").innerHTML = HINTS[s];
+  $("#sortbox").style.display = ["L2","L3","L5"].includes(s) ? "" : "none";
+  $("#hidebox").style.display = ["L2","L3"].includes(s) ? "" : "none";
+  render();
+}
+function render() { ({L1: r1, L2: r2, L3: r3, L4: r4, L5: r5})[STEP](); progress(); }
+function progress() {
+  const n = D.files.length, nst = Object.keys(LAB.stars).length, nas = Object.keys(MAP).length;
+  const npe = Object.keys(LAB.persons).length, sgs = l4groups(), nb = sgs.filter(g => g.best).length;
+  const nsg = LAB.series.reduce((a, s) => a + s.subgroups.length, 0);
+  $("#prog").textContent = `${n} ảnh · sao ${nst}/${n} · đã gom ${nas}/${n} (${LAB.series.length} chuỗi, ${nsg} nhóm nhỏ) · có mã người ${npe} · ảnh tốt nhất ${nb}/${sgs.length} · bộ 100: ${LAB.l5_pick.length}`;
+}
+
+// ------------------------------------------------------------ L1
+function r1() {
+  const L = D.shuf; cur = Math.max(0, Math.min(cur, L.length - 1));
+  const f = L[cur], s = LAB.stars[f];
+  const st = s === undefined ? "<span class='stats'>chưa chấm</span>" : s === 0 ? "<span class='err'>✕ loại</span>" : "★".repeat(s);
+  $("#view").innerHTML = `<div class="big1"><img src="${img(f, 1280)}"><div class="stars">${st}</div><div class="stats">Ảnh ${cur + 1}/${L.length} · ${esc(f)}</div></div>`;
+  if (L[cur + 1]) new Image().src = img(L[cur + 1], 1280);
+}
+function k1(e) {
+  const L = D.shuf, k = e.key.toLowerCase();
+  if ("0123x".includes(k) && k.length === 1) { LAB.stars[L[cur]] = k === "x" ? 0 : +k; touch(); cur = Math.min(cur + 1, L.length - 1); }
+  else if (k === "arrowright") cur++;
+  else if (k === "arrowleft") cur = Math.max(0, cur - 1);
+  else if (k === " ") { const j = L.findIndex(f => LAB.stars[f] === undefined); if (j >= 0) cur = j; }
+  else return false;
+  render(); return true;
+}
+
+// ------------------------------------------------------------ lưới dùng chung (L2, L3, L5)
+function grid(badge, done) {
+  const L = order().filter(f => !(HIDE && done && done(f)));
+  const h = L.map(f => {
+    const [b1, b2] = badge(f);
+    const a = act.s >= 0 && MAP[f] && MAP[f][0] === act.s && STEP === "L2";
+    return `<div class="tile${sel.has(f) ? " sel" : ""}${a ? " act" : ""}" data-f="${esc(f)}"><img loading="lazy" src="${img(f)}">${b1 ? `<span class="b">${esc(b1)}</span>` : ""}${b2 ? `<span class="b b2">${esc(b2)}</span>` : ""}</div>`;
+  }).join("");
+  return [L, `<div class="grid" id="g">${h || "<p class='stats'>Không còn ảnh nào.</p>"}</div>`];
+}
+function bindGrid(L, onDbl) {
+  $("#g").onclick = e => {
+    const t = e.target.closest(".tile"); if (!t) return;
+    const f = t.dataset.f;
+    if (STEP === "L5") { const i = LAB.l5_pick.indexOf(f); if (i >= 0) LAB.l5_pick.splice(i, 1); else LAB.l5_pick.push(f); touch(); render(); return; }
+    if (e.shiftKey && anchor !== null) { const a = L.indexOf(anchor), b = L.indexOf(f); if (a >= 0 && b >= 0) L.slice(Math.min(a, b), Math.max(a, b) + 1).forEach(x => sel.add(x)); }
+    else { sel.has(f) ? sel.delete(f) : sel.add(f); anchor = f; }
+    paintSel();
+  };
+  $("#g").ondblclick = e => { const t = e.target.closest(".tile"); if (t && onDbl) onDbl(t.dataset.f); };
+}
+function paintSel() { document.querySelectorAll("#g .tile").forEach(t => t.classList.toggle("sel", sel.has(t.dataset.f))); }
+function selectSubgroup(f) {
+  const m = MAP[f]; if (!m) return;
+  sel = new Set(LAB.series[m[0]].subgroups[m[1]].files); act = {s: m[0], g: m[1]}; render();
+}
+
+// ------------------------------------------------------------ L2
+function r2() {
+  const [L, h] = grid(f => [sgLabel(f), ""], f => !!MAP[f]);
+  const side = LAB.series.map((s, si) => `<div class="ser${si === act.s ? " act" : ""}" data-s="${si}">
+      <b>${esc(s.id)}</b> <span class="imp">quan trọng ${[1,2,3].map(v => `<button data-i="${v}" class="${s.importance === v ? "on" : ""}">${v}</button>`).join("")}</span>
+      ${s.subgroups.map((g, gi) => `<div class="sg${si === act.s && gi === act.g ? " act" : ""}" data-g="${gi}">${String.fromCharCode(97 + gi % 26)}: ${g.files.slice(0, 12).map(f => `<img loading="lazy" src="${img(f, 96)}">`).join("")}${g.files.length > 12 ? " +" + (g.files.length - 12) : ""}</div>`).join("")}
+    </div>`).join("");
+  const left = D.files.length - Object.keys(MAP).length;
+  $("#view").innerHTML = `<div class="two"><div>${h}</div><div class="side"><p style="margin:2px 0 8px"><button id="lone" class="ghost">Mỗi ảnh còn lẻ (${left}) thành một chuỗi riêng</button></p>${side || "<p class='stats'>Chưa có chuỗi. Chọn ảnh rồi gõ N.</p>"}</div></div>`;
+  bindGrid(L, selectSubgroup);
+  document.querySelectorAll(".ser").forEach(el => el.onclick = e => {
+    const si = +el.dataset.s;
+    const b = e.target.closest("button[data-i]"); if (b) { LAB.series[si].importance = +b.dataset.i; touch(); }
+    const g = e.target.closest(".sg"); act = {s: si, g: g ? +g.dataset.g : 0}; render();
+  });
+  $("#lone").onclick = () => { D.sim.filter(f => !MAP[f]).forEach(f => newSeries([f])); act = {s: -1, g: -1}; touch(); render(); };
+}
+function nextSid() { let m = 0; LAB.series.forEach(s => { const v = parseInt(String(s.id).replace(/\D/g, "")); if (v > m) m = v; }); return "S" + (m + 1); }
+function detach(files) {
+  const fs = new Set(files);
+  LAB.series.forEach(s => s.subgroups.forEach(g => { g.files = g.files.filter(f => !fs.has(f)); if (g.best && fs.has(g.best)) { g.best = null; g.best_reasons = []; } }));
+}
+function newSeries(files) {
+  detach(files);
+  LAB.series.push({id: nextSid(), importance: 2, subgroups: [{files: files.slice(), best: null, best_reasons: []}]});
+  remap(); act = {s: LAB.series.length - 1, g: 0};
+}
+function k2(e) {
+  const k = e.key.toLowerCase(), F = order().filter(f => sel.has(f));
+  if (k === "escape") { sel.clear(); paintSel(); return true; }
+  if ("123".includes(k) && k.length === 1) { if (act.s >= 0) { LAB.series[act.s].importance = +k; touch(); render(); } return true; }
+  if (!F.length) return false;
+  const s0 = act.s >= 0 ? LAB.series[act.s] : null, g0 = s0 && act.g >= 0 ? s0.subgroups[act.g] : null;
+  if (k === "n" || ((k === "g" || k === "a") && !s0)) newSeries(F);
+  else if (k === "g" || k === "a") {
+    detach(F);
+    let g = g0;
+    if (k === "g" || !g0 || !g0.files.length) { g = {files: F, best: null, best_reasons: []}; s0.subgroups.push(g); }
+    else g0.files.push(...F);
+    remap(); act = {s: LAB.series.indexOf(s0), g: s0.subgroups.indexOf(g)};
+  }
+  else if (k === "delete" || k === "backspace" || k === "u") detach(F);
+  else return false;
+  sel.clear(); touch(); render(); return true;
+}
+
+// ------------------------------------------------------------ L3
+function r3() {
+  const far = new Set(LAB.far);
+  const [L, h] = grid(f => [(LAB.persons[f] || []).join(" "), far.has(f) ? "xa" : ""], f => !!LAB.persons[f]);
+  $("#view").innerHTML = h; bindGrid(L, selectSubgroup);
+}
+function k3(e) {
+  const k = e.key, F = order().filter(f => sel.has(f));
+  if (k === "Escape") { sel.clear(); paintSel(); return true; }
+  if (!F.length) return false;
+  if (/^[a-zA-Z]$/.test(k) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const c = k.toUpperCase(), all = F.every(f => (LAB.persons[f] || []).includes(c));
+    F.forEach(f => { const s = new Set(LAB.persons[f] || []); all ? s.delete(c) : s.add(c); if (s.size) LAB.persons[f] = [...s].sort(); else delete LAB.persons[f]; });
+  } else if (k === "-") {
+    const fs = new Set(LAB.far), all = F.every(f => fs.has(f)); F.forEach(f => all ? fs.delete(f) : fs.add(f)); LAB.far = [...fs].sort();
+  } else if (k === "Delete" || k === "Backspace") F.forEach(f => delete LAB.persons[f]);
+  else return false;
+  touch(); render(); return true;
+}
+
+// ------------------------------------------------------------ L4
+function l4groups() { const out = []; LAB.series.forEach(s => s.subgroups.forEach(g => { if (g.files.length >= 2) out.push(g); })); return out; }
+function r4() {
+  const G = l4groups();
+  if (!G.length) { $("#view").innerHTML = "<p class='stats'>Chưa có nhóm nhỏ nào ≥ 2 ảnh. Làm bước 2 trước.</p>"; return; }
+  l4i = Math.max(0, Math.min(l4i, G.length - 1));
+  const g = G[l4i], L = seeded(g.files, D.hash + "|" + g.files.slice().sort()[0]);
+  const reasons = REASONS.map((r, i) => `<label><input type="checkbox" data-r="${esc(r)}" ${(g.best_reasons || []).includes(r) ? "checked" : ""}> <kbd>${RKEYS[i].toUpperCase()}</kbd> ${esc(r)}</label>`).join("");
+  $("#view").innerHTML = `<p><b>Nhóm nhỏ ${l4i + 1}/${G.length}</b> · ${g.files.length} ảnh · ${g.best ? "đã chọn" : "<span style='color:var(--warn)'>chưa chọn</span>"}
+      <button class="ghost" id="p4">← Trước</button> <button class="ghost" id="n4">Sau →</button> <button class="ghost" id="u4">Tới nhóm chưa chọn</button></p>
+    <div class="reasons">Lý do ảnh được chọn tốt hơn: ${reasons}</div>
+    <div class="l4" id="g">${L.map((f, i) => `<div class="tile${g.best === f ? " best" : ""}" data-f="${esc(f)}"><img src="${img(f, 640)}"><span class="b">${i + 1}</span>${g.best === f ? '<span class="b b2">✓ tốt nhất</span>' : ""}</div>`).join("")}</div>`;
+  $("#g").onclick = e => { const t = e.target.closest(".tile"); if (t) { g.best = t.dataset.f; touch(); render(); } };
+  document.querySelectorAll(".reasons input").forEach(c => c.onchange = () => { setReason(g, c.dataset.r, c.checked); });
+  $("#p4").onclick = () => { l4i--; render(); }; $("#n4").onclick = () => { l4i++; render(); };
+  $("#u4").onclick = () => { const j = G.findIndex(x => !x.best); if (j >= 0) { l4i = j; render(); } };
+  window._l4 = {g, L};
+}
+function setReason(g, r, on) { const s = new Set(g.best_reasons || []); on ? s.add(r) : s.delete(r); g.best_reasons = REASONS.filter(x => s.has(x)); touch(); render(); }
+function k4(e) {
+  if (!window._l4) return false;
+  const {g, L} = window._l4, k = e.key.toLowerCase();
+  if (/^[1-9]$/.test(k) && L[+k - 1]) { g.best = L[+k - 1]; touch(); render(); return true; }
+  const ri = RKEYS.indexOf(k); if (ri >= 0) { setReason(g, REASONS[ri], !(g.best_reasons || []).includes(REASONS[ri])); return true; }
+  if (k === "enter" || k === "arrowright") { l4i++; render(); return true; }
+  if (k === "arrowleft") { l4i--; render(); return true; }
+  return false;
+}
+
+// ------------------------------------------------------------ L5
+function r5() {
+  const P = new Set(LAB.l5_pick);
+  const [L, h] = grid(f => [P.has(f) ? "✓" : "", ""], f => P.has(f));
+  $("#view").innerHTML = `<p>Đã chọn <b>${P.size}</b>/100 ${P.size > 100 ? "<span class='err'>(nhiều hơn 100)</span>" : ""}</p>` + h;
+  bindGrid(L, null);
+  document.querySelectorAll("#g .tile").forEach(t => t.classList.toggle("sel", P.has(t.dataset.f)));
+}
+
+document.addEventListener("keydown", e => {
+  if (!D || e.target.matches("input[type=text], select")) return;
+  const fn = ({L1: k1, L2: k2, L3: k3, L4: k4, L5: () => false})[STEP];
+  if (fn(e)) e.preventDefault();
+});
+if (FOLDER) load();
+</script>
+{% endblock %}

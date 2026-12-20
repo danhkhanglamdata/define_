@@ -17,3 +17,10 @@ __pycache__/
 *.png
 *.PNG
 *.zip
+*.heic
+*.HEIC
+*.webp
+*.mp4
+*.mov
+s2data/
+s2notes/

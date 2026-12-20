@@ -1,5 +1,22 @@
 {% extends "base.html" %}
 {% block title %}Photo Culler – Lọc ảnh{% endblock %}
+{% block head %}
+<style>
+  .s2grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  @media (max-width:900px) { .s2grid { grid-template-columns:1fr; } }
+  .s2grid h3 { margin:0 0 8px; }
+  .s2lv { display:flex; justify-content:space-between; gap:8px; }
+  .s2lv > div { flex:1; padding:6px; border-radius:8px; border:1px solid transparent; }
+  .s2lv > div:nth-child(2) { text-align:center; } .s2lv > div:nth-child(3) { text-align:right; }
+  .s2lv > div.on { border-color:var(--acc); }
+  .s2lv small { display:block; color:#999; }
+  .s2lv .s2c { display:block; color:#fff; margin-top:4px; }
+  .s2warn { color:var(--warn) !important; }
+  .s2warnbox { color:#000; background:var(--warn); padding:6px 10px; border-radius:6px; }
+  .s2cb { display:flex !important; gap:6px; align-items:center; color:#ddd !important; margin:4px 0 !important; }
+  input[type=number] { background:#222; color:#ddd; border:1px solid var(--line); border-radius:6px; padding:6px; font:inherit; }
+</style>
+{% endblock %}
 {% block body %}
 <main>
   <div class="panel" id="form">
@@ -41,6 +58,50 @@
       <button class="ghost" id="export">Xuất kết quả</button>
     </p>
     <p id="xres"></p>
+  </div>
+
+  <!-- ---- tầng 2 (M5): Lọc thêm (SPEC §9.1) -->
+  <div class="panel" id="s2" style="display:none">
+    <h2 style="margin-top:0">Lọc thêm</h2>
+    <p class="err" id="s2-engine" style="display:none"></p>
+    <p id="s2-stale" style="display:none;color:var(--warn)">⚠ Kết quả tầng 1 đã thay đổi nên kết quả lọc thêm đã cũ. Hãy bấm “Lọc” hoặc “Chọn” lại (các ảnh bạn đã ghim/giữ/bỏ vẫn được giữ).</p>
+    <div class="s2grid">
+      <div>
+        <h3>Lọc mạnh hơn</h3>
+        <input type="range" id="s2-level" min="1" max="3" step="1" value="2" style="width:100%">
+        <div class="s2lv">
+          <div data-lv="1"><b>Gọn</b><small>Mỗi nhóm nhỏ giữ 1 ảnh</small><span class="s2c"></span></div>
+          <div data-lv="2"><b>Mạnh</b> <small>(mặc định)</small><small>Mỗi chuỗi giữ vài ảnh tiêu biểu</small><span class="s2c"></span></div>
+          <div data-lv="3"><b>Rất mạnh</b><small class="s2warn">Có thể bỏ sót người</small><span class="s2c"></span></div>
+        </div>
+        <p id="s2-l3warn" class="s2warnbox" style="display:none">⚠ Mức Rất mạnh: mỗi chuỗi chỉ giữ 1 ảnh, có thể bỏ sót người. Hãy xem lại trang chuỗi trước khi xuất.</p>
+        <label style="display:flex;gap:6px;align-items:center;color:#ddd"><input type="checkbox" id="s2-drop"> Bỏ luôn ảnh lỗi</label>
+        <p>
+          <button class="primary" id="s2-refine">Lọc</button>
+          <a href="/series?view=filter"><button class="ghost" id="s2-fview" disabled>Xem theo chuỗi</button></a>
+          <button class="ghost" id="s2-fexport" disabled>Xuất ảnh đã lọc</button>
+        </p>
+        <p class="stats" id="s2-fsum"></p>
+      </div>
+      <div>
+        <h3>Chọn N ảnh đẹp</h3>
+        <p style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">Chọn <input type="number" id="s2-n" value="100" min="1" style="width:90px"> ảnh đẹp nhất
+          <button class="ghost s2q" data-n="50">50</button><button class="ghost s2q" data-n="100">100</button><button class="ghost s2q" data-n="200">200</button><button class="ghost s2q" data-pct="30">30%</button></p>
+        <div style="display:flex;gap:8px;align-items:center"><span class="stats">Ưu tiên ảnh đẹp</span> ◄<input type="range" id="s2-bal" min="0" max="2" step="0.1" value="1" style="flex:1">► <span class="stats">Ưu tiên đủ chuỗi</span></div>
+        <label class="s2cb"><input type="checkbox" id="s2-o-person" checked> Mỗi người chính ít nhất 1 ảnh</label>
+        <label class="s2cb"><input type="checkbox" id="s2-o-scene" checked> Giữ 1 ảnh cảnh mỗi phần</label>
+        <label class="s2cb"><input type="checkbox" id="s2-o-filter"> Chỉ chọn trong ảnh đã lọc mạnh</label>
+        <label class="s2cb"><input type="checkbox" id="s2-o-manual"> Luôn lấy ảnh tôi đã chọn tay</label>
+        <p>
+          <button class="primary" id="s2-topn">Chọn</button>
+          <a href="/series?view=topn"><button class="ghost" id="s2-tview" disabled>Xem theo chuỗi</button></a>
+          <button class="ghost" id="s2-texport" disabled>Xuất N ảnh</button>
+        </p>
+        <p id="s2-tsum"></p>
+        <p class="stats" id="s2-tnotes"></p>
+      </div>
+    </div>
+    <p id="s2-msg"></p>
   </div>
 </main>
 {% endblock %}
@@ -91,5 +152,102 @@ $("#export").onclick = async () => {
   } catch (e) { $("#xres").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
 };
 poll();
+</script>
+<script>
+/* ---- tầng 2 (M5): Lọc thêm */
+let s2st = null, s2pct = null;
+function s2opts() {
+  return {balance: parseFloat($("#s2-bal").value), per_person_min: $("#s2-o-person").checked,
+          scene_per_phase: $("#s2-o-scene").checked, within_filter: $("#s2-o-filter").checked,
+          always_manual: $("#s2-o-manual").checked};
+}
+function s2levelUI() {
+  const lv = +$("#s2-level").value;
+  document.querySelectorAll(".s2lv > div").forEach(d => d.classList.toggle("on", +d.dataset.lv === lv));
+  $("#s2-l3warn").style.display = lv === 3 ? "block" : "none";
+}
+async function s2refresh() {
+  let st; try { st = await api("/api/stage2/status"); } catch (e) { return; }
+  s2st = st;
+  if (!st.stage1_done) { $("#s2").style.display = "none"; return; }
+  $("#s2").style.display = "block";
+  $("#s2-engine").style.display = st.engine ? "none" : "block";
+  $("#s2-engine").textContent = st.engine_msg || "";
+  $("#s2-refine").disabled = $("#s2-topn").disabled = !st.engine;
+  $("#s2-stale").style.display = st.stale ? "block" : "none";
+  const f = st.filter, t = st.topn, U = st.total;
+  document.querySelectorAll(".s2lv > div").forEach(d => {
+    const c = f && f.counts ? f.counts[d.dataset.lv] : null;
+    d.querySelector(".s2c").innerHTML = c == null ? "" : `còn <b>${c}</b> / ${U} ảnh<br><small>giảm thêm tối đa khoảng ${U - c} ảnh</small>`;
+  });
+  $("#s2-fview").disabled = $("#s2-fexport").disabled = !f;
+  $("#s2-tview").disabled = $("#s2-texport").disabled = !t;
+  if (f) {
+    $("#s2-level").value = f.level; $("#s2-drop").checked = f.drop_rejects; s2levelUI();
+    $("#s2-fsum").textContent = `Đang giữ ${f.kept}/${U} ảnh` + (f.queue ? ` · ${f.queue} cặp cần bạn xem` : "");
+    $("#s2-refine").textContent = "Lọc lại";
+  }
+  if (t) {
+    $("#s2-n").value = t.n; const o = t.options || {};
+    if (o.balance != null) $("#s2-bal").value = o.balance;
+    $("#s2-o-person").checked = o.per_person_min !== false; $("#s2-o-scene").checked = o.scene_per_phase !== false;
+    $("#s2-o-filter").checked = !!o.within_filter; $("#s2-o-manual").checked = !!o.always_manual;
+    const sm = t.summary || {};
+    $("#s2-tsum").innerHTML = `<b>${esc(sm.line || "")}</b>` + (sm.persons_missing && sm.persons_missing.length ? ` <a href="/series?view=topn&show=missing" style="color:var(--acc)">xem</a>` : "");
+    $("#s2-tnotes").textContent = (sm.notes || []).join(" ");
+  }
+}
+async function s2wait() {
+  for (;;) {
+    const r = await api("/api/status");
+    if (r.job.state !== "running") {
+      if (r.job.state === "error") $("#s2-msg").innerHTML = `<span class="err">${esc(r.job.error || "Lỗi")}</span>`;
+      else $("#s2-msg").textContent = "";
+      $("#prog").style.display = r.job.state === "error" ? "block" : "none";
+      return s2refresh();
+    }
+    await new Promise(r => setTimeout(r, 700));
+  }
+}
+async function s2call(url, body) {
+  $("#s2-msg").textContent = "Đang tính…";
+  try {
+    const r = await api(url, body);
+    if (r.background) { poll(); await s2wait(); } else { $("#s2-msg").textContent = ""; await s2refresh(); }
+  } catch (e) { $("#s2-msg").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+}
+const s2refine = () => s2call("/api/refine", {level: +$("#s2-level").value, drop_rejects: $("#s2-drop").checked});
+const s2topn = () => s2call("/api/topn", s2pct != null ? {pct: s2pct, options: s2opts()} : {n: +$("#s2-n").value, options: s2opts()});
+$("#s2-level").oninput = s2levelUI;
+$("#s2-level").onchange = () => { if (s2st && s2st.filter) s2refine(); };
+$("#s2-drop").onchange = () => { if (s2st && s2st.filter) s2refine(); };
+$("#s2-refine").onclick = s2refine;
+$("#s2-topn").onclick = () => { s2pct = null; s2topn(); };
+$("#s2-n").onchange = () => { s2pct = null; if (s2st && s2st.topn) s2topn(); };
+document.querySelectorAll(".s2q").forEach(b => b.onclick = () => {
+  if (b.dataset.pct) { s2pct = +b.dataset.pct; } else { s2pct = null; $("#s2-n").value = b.dataset.n; }
+  s2topn(); s2pct = null;
+});
+["#s2-bal", "#s2-o-person", "#s2-o-scene", "#s2-o-filter", "#s2-o-manual"].forEach(id =>
+  $(id).onchange = () => { if (s2st && s2st.topn) s2topn(); });
+async function s2export(stage) {
+  $("#s2-msg").textContent = "Đang xuất…";
+  const go = async force => {
+    const r = await fetch("/api/export", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({stage, force})});
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 409 && j.need_confirm) {
+      if (confirm(j.error + "\n\nVẫn xuất vào thư mục này?")) return go(true);
+      $("#s2-msg").textContent = "Đã huỷ xuất."; return;
+    }
+    if (!r.ok) throw new Error(j.error || ("Lỗi " + r.status));
+    $("#s2-msg").innerHTML = `Đã chép <b>${j.copied}</b> ảnh${j.existed ? ` (đã có sẵn ${j.existed})` : ""}${j.failed ? `, <span class="err">${j.failed} lỗi</span>` : ""} vào <code>${esc(j.out)}</code>. Báo cáo: <code>${esc(j.report)}</code>`;
+  };
+  try { await go(false); } catch (e) { $("#s2-msg").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+}
+$("#s2-fexport").onclick = () => s2export("filter");
+$("#s2-texport").onclick = () => s2export("topn");
+s2levelUI();
+s2refresh();
+setInterval(() => { if (!s2st || !s2st.stage1_done) s2refresh(); }, 3000);
 </script>
 {% endblock %}

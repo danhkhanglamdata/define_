@@ -7,6 +7,8 @@ pillow
 imagehash
 scikit-image
 flask
+scipy
+scikit-learn        # tầng 2: chọn số pha (silhouette)
 # CPU-only wheel: pip install torch --index-url https://download.pytorch.org/whl/cpu
 torch
 transformers
